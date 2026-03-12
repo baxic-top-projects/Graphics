@@ -8,16 +8,25 @@
 
 ## Запуск
 
+Из папки проекта (`Graphics/`):
+
 ```bash
+cd Graphics
 dotnet restore
 dotnet run
 ```
 
-## Сборка
+Из корня репозитория (где лежит `Graphics.sln`):
 
 ```bash
-dotnet build
+dotnet run --project Graphics
 ```
+
+## Сборка
+
+Из папки проекта: `dotnet build`
+
+Из корня репозитория: `dotnet build Graphics.sln`
 
 ## Публикация (один исполняемый файл)
 
