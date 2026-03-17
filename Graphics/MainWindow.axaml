@@ -26,6 +26,14 @@
           <TextBlock Text="dotnet run" FontFamily="Consolas" Foreground="#7ee787" />
         </StackPanel>
       </Border>
+      
+      <!-- Добавленная кнопка -->
+      <Button Content="Нажми меня"
+              HorizontalAlignment="Left"
+              Background="#4a6fa5"
+              Foreground="White"
+              FontSize="16"
+              Padding="15,8" />
     </StackPanel>
     <Button x:Name="ActionButton"
             Content="Нажми меня"
