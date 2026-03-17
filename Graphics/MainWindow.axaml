@@ -117,6 +117,7 @@
                 Click="MoveCircle_Click"/>
       </StackPanel>
       
+
       <!-- ДОБАВЛЕННАЯ КНОПКА под панелью с кнопками -->
       <Button Content="Бум"
               Width="250" Height="40"
@@ -125,6 +126,20 @@
               Margin="0,20,0,0"
               HorizontalAlignment="Center"
               Click="NewButton_Click"/>
+
+      <StackPanel Spacing="10" Margin="10">
+        
+    
+        <!-- Поле для ввода максимального количества точек -->
+        <NumericUpDown Value="{Binding MaxVisibleTicks}" 
+                       Minimum="1" 
+                       Maximum="1000000" 
+                       Increment="50"
+                       FormatString="F0"/>
+    
+        
+      </StackPanel>
+
     </StackPanel>
   </Grid>
 </Window>

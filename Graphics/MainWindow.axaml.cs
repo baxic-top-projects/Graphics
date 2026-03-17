@@ -4,6 +4,7 @@ using Avalonia.Media;
 using System;
 using Avalonia.Controls.Shapes;
 
+
 namespace Graphics;
 
 public partial class MainWindow : Window
@@ -56,6 +57,7 @@ public partial class MainWindow : Window
         }
     }
 
+
     private void NewButton_Click(object sender, RoutedEventArgs e)
     {
         var boomText = this.FindControl<TextBlock>("BoomText");
@@ -65,3 +67,10 @@ public partial class MainWindow : Window
         }
     }
 }
+
+    
+    
+        
+
+    
+
