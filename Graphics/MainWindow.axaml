@@ -66,6 +66,22 @@
                Margin="0,20,0,0"
                IsVisible="False" />
 
+    <!-- Сообщение BOOM -->
+    <TextBlock x:Name="BoomText"
+               Text="BOOM!!!!!!!!!"
+               FontSize="48"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               IsVisible="False">
+      <TextBlock.Foreground>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="Orange" Offset="0" />
+          <GradientStop Color="Red" Offset="1" />
+        </LinearGradientBrush>
+      </TextBlock.Foreground>
+    </TextBlock>
+
     <!-- ПРАВАЯ панель с чекбоксом (твой чекбокс-картинка) -->
     <StackPanel Orientation="Vertical"
                 HorizontalAlignment="Right"
