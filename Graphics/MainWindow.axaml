@@ -2,16 +2,19 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Graphics.MainWindow"
         Title="Graphics — Avalonia UI"
-        Width="800" Height="500"
+        Width="1000" Height="800"
         MinWidth="600" MinHeight="400"
         Background="#1a1a2e">
+  
   <Window.Styles>
     <Style Selector="CheckBox:checked">
       <Setter Property="Foreground" Value="Green" />
     </Style>
   </Window.Styles>
+  
   <Grid>
-    <StackPanel Margin="40" Spacing="20">
+    <!-- Левая панель с текстом (твоя) -->
+    <StackPanel Margin="40" Spacing="20" HorizontalAlignment="Left" VerticalAlignment="Top">
       <TextBlock Text="Добро пожаловать в Graphics"
                  FontSize="28"
                  FontWeight="SemiBold"
@@ -24,10 +27,17 @@
         <StackPanel Spacing="8">
           <TextBlock Text="Запуск приложения" FontWeight="SemiBold" Foreground="#eaeaea" />
           <TextBlock Text="dotnet run" FontFamily="Consolas" Foreground="#7ee787" />
+          <!-- Добавляем чекбокс сюда -->
+          <CheckBox x:Name="myCheckBox" Content="Активировать опцию" Foreground="#eaeaea" />
         </StackPanel>
       </Border>
       
       <!-- Добавленная кнопка -->
+      <Button x:Name="ActionButton"
+              Content="Нажми меня"
+              Width="100"
+              Height="100"
+              Margin="20,0,0,0" />
       <Button Content="Нажми меня"
               HorizontalAlignment="Left"
               Background="#4a6fa5"
@@ -35,7 +45,17 @@
               FontSize="16"
               Padding="15,8" />
     </StackPanel>
+    
 
+    <!-- КРУГ (по центру) -->
+    <Canvas HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Ellipse x:Name="MyCircle"
+              Width="100" Height="100"
+              Fill="Blue"
+              Canvas.Left="-50" Canvas.Top="-50"/>
+    </Canvas>
+
+    <!-- Сообщение о краже (твое) -->
     <TextBlock x:Name="MessageText"
                Text="Ваши данные украдены"
                Foreground="Red"
@@ -46,18 +66,43 @@
                Margin="0,20,0,0"
                IsVisible="False" />
 
-    <StackPanel Orientation="Horizontal"
+    <!-- ПРАВАЯ панель с чекбоксом (твой чекбокс-картинка) -->
+    <StackPanel Orientation="Vertical"
                 HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
+                VerticalAlignment="Center"
                 Margin="20">
+      
+      <!-- Твой чекбокс с картинкой -->
       <CheckBox x:Name="DataCheckBox"
                 IsChecked="False"
                 Width="100"
-                Height="100">
+                Height="100"
+                Margin="0,0,0,20">
         <CheckBox.Content>
           <Image Source="avares://Graphics/images.jfif" Stretch="Uniform" />
+          
+          
         </CheckBox.Content>
       </CheckBox>
+      
+      <!-- НИЖНЯЯ панель с кнопками -->
+      <StackPanel Orientation="Horizontal"
+                  HorizontalAlignment="Center"
+                  Spacing="10">
+        
+        <Button Content="Сменить цвет"
+                Width="120" Height="35"
+                Background="#4CAF50"
+                Foreground="White"
+                Click="ChangeColor_Click"/>
+        
+        <Button Content="Сдвинуть"
+                Width="120" Height="35"
+                Background="#2196F3"
+                Foreground="White"
+                Click="MoveCircle_Click"/>
+      </StackPanel>
     </StackPanel>
   </Grid>
 </Window>
+
