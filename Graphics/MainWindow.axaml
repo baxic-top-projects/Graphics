@@ -20,12 +20,12 @@
                  TextWrapping="Wrap"
                  Foreground="#b0b0b0"
                  MaxWidth="500" />
-      <!-- Добавляем чекбокс сюда -->
-      <CheckBox x:Name="myCheckBox" Content="Активировать опцию" Foreground="#eaeaea" />
       <Border Background="#2d2d44" CornerRadius="8" Padding="16" Margin="0,10,0,0">
         <StackPanel Spacing="8">
           <TextBlock Text="Запуск приложения" FontWeight="SemiBold" Foreground="#eaeaea" />
           <TextBlock Text="dotnet run" FontFamily="Consolas" Foreground="#7ee787" />
+          <!-- Добавляем чекбокс сюда -->
+          <CheckBox x:Name="myCheckBox" Content="Активировать опцию" Foreground="#eaeaea" />
         </StackPanel>
       </Border>
       
