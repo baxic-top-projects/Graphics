@@ -27,6 +27,11 @@
         </StackPanel>
       </Border>
     </StackPanel>
+    <Button x:Name="ActionButton"
+            Content="Нажми меня"
+            Width="100"
+            Height="100"
+            Margin="20,0,0,0" />
 
     <TextBlock x:Name="MessageText"
                Text="Ваши данные украдены"
@@ -48,6 +53,8 @@
                 Height="100">
         <CheckBox.Content>
           <Image Source="avares://Graphics/images.jfif" Stretch="Uniform" />
+          
+          
         </CheckBox.Content>
       </CheckBox>
     </StackPanel>
