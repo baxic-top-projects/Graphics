@@ -45,9 +45,7 @@
       <CheckBox x:Name="DataCheckBox"
                 IsChecked="False"
                 Width="100"
-                Height="100"
-                BorderThickness="2"
-                BorderBrush="Black">
+                Height="100">
         <CheckBox.Content>
           <Image Source="avares://Graphics/images.jfif" Stretch="Uniform" />
         </CheckBox.Content>
