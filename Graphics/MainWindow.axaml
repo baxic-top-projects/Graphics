@@ -79,8 +79,6 @@
                 Margin="0,0,0,20">
         <CheckBox.Content>
           <Image Source="avares://Graphics/images.jfif" Stretch="Uniform" />
-          
-          
         </CheckBox.Content>
       </CheckBox>
       
@@ -101,7 +99,15 @@
                 Foreground="White"
                 Click="MoveCircle_Click"/>
       </StackPanel>
+      
+      <!-- ДОБАВЛЕННАЯ КНОПКА под панелью с кнопками -->
+      <Button Content="Бум"
+              Width="250" Height="40"
+              Background="#FF5722"
+              Foreground="White"
+              Margin="0,20,0,0"
+              HorizontalAlignment="Center"
+              Click="NewButton_Click"/>
     </StackPanel>
   </Grid>
 </Window>
-
