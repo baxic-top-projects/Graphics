@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Graphics.MainWindow"
         Title="Graphics — Avalonia UI"
-        Width="800" Height="500"
+        Width="1000" Height="800"
         MinWidth="600" MinHeight="400"
         Background="#1a1a2e">
   
@@ -33,6 +33,11 @@
       </Border>
       
       <!-- Добавленная кнопка -->
+      <Button x:Name="ActionButton"
+              Content="Нажми меня"
+              Width="100"
+              Height="100"
+              Margin="20,0,0,0" />
       <Button Content="Нажми меня"
               HorizontalAlignment="Left"
               Background="#4a6fa5"
@@ -40,11 +45,7 @@
               FontSize="16"
               Padding="15,8" />
     </StackPanel>
-    <Button x:Name="ActionButton"
-            Content="Нажми меня"
-            Width="100"
-            Height="100"
-            Margin="20,0,0,0" />
+    
 
     <!-- КРУГ (по центру) -->
     <Canvas HorizontalAlignment="Center" VerticalAlignment="Center">
