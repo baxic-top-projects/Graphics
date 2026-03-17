@@ -4,6 +4,7 @@ using Avalonia.Media;
 using System;
 using Avalonia.Controls.Shapes;
 
+
 namespace Graphics;
 
 public partial class MainWindow : Window
@@ -55,4 +56,21 @@ public partial class MainWindow : Window
             Canvas.SetTop(circle, random.Next(-100, 100));
         }
     }
+
+
+    private void NewButton_Click(object sender, RoutedEventArgs e)
+    {
+        var boomText = this.FindControl<TextBlock>("BoomText");
+        if (boomText != null)
+        {
+            boomText.IsVisible = true;
+        }
+    }
 }
+
+    
+    
+        
+
+    
+

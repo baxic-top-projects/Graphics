@@ -18,6 +18,7 @@ namespace Graphics
         private double _currentAngle = 0;
         private Random _random = new Random();
 
+<<<<<<< HEAD
         public MainWindow()
         {
             InitializeComponent();
@@ -52,6 +53,56 @@ namespace Graphics
             if (moveCircleBtn != null)
                 moveCircleBtn.Click += MoveCircle_Click;
         }
+=======
+    <!-- Сообщение о краже (твое) -->
+    <TextBlock x:Name="MessageText"
+               Text="Ваши данные украдены"
+               Foreground="Red"
+               FontSize="24"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Top"
+               Margin="0,20,0,0"
+               IsVisible="False" />
+
+    <!-- Сообщение BOOM -->
+    <TextBlock x:Name="BoomText"
+               Text="BOOM!!!!!!!!!"
+               FontSize="48"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               IsVisible="False">
+      <TextBlock.Foreground>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="Orange" Offset="0" />
+          <GradientStop Color="Red" Offset="1" />
+        </LinearGradientBrush>
+      </TextBlock.Foreground>
+    </TextBlock>
+
+    <!-- ПРАВАЯ панель с чекбоксом (твой чекбокс-картинка) -->
+    <StackPanel Orientation="Vertical"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="20">
+      
+      <!-- Твой чекбокс с картинкой -->
+      <CheckBox x:Name="DataCheckBox"
+                IsChecked="False"
+                Width="100"
+                Height="100"
+                Margin="0,0,0,20">
+        <CheckBox.Content>
+          <Image Source="avares://Graphics/images.jfif" Stretch="Uniform" />
+        </CheckBox.Content>
+      </CheckBox>
+      
+      <!-- НИЖНЯЯ панель с кнопками -->
+      <StackPanel Orientation="Horizontal"
+                  HorizontalAlignment="Center"
+                  Spacing="10">
+>>>>>>> 96a3344d5761038475116ac0c73fc7da5b88dcf5
         
         private void OnPointerMoved(object? sender, PointerEventArgs e)
         {
@@ -59,6 +110,7 @@ namespace Graphics
             _cursorPosition = e.GetPosition(this);
         }
         
+<<<<<<< HEAD
         private void OnAnimationTick(object? sender, ElapsedEventArgs e)
         {
             if (_triangle == null) return;
@@ -119,3 +171,38 @@ namespace Graphics
         }
     }
 }
+=======
+        <Button Content="Сдвинуть"
+                Width="120" Height="35"
+                Background="#2196F3"
+                Foreground="White"
+                Click="MoveCircle_Click"/>
+      </StackPanel>
+      
+
+      <!-- ДОБАВЛЕННАЯ КНОПКА под панелью с кнопками -->
+      <Button Content="Бум"
+              Width="250" Height="40"
+              Background="#FF5722"
+              Foreground="White"
+              Margin="0,20,0,0"
+              HorizontalAlignment="Center"
+              Click="NewButton_Click"/>
+
+      <StackPanel Spacing="10" Margin="10">
+        
+    
+        <!-- Поле для ввода максимального количества точек -->
+        <NumericUpDown Value="{Binding MaxVisibleTicks}" 
+                       Minimum="1" 
+                       Maximum="1000000" 
+                       Increment="50"
+                       FormatString="F0"/>
+    
+        
+      </StackPanel>
+
+    </StackPanel>
+  </Grid>
+</Window>
+>>>>>>> 96a3344d5761038475116ac0c73fc7da5b88dcf5
