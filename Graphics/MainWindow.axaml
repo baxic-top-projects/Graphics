@@ -56,6 +56,18 @@
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Spacing="15">
+          <Button x:Name="AddTenButton"
+                  Content="➕ +10 к счётчику"
+                  Click="AddTenButton_Click"
+                  Background="#fdcb6e" />
+          <Button x:Name="CounterButton"
+                  Content="Счетчик: 0"
+                  Click="CounterButton_Click"
+                  Background="#00b894" />
+          <Button x:Name="ClearButton"
+                  Content="🧹 Очистить поле"
+                  Click="ClearButton_Click"
+                  Background="#6c5ce7" />
           <Button x:Name="Action1Button"
                   Content="💾 СКАЧАЙ MAX"
                   Click="Action1_Click"
@@ -64,10 +76,13 @@
                   Content="🎨 Действие 2"
                   Click="Action2_Click" />
           <Button x:Name="Action3Button"
+                  Content="⚡ Действие 3"
+                  Click="Action3_Click" />
+          <Button x:Name="BoomButton"
                   Content="💥 БОМ!"
                   Click="ToggleBoom_Click"
                   Background="#FF5722" />
-          <Button x:Name="ToggleCheckBox"
+          <Button x:Name="ToggleMessageButton"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
         </StackPanel>
@@ -122,6 +137,12 @@
             </Border>
           </StackPanel>
         </Border>
+        <Button x:Name="AboutButton"
+                Content="ℹ️ О приложении"
+                Click="AboutButton_Click"/>
+        <Border Background="#1a1a2e"
+                CornerRadius="6"
+                Padding="15"/>
 
       </StackPanel>
 
