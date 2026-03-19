@@ -206,4 +206,10 @@ public partial class MainWindow : Window
             CalculatorDisplay.Text = "Error";
         }
     }
+
+    private void SnakeButton_Click(object? sender, RoutedEventArgs e)
+    {
+        var snakeWindow = new SnakeWindow();
+        snakeWindow.Show();
+    }
 }

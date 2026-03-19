@@ -1,0 +1,179 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Graphics.SnakeWindow"
+        Title="🐍 Змейка"
+        Width="900" Height="700"
+        MinWidth="600" MinHeight="500"
+        Background="#1a1a2e"
+        WindowStartupLocation="CenterOwner"
+        Focusable="True">
+
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#3d3d5c" />
+      <Setter Property="Foreground" Value="#eaeaea" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="15,10" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#4a4a6a" />
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="#2d2d44" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <!-- Заголовок -->
+    <Border DockPanel.Dock="Top"
+            Background="#2d2d44"
+            Padding="20,15">
+      <Grid>
+        <StackPanel HorizontalAlignment="Center">
+          <TextBlock Text="🐍 Змейка"
+                     FontSize="28"
+                     FontWeight="Bold"
+                     Foreground="#eaeaea"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="Управляйте стрелками или WASD"
+                     FontSize="14"
+                     Foreground="#b0b0b0"
+                     HorizontalAlignment="Center"
+                     Margin="0,5,0,0" />
+        </StackPanel>
+        
+        <!-- Счёт -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Spacing="20">
+          <Border Background="#1a1a2e"
+                  CornerRadius="6"
+                  Padding="15,8">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="🍎 Счёт:"
+                         FontSize="16"
+                         Foreground="#eaeaea"
+                         VerticalAlignment="Center" />
+              <TextBlock x:Name="ScoreText"
+                         Text="0"
+                         FontSize="20"
+                         FontWeight="Bold"
+                         Foreground="#00b894"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Border Background="#1a1a2e"
+                  CornerRadius="6"
+                  Padding="15,8">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="🏆 Рекорд:"
+                         FontSize="16"
+                         Foreground="#eaeaea"
+                         VerticalAlignment="Center" />
+              <TextBlock x:Name="HighScoreText"
+                         Text="0"
+                         FontSize="20"
+                         FontWeight="Bold"
+                         Foreground="#fdcb6e"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Игровое поле -->
+    <Grid x:Name="GameGrid"
+          Background="#0f0f1a"
+          Margin="20">
+      <Border Background="#16213e"
+              CornerRadius="10"
+              BorderBrush="#3d3d5c"
+              BorderThickness="2"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+        <Canvas x:Name="GameCanvas"
+                Width="600"
+                Height="500" />
+      </Border>
+      
+      <!-- Сообщение о начале игры -->
+      <Border x:Name="StartMessage"
+              Background="#80000000"
+              CornerRadius="10"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Padding="40,30">
+        <StackPanel HorizontalAlignment="Center" Spacing="15">
+          <TextBlock Text="🐍 Змейка"
+                     FontSize="36"
+                     FontWeight="Bold"
+                     Foreground="#eaeaea"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="Нажмите ПРОБЕЛ для старта"
+                     FontSize="18"
+                     Foreground="#00b894"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="Управление: стрелки или WASD"
+                     FontSize="14"
+                     Foreground="#b0b0b0"
+                     HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+
+      <!-- Сообщение о конце игры -->
+      <Border x:Name="GameOverMessage"
+              Background="#80000000"
+              CornerRadius="10"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Padding="40,30"
+              IsVisible="False">
+        <StackPanel HorizontalAlignment="Center" Spacing="15">
+          <TextBlock Text="💀 Игра окончена!"
+                     FontSize="36"
+                     FontWeight="Bold"
+                     Foreground="#ff4444"
+                     HorizontalAlignment="Center" />
+          <TextBlock x:Name="FinalScoreText"
+                     Text="Счёт: 0"
+                     FontSize="20"
+                     Foreground="#eaeaea"
+                     HorizontalAlignment="Center" />
+          <Button x:Name="RestartButton"
+                  Content="🔄 Играть снова"
+                  Click="RestartButton_Click"
+                  Background="#00b894"
+                  Padding="30,15"
+                  FontSize="16" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- Кнопки управления -->
+    <Border DockPanel.Dock="Bottom"
+            Background="#2d2d44"
+            Padding="20,15">
+      <StackPanel Orientation="Horizontal"
+                  HorizontalAlignment="Center"
+                  Spacing="15">
+        <Button x:Name="StartButton"
+                Content="▶️ Старт"
+                Click="StartButton_Click"
+                Background="#00b894" />
+        <Button x:Name="PauseButton"
+                Content="⏸️ Пауза"
+                Click="PauseButton_Click"
+                Background="#fdcb6e" />
+        <Button x:Name="StopButton"
+                Content="⏹️ Стоп"
+                Click="StopButton_Click"
+                Background="#e74c3c" />
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

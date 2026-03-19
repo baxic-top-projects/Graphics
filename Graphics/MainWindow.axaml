@@ -258,6 +258,11 @@
                   Content="🎆 Салют"
                   Click="Fireworks_Click"
                   Background="#9C27B0" />
+          <!-- Кнопка Змейка -->
+          <Button x:Name="SnakeButton"
+                  Content="🐍 Змейка"
+                  Click="SnakeButton_Click"
+                  Background="#00b894" />
         </StackPanel>
       </Border>
     </Grid>
