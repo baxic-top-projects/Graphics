@@ -49,7 +49,7 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками (ВСЕ КНОПКИ ЗДЕСЬ) -->
+      <!-- Статус бар с кнопками -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
@@ -70,6 +70,11 @@
           <Button x:Name="ToggleCheckBox"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
+          <!-- Кнопка Салют -->
+          <Button x:Name="FireworksButton"
+                  Content="🎆 Салют"
+                  Click="Fireworks_Click"
+                  Background="#9C27B0" />
         </StackPanel>
       </Border>
     </Grid>
@@ -150,6 +155,17 @@
           </LinearGradientBrush>
         </TextBlock.Foreground>
       </TextBlock>
+
+      <!-- Сообщение САЛЮТ -->
+      <TextBlock x:Name="FireworksText"
+                 Text="🎆 САЛЮТ!!! 🎆"
+                 FontSize="56"
+                 FontWeight="Bold"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Foreground="Orange"
+                 IsVisible="False" />
+
     </Grid>
   </DockPanel>
 </Window>
