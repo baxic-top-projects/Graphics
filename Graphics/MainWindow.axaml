@@ -56,6 +56,10 @@
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Spacing="15">
+          <Button x:Name="ClearButton"
+                  Content="🧹 Очистить поле"
+                  Click="ClearButton_Click"
+                  Background="#6c5ce7" />
           <Button x:Name="Action1Button"
                   Content="💾 СКАЧАЙ MAX"
                   Click="Action1_Click"

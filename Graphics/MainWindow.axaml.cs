@@ -10,6 +10,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+    private void ClearButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = string.Empty;
+    }
 
     private void Action1_Click(object? sender, RoutedEventArgs e)
     {
