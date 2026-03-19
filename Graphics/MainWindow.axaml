@@ -2,7 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Graphics.MainWindow"
         Title="Graphics — Avalonia UI"
-        Width="1000" Height="800"
+        Width="1000" Height="
+        800"
         MinWidth="600" MinHeight="400"
         Background="#1a1a2e">
   
