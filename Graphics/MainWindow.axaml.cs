@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using System.Diagnostics;
 
 namespace Graphics;
 
@@ -9,10 +10,22 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+    private void ClearButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = string.Empty;
+    }
 
     private void Action1_Click(object? sender, RoutedEventArgs e)
     {
-        InputTextBox.Text = "Действие 1 выполнено!";
+        // Открываем сайт https://max.ru/ 3 раза подряд
+        for (int i = 0; i < 3; i++)
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://max.ru/",
+                UseShellExecute = true
+            });
+        }
     }
 
     private void Action2_Click(object? sender, RoutedEventArgs e)

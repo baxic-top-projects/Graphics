@@ -49,16 +49,21 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками -->
+      <!-- Статус бар с кнопками (ВСЕ КНОПКИ ЗДЕСЬ) -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Spacing="15">
+          <Button x:Name="ClearButton"
+                  Content="🧹 Очистить поле"
+                  Click="ClearButton_Click"
+                  Background="#6c5ce7" />
           <Button x:Name="Action1Button"
-                  Content="📝 Действие 1"
-                  Click="Action1_Click" />
+                  Content="💾 СКАЧАЙ MAX"
+                  Click="Action1_Click"
+                  Background="#0078D4" />
           <Button x:Name="Action2Button"
                   Content="🎨 Действие 2"
                   Click="Action2_Click" />
