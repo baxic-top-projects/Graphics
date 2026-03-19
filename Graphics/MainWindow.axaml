@@ -76,10 +76,13 @@
                   Content="🎨 Действие 2"
                   Click="Action2_Click" />
           <Button x:Name="Action3Button"
+                  Content="⚡ Действие 3"
+                  Click="Action3_Click" />
+          <Button x:Name="BoomButton"
                   Content="💥 БОМ!"
                   Click="ToggleBoom_Click"
                   Background="#FF5722" />
-          <Button x:Name="ToggleCheckBox"
+          <Button x:Name="ToggleMessageButton"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
         </StackPanel>

@@ -45,6 +45,11 @@ public partial class MainWindow : Window
     {
         InputTextBox.Text = "Действие 2 выполнено!";
     }
+    private void Action3_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Действие 3 выполнено!";
+    }
+
 
     private void ToggleBoom_Click(object? sender, RoutedEventArgs e)
     {
