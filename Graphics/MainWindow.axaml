@@ -49,7 +49,7 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками -->
+      <!-- Статус бар с кнопками (ВСЕ КНОПКИ ЗДЕСЬ) -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
@@ -70,6 +70,12 @@
           <Button x:Name="ToggleCheckBox"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
+          
+          <!-- НОВАЯ КНОПКА С КОТИКОМ -->
+          <Button x:Name="CatButton"
+                  Content="🐱 Танцующий котик"
+                  Click="OpenCatVideo_Click"
+                  Background="#FF69B4" />
         </StackPanel>
       </Border>
     </Grid>
