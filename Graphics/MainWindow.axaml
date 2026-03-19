@@ -56,6 +56,14 @@
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Spacing="15">
+          <Button x:Name="AddTenButton"
+                  Content="➕ +10 к счётчику"
+                  Click="AddTenButton_Click"
+                  Background="#fdcb6e" />
+          <Button x:Name="CounterButton"
+                  Content="Счетчик: 0"
+                  Click="CounterButton_Click"
+                  Background="#00b894" />
           <Button x:Name="ClearButton"
                   Content="🧹 Очистить поле"
                   Click="ClearButton_Click"
@@ -129,6 +137,11 @@
             </Border>
           </StackPanel>
         </Border>
+        <Button x:Name="AboutButton"
+                Content="ℹ️ О приложении"/>
+        <Border Background="#1a1a2e"
+                CornerRadius="6"
+                Padding="15"/>
 
       </StackPanel>
 

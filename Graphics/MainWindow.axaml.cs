@@ -6,9 +6,20 @@ namespace Graphics;
 
 public partial class MainWindow : Window
 {
+    private int _counter = 0;
     public MainWindow()
     {
         InitializeComponent();
+    }
+    private void CounterButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _counter++;
+        CounterButton.Content = $"Счетчик: {_counter}";
+    }
+    private void AddTenButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _counter += 10;
+        CounterButton.Content = $"Счетчик: {_counter}";
     }
     private void ClearButton_Click(object? sender, RoutedEventArgs e)
     {
