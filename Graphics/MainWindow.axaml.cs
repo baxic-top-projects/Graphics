@@ -63,6 +63,12 @@ public partial class MainWindow : Window
     {
         BoomText.IsVisible = !BoomText.IsVisible;
     }
+    private void Doks_Click(object? sender, RoutedEventArgs e)
+    {
+        DoksTekst.IsVisible = !DoksTekst.IsVisible;
+    }
+
+   
 
     private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
     {
