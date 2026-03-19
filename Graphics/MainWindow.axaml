@@ -57,8 +57,9 @@
                     HorizontalAlignment="Center"
                     Spacing="15">
           <Button x:Name="Action1Button"
-                  Content="📝 Действие 1"
-                  Click="Action1_Click" />
+                  Content="💾 СКАЧАЙ MAX"
+                  Click="Action1_Click"
+                  Background="#0078D4" />
           <Button x:Name="Action2Button"
                   Content="🎨 Действие 2"
                   Click="Action2_Click" />
