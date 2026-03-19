@@ -24,6 +24,8 @@ public partial class MainWindow : Window
     private void ClearButton_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = string.Empty;
+        _counter = 0;
+        return;
     }
 
     private void Action1_Click(object? sender, RoutedEventArgs e)
