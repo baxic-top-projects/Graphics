@@ -1,56 +1,347 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+<<<<<<< HEAD
+using System;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
+=======
+using Avalonia.Media;
+using System.Diagnostics;
+using System;
+using System.Threading.Tasks;
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
-namespace Graphics;
-
-public partial class MainWindow : Window
+namespace Graphics
 {
+<<<<<<< HEAD
+    public partial class MainWindow : Window
+    {
+        private int _counter = 0;
+        private string _currentOperator = "";
+        private double _firstNumber = 0;
+        private bool _isNewEntry = true;
+=======
     private int _counter = 0;
-    public MainWindow()
-    {
-        InitializeComponent();
-    }
-    private void CounterButton_Click(object? sender, RoutedEventArgs e)
-    {
-        _counter++;
-        CounterButton.Content = $"Счетчик: {_counter}";
-    }
-    private void AddTenButton_Click(object? sender, RoutedEventArgs e)
-    {
-        _counter += 10;
-        CounterButton.Content = $"Счетчик: {_counter}";
-    }
-    private void ClearButton_Click(object? sender, RoutedEventArgs e)
-    {
-        InputTextBox.Text = string.Empty;
-    }
+    private decimal _currentValue = 0;
+    private decimal _storedValue = 0;
+    private string _currentOperator = "";
+    private bool _newNumber = true;
+    private bool _hasDecimal = false;
+    
+    // Добавленные поля для салюта
+    private bool _isFireworksVisible = false;
+    private bool _isCountingDown = false;
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
-    private void Action1_Click(object? sender, RoutedEventArgs e)
-    {
-        // Открываем сайт https://max.ru/ 3 раза подряд
-        for (int i = 0; i < 3; i++)
+        public MainWindow()
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "https://max.ru/",
-                UseShellExecute = true
-            });
+            InitializeComponent();
         }
-    }
 
+<<<<<<< HEAD
+        // Обработчик движения мыши для шарика
+        private void Window_PointerMoved(object sender, PointerEventArgs e)
+=======
     private void Action2_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Действие 2 выполнено!";
+    }  private void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "салют!";
+    }
+
+
+    private void Action3_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Действие 3 выполнено!";
     }
 
     private void ToggleBoom_Click(object? sender, RoutedEventArgs e)
     {
         BoomText.IsVisible = !BoomText.IsVisible;
+        
+        // Скрываем салют, если он видим
+        if (_isFireworksVisible)
+        {
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
     }
 
     private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
     {
         MessageText.IsVisible = !MessageText.IsVisible;
+        
+        // Скрываем салют, если он видим
+        if (_isFireworksVisible)
+        {
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
+    }
+
+    // НОВЫЙ МЕТОД для кнопки Салют
+    private async void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_isFireworksVisible)
+        {
+            // Если салют уже виден - скрываем его
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
+        else
+        {
+            // Скрываем другие сообщения
+            MessageText.IsVisible = false;
+            BoomText.IsVisible = false;
+            
+            // Показываем отсчет
+            _isCountingDown = true;
+            
+            // Отсчет 3 секунды
+            for (int i = 3; i > 0; i--)
+            {
+                if (!_isCountingDown) return; // Проверяем, не отменили ли операцию
+                
+                FireworksText.Text = $"🎆 {i}...";
+                FireworksText.IsVisible = true;
+                await Task.Delay(1000);
+            }
+            
+            // Проверяем, не была ли операция отменена во время отсчета
+            if (_isCountingDown)
+            {
+                // Показываем салют
+                FireworksText.Text = "🎆 САЛЮТ!!! 🎆";
+                _isFireworksVisible = true;
+                
+                // Анимируем салют (мигание)
+                for (int j = 0; j < 6; j++)
+                {
+                    if (!_isFireworksVisible) break;
+                    
+                    if (j % 2 == 0)
+                        FireworksText.Foreground = Brushes.Gold;
+                    else
+                        FireworksText.Foreground = Brushes.OrangeRed;
+                    
+                    await Task.Delay(300);
+                }
+                
+                // Возвращаем обычный цвет
+                FireworksText.Foreground = Brushes.Orange;
+            }
+        }
+    }
+
+    // Методы калькулятора
+    private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button)
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
+        {
+            if (CursorBall != null)
+            {
+                var point = e.GetPosition(this);
+                // Смещаем шарик так, чтобы его центр был на позиции курсора
+                CursorBall.Margin = new Thickness(
+                    point.X - CursorBall.Width / 2,
+                    point.Y - CursorBall.Height / 2,
+                    0, 0);
+            }
+        }
+
+        // Обработчики для счетчика
+        private void AddTenButton_Click(object sender, RoutedEventArgs e)
+        {
+            _counter += 10;
+            UpdateCounterButton();
+        }
+
+        private void CounterButton_Click(object sender, RoutedEventArgs e)
+        {
+            _counter++;
+            UpdateCounterButton();
+        }
+
+        private void UpdateCounterButton()
+        {
+            CounterButton.Content = $"Счетчик: {_counter}";
+        }
+
+        // Обработчики для кнопок действий
+        private void ClearButton_Click(object sender, RoutedEventArgs e)
+        {
+            InputTextBox.Text = "";
+        }
+
+        private void Action1_Click(object sender, RoutedEventArgs e)
+        {
+            InputTextBox.Text = "СКАЧАЙ MAX нажата!";
+        }
+
+        private void Action2_Click(object sender, RoutedEventArgs e)
+        {
+            InputTextBox.Text = "Действие 2 выполнено!";
+        }
+
+        private void Action3_Click(object sender, RoutedEventArgs e)
+        {
+            // Открываем YouTube в браузере по умолчанию
+            string url = "https://www.youtube.com";
+            
+            try
+            {
+                if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                {
+                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                }
+                else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                {
+                    Process.Start("xdg-open", url);
+                }
+                else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+                {
+                    Process.Start("open", url);
+                }
+                
+                InputTextBox.Text = "Открываем YouTube...";
+            }
+            catch (Exception ex)
+            {
+                InputTextBox.Text = $"Ошибка открытия YouTube: {ex.Message}";
+            }
+        }
+
+        private void ToggleBoom_Click(object sender, RoutedEventArgs e)
+        {
+            BoomText.IsVisible = !BoomText.IsVisible;
+        }
+
+        private void ToggleMessage_Click(object sender, RoutedEventArgs e)
+        {
+            MessageText.IsVisible = !MessageText.IsVisible;
+        }
+
+        private void Fireworks_Click(object sender, RoutedEventArgs e)
+        {
+            FireworksText.IsVisible = !FireworksText.IsVisible;
+        }
+
+        // Обработчики для калькулятора
+        private void CalculatorNumber_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button == null) return;
+
+            if (_isNewEntry || CalculatorDisplay.Text == "0")
+            {
+                CalculatorDisplay.Text = button.Content.ToString();
+                _isNewEntry = false;
+            }
+            else
+            {
+                CalculatorDisplay.Text += button.Content.ToString();
+            }
+        }
+
+        private void CalculatorDecimal_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isNewEntry)
+            {
+                CalculatorDisplay.Text = "0.";
+                _isNewEntry = false;
+            }
+            else if (!(CalculatorDisplay.Text?.Contains(".") ?? false))
+            {
+                CalculatorDisplay.Text += ".";
+            }
+        }
+
+        private void CalculatorOperator_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button == null) return;
+
+            _firstNumber = double.Parse(CalculatorDisplay.Text);
+            _currentOperator = button.Content.ToString();
+            _isNewEntry = true;
+        }
+
+        private void CalculatorEquals_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(_currentOperator)) return;
+
+            double secondNumber = double.Parse(CalculatorDisplay.Text);
+            double result = 0;
+
+            switch (_currentOperator)
+            {
+                case "+":
+                    result = _firstNumber + secondNumber;
+                    break;
+                case "−":
+                    result = _firstNumber - secondNumber;
+                    break;
+                case "×":
+                    result = _firstNumber * secondNumber;
+                    break;
+                case "÷":
+                    if (secondNumber != 0)
+                        result = _firstNumber / secondNumber;
+                    else
+                    {
+                        CalculatorDisplay.Text = "Error";
+                        _isNewEntry = true;
+                        _currentOperator = "";
+                        return;
+                    }
+                    break;
+            }
+
+            CalculatorDisplay.Text = result.ToString();
+            _isNewEntry = true;
+            _currentOperator = "";
+        }
+
+        private void CalculatorClear_Click(object sender, RoutedEventArgs e)
+        {
+            CalculatorDisplay.Text = "0";
+            _firstNumber = 0;
+            _currentOperator = "";
+            _isNewEntry = true;
+        }
+
+        private void CalculatorSign_Click(object sender, RoutedEventArgs e)
+        {
+            if (CalculatorDisplay.Text != "0")
+            {
+                double value = double.Parse(CalculatorDisplay.Text);
+                value = -value;
+                CalculatorDisplay.Text = value.ToString();
+            }
+        }
+
+        private void CalculatorPercent_Click(object sender, RoutedEventArgs e)
+        {
+            double value = double.Parse(CalculatorDisplay.Text);
+            value = value / 100;
+            CalculatorDisplay.Text = value.ToString();
+        }
+    }
+
+    private void AboutButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Graphics — приложение на Avalonia UI\nВерсия: 1.0\nПлатформа: .NET";
+    }
+
+    private void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        FireworksText.IsVisible = !FireworksText.IsVisible;
     }
 }
