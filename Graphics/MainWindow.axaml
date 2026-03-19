@@ -5,8 +5,7 @@
         Width="900" Height="600"
         MinWidth="600" MinHeight="400"
         Background="#1a1a2e"
-        WindowState="Maximized"
-        PointerMoved="Window_PointerMoved">
+        WindowState="Maximized">
 
   <Window.Styles>
     <Style Selector="Button">
@@ -365,7 +364,7 @@
               Classes="cursor-ball"
               HorizontalAlignment="Left"
               VerticalAlignment="Top"
-              Margin="0,,0,0,0" />
+              Margin="0,0,0,0" />
 
     </Grid>
   </DockPanel>
