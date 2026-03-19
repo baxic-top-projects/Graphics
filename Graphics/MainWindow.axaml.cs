@@ -60,8 +60,12 @@ public partial class MainWindow : Window
     private void Action2_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Действие 2 выполнено!";
+    }  private void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "салют!";
     }
-    
+
+
     private void Action3_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Действие 3 выполнено!";

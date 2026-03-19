@@ -234,8 +234,9 @@
                   Content="🎨 Действие 2"
                   Click="Action2_Click" />
           <Button x:Name="Action3Button"
-                  Content="⚡ Действие 3"
-                  Click="Action3_Click" />
+                  Content="▶️ YouTube"
+                  Click="Action3_Click"
+                  Background="#FF0000" />
           <Button x:Name="BoomButton"
                   Content="💥 БОМ!"
                   Click="ToggleBoom_Click"
@@ -300,11 +301,16 @@
             </Border>
           </StackPanel>
         </Border>
+        
+        <!-- Кнопка "О приложении" -->
         <Button x:Name="AboutButton"
-                Content="ℹ️ О приложении"/>
-        <Border Background="#1a1a2e"
+                Content="ℹ️ О приложении"
+                Background="#0984e3"
+                Foreground="White"
+                Padding="20,10"
+                FontSize="14"
                 CornerRadius="6"
-                Padding="15"/>
+                HorizontalAlignment="Center" />
 
       </StackPanel>
 
