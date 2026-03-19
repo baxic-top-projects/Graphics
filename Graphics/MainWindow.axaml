@@ -130,6 +130,11 @@
             </Border>
           </StackPanel>
         </Border>
+        <Button x:Name="AboutButton"
+                Content="ℹ️ О приложении"/>
+        <Border Background="#1a1a2e"
+                CornerRadius="6"
+                Padding="15"/>
 
       </StackPanel>
 
