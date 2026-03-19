@@ -257,7 +257,7 @@ namespace Graphics
                 CalculatorDisplay.Text = "0.";
                 _isNewEntry = false;
             }
-            else if (!CalculatorDisplay.Text.Contains("."))
+            else if (!(CalculatorDisplay.Text?.Contains(".") ?? false))
             {
                 CalculatorDisplay.Text += ".";
             }
@@ -333,5 +333,15 @@ namespace Graphics
             value = value / 100;
             CalculatorDisplay.Text = value.ToString();
         }
+    }
+
+    private void AboutButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Graphics — приложение на Avalonia UI\nВерсия: 1.0\nПлатформа: .NET";
+    }
+
+    private void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        FireworksText.IsVisible = !FireworksText.IsVisible;
     }
 }
