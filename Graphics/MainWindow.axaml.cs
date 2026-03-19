@@ -2,26 +2,148 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+<<<<<<< HEAD
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+=======
+using Avalonia.Media;
+using System.Diagnostics;
+using System;
+using System.Threading.Tasks;
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
 namespace Graphics
 {
+<<<<<<< HEAD
     public partial class MainWindow : Window
     {
         private int _counter = 0;
         private string _currentOperator = "";
         private double _firstNumber = 0;
         private bool _isNewEntry = true;
+=======
+    private int _counter = 0;
+    private decimal _currentValue = 0;
+    private decimal _storedValue = 0;
+    private string _currentOperator = "";
+    private bool _newNumber = true;
+    private bool _hasDecimal = false;
+    
+    // Добавленные поля для салюта
+    private bool _isFireworksVisible = false;
+    private bool _isCountingDown = false;
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
         public MainWindow()
         {
             InitializeComponent();
         }
 
+<<<<<<< HEAD
         // Обработчик движения мыши для шарика
         private void Window_PointerMoved(object sender, PointerEventArgs e)
+=======
+    private void Action2_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Действие 2 выполнено!";
+    }  private void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "салют!";
+    }
+
+
+    private void Action3_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Действие 3 выполнено!";
+    }
+
+    private void ToggleBoom_Click(object? sender, RoutedEventArgs e)
+    {
+        BoomText.IsVisible = !BoomText.IsVisible;
+        
+        // Скрываем салют, если он видим
+        if (_isFireworksVisible)
+        {
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
+    }
+
+    private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
+    {
+        MessageText.IsVisible = !MessageText.IsVisible;
+        
+        // Скрываем салют, если он видим
+        if (_isFireworksVisible)
+        {
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
+    }
+
+    // НОВЫЙ МЕТОД для кнопки Салют
+    private async void Fireworks_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_isFireworksVisible)
+        {
+            // Если салют уже виден - скрываем его
+            FireworksText.IsVisible = false;
+            _isFireworksVisible = false;
+            _isCountingDown = false;
+        }
+        else
+        {
+            // Скрываем другие сообщения
+            MessageText.IsVisible = false;
+            BoomText.IsVisible = false;
+            
+            // Показываем отсчет
+            _isCountingDown = true;
+            
+            // Отсчет 3 секунды
+            for (int i = 3; i > 0; i--)
+            {
+                if (!_isCountingDown) return; // Проверяем, не отменили ли операцию
+                
+                FireworksText.Text = $"🎆 {i}...";
+                FireworksText.IsVisible = true;
+                await Task.Delay(1000);
+            }
+            
+            // Проверяем, не была ли операция отменена во время отсчета
+            if (_isCountingDown)
+            {
+                // Показываем салют
+                FireworksText.Text = "🎆 САЛЮТ!!! 🎆";
+                _isFireworksVisible = true;
+                
+                // Анимируем салют (мигание)
+                for (int j = 0; j < 6; j++)
+                {
+                    if (!_isFireworksVisible) break;
+                    
+                    if (j % 2 == 0)
+                        FireworksText.Foreground = Brushes.Gold;
+                    else
+                        FireworksText.Foreground = Brushes.OrangeRed;
+                    
+                    await Task.Delay(300);
+                }
+                
+                // Возвращаем обычный цвет
+                FireworksText.Foreground = Brushes.Orange;
+            }
+        }
+    }
+
+    // Методы калькулятора
+    private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button)
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
         {
             if (CursorBall != null)
             {
