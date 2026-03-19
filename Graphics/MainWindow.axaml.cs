@@ -1,20 +1,17 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 <<<<<<< HEAD
+<<<<<<< HEAD
 using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
 =======
-using Avalonia.Media;
+>>>>>>> af0a919a6783ec7b14e4c9de924eacdddc0917e9
 using System.Diagnostics;
-using System;
-using System.Threading.Tasks;
->>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
-namespace Graphics
+namespace Graphics;
+
+public partial class MainWindow : Window
 {
+<<<<<<< HEAD
 <<<<<<< HEAD
     public partial class MainWindow : Window
     {
@@ -23,35 +20,71 @@ namespace Graphics
         private double _firstNumber = 0;
         private bool _isNewEntry = true;
 =======
+=======
+>>>>>>> af0a919a6783ec7b14e4c9de924eacdddc0917e9
     private int _counter = 0;
     private decimal _currentValue = 0;
     private decimal _storedValue = 0;
     private string _currentOperator = "";
     private bool _newNumber = true;
     private bool _hasDecimal = false;
+<<<<<<< HEAD
     
     // Добавленные поля для салюта
     private bool _isFireworksVisible = false;
     private bool _isCountingDown = false;
 >>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
+=======
 
-        public MainWindow()
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+>>>>>>> af0a919a6783ec7b14e4c9de924eacdddc0917e9
+
+    private void CounterButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _counter++;
+        CounterButton.Content = $"Счетчик: {_counter}";
+    }
+
+    private void AddTenButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _counter += 10;
+        CounterButton.Content = $"Счетчик: {_counter}";
+    }
+
+    private void ClearButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = string.Empty;
+        _counter = 0;
+        CounterButton.Content = $"Счетчик: {_counter}";
+    }
+
+    private void Action1_Click(object? sender, RoutedEventArgs e)
+    {
+        for (int i = 0; i < 3; i++)
         {
-            InitializeComponent();
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://max.ru/",
+                UseShellExecute = true
+            });
         }
+<<<<<<< HEAD
 
 <<<<<<< HEAD
         // Обработчик движения мыши для шарика
         private void Window_PointerMoved(object sender, PointerEventArgs e)
 =======
+=======
+    }
+
+>>>>>>> af0a919a6783ec7b14e4c9de924eacdddc0917e9
     private void Action2_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Действие 2 выполнено!";
-    }  private void Fireworks_Click(object? sender, RoutedEventArgs e)
-    {
-        InputTextBox.Text = "салют!";
     }
-
 
     private void Action3_Click(object? sender, RoutedEventArgs e)
     {
@@ -61,32 +94,16 @@ namespace Graphics
     private void ToggleBoom_Click(object? sender, RoutedEventArgs e)
     {
         BoomText.IsVisible = !BoomText.IsVisible;
-        
-        // Скрываем салют, если он видим
-        if (_isFireworksVisible)
-        {
-            FireworksText.IsVisible = false;
-            _isFireworksVisible = false;
-            _isCountingDown = false;
-        }
     }
 
     private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
     {
         MessageText.IsVisible = !MessageText.IsVisible;
-        
-        // Скрываем салют, если он видим
-        if (_isFireworksVisible)
-        {
-            FireworksText.IsVisible = false;
-            _isFireworksVisible = false;
-            _isCountingDown = false;
-        }
     }
 
-    // НОВЫЙ МЕТОД для кнопки Салют
-    private async void Fireworks_Click(object? sender, RoutedEventArgs e)
+    private void Fireworks_Click(object? sender, RoutedEventArgs e)
     {
+<<<<<<< HEAD
         if (_isFireworksVisible)
         {
             // Если салют уже виден - скрываем его
@@ -335,3 +352,141 @@ namespace Graphics
         }
     }
 }
+=======
+        FireworksText.IsVisible = !FireworksText.IsVisible;
+    }
+
+    private void AboutButton_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Graphics — приложение на Avalonia UI\nВерсия: 1.0\nПлатформа: .NET";
+    }
+
+    private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button)
+        {
+            string number = button.Content?.ToString() ?? "0";
+
+            if (_newNumber)
+            {
+                CalculatorDisplay.Text = number;
+                _newNumber = false;
+                _hasDecimal = false;
+            }
+            else
+            {
+                if (CalculatorDisplay.Text == "0" && number != "00")
+                    CalculatorDisplay.Text = number;
+                else
+                    CalculatorDisplay.Text += number;
+            }
+
+            _currentValue = decimal.Parse(CalculatorDisplay.Text);
+        }
+    }
+
+    private void CalculatorDecimal_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!_hasDecimal)
+        {
+            if (_newNumber)
+            {
+                CalculatorDisplay.Text = "0.";
+                _newNumber = false;
+            }
+            else if (!(CalculatorDisplay.Text?.Contains(".") ?? false))
+            {
+                CalculatorDisplay.Text += ".";
+            }
+            _hasDecimal = true;
+        }
+    }
+
+    private void CalculatorOperator_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button)
+        {
+            string op = button.Content?.ToString() ?? "+";
+
+            if (!string.IsNullOrEmpty(_currentOperator) && !_newNumber)
+            {
+                Calculate();
+            }
+
+            _storedValue = _currentValue;
+            _currentOperator = op switch
+            {
+                "÷" => "/",
+                "×" => "*",
+                "−" => "-",
+                _ => op
+            };
+            _newNumber = true;
+            _hasDecimal = false;
+        }
+    }
+
+    private void CalculatorEquals_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!string.IsNullOrEmpty(_currentOperator))
+        {
+            Calculate();
+            _currentOperator = "";
+            _newNumber = true;
+        }
+    }
+
+    private void CalculatorClear_Click(object? sender, RoutedEventArgs e)
+    {
+        CalculatorDisplay.Text = "0";
+        _currentValue = 0;
+        _storedValue = 0;
+        _currentOperator = "";
+        _newNumber = true;
+        _hasDecimal = false;
+    }
+
+    private void CalculatorSign_Click(object? sender, RoutedEventArgs e)
+    {
+        _currentValue = -_currentValue;
+        CalculatorDisplay.Text = _currentValue.ToString();
+    }
+
+    private void CalculatorPercent_Click(object? sender, RoutedEventArgs e)
+    {
+        _currentValue = _storedValue * (_currentValue / 100);
+        CalculatorDisplay.Text = _currentValue.ToString();
+    }
+
+    private void Calculate()
+    {
+        try
+        {
+            switch (_currentOperator)
+            {
+                case "+":
+                    _currentValue = _storedValue + _currentValue;
+                    break;
+                case "-":
+                    _currentValue = _storedValue - _currentValue;
+                    break;
+                case "*":
+                    _currentValue = _storedValue * _currentValue;
+                    break;
+                case "/":
+                    if (_currentValue != 0)
+                        _currentValue = _storedValue / _currentValue;
+                    else
+                        CalculatorDisplay.Text = "Error";
+                    break;
+            }
+
+            CalculatorDisplay.Text = _currentValue.ToString();
+        }
+        catch
+        {
+            CalculatorDisplay.Text = "Error";
+        }
+    }
+}
+>>>>>>> af0a919a6783ec7b14e4c9de924eacdddc0917e9
