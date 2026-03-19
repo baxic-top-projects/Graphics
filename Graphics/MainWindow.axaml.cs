@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-
+<<<<<<< HEAD
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -15,14 +15,14 @@ using System.Threading.Tasks;
 
 namespace Graphics
 {
-
+<<<<<<< HEAD
     public partial class MainWindow : Window
     {
         private int _counter = 0;
         private string _currentOperator = "";
         private double _firstNumber = 0;
         private bool _isNewEntry = true;
-
+=======
     private int _counter = 0;
     private decimal _currentValue = 0;
     private decimal _storedValue = 0;
@@ -33,17 +33,17 @@ namespace Graphics
     // Добавленные поля для салюта
     private bool _isFireworksVisible = false;
     private bool _isCountingDown = false;
-
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
 
         public MainWindow()
         {
             InitializeComponent();
         }
 
-
+<<<<<<< HEAD
         // Обработчик движения мыши для шарика
         private void Window_PointerMoved(object sender, PointerEventArgs e)
-
+=======
     private void Action2_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Действие 2 выполнено!";
@@ -143,7 +143,7 @@ namespace Graphics
     private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is Button button)
-
+>>>>>>> 192c32f78f06352658e070f78b0f0f5b2bb1f1ab
         {
             if (CursorBall != null)
             {
@@ -257,7 +257,7 @@ namespace Graphics
                 CalculatorDisplay.Text = "0.";
                 _isNewEntry = false;
             }
-            else if (!(CalculatorDisplay.Text?.Contains(".") ?? false))
+            else if (!CalculatorDisplay.Text.Contains("."))
             {
                 CalculatorDisplay.Text += ".";
             }
@@ -333,15 +333,5 @@ namespace Graphics
             value = value / 100;
             CalculatorDisplay.Text = value.ToString();
         }
-    }
-
-    private void AboutButton_Click(object? sender, RoutedEventArgs e)
-    {
-        InputTextBox.Text = "Graphics — приложение на Avalonia UI\nВерсия: 1.0\nПлатформа: .NET";
-    }
-
-    private void Fireworks_Click(object? sender, RoutedEventArgs e)
-    {
-        FireworksText.IsVisible = !FireworksText.IsVisible;
     }
 }
