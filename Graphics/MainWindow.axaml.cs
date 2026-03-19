@@ -16,6 +16,11 @@ public partial class MainWindow : Window
         _counter++;
         CounterButton.Content = $"Счетчик: {_counter}";
     }
+    private void AddTenButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _counter += 10;
+        CounterButton.Content = $"Счетчик: {_counter}";
+    }
     private void ClearButton_Click(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = string.Empty;
