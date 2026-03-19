@@ -70,12 +70,6 @@
           <Button x:Name="ToggleCheckBox"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
-          
-          <!-- НОВАЯ КНОПКА С КОТИКОМ -->
-          <Button x:Name="CatButton"
-                  Content="🐱 Танцующий котик"
-                  Click="OpenCatVideo_Click"
-                  Background="#FF69B4" />
         </StackPanel>
       </Border>
     </Grid>
