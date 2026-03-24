@@ -7,8 +7,17 @@
         Background="{DynamicResource MainBackground}"
         WindowState="Maximized"
         PointerMoved="Window_PointerMoved">
+    
+    <!-- ДИНАМИЧЕСКИЕ РЕСУРСЫ (4-5 строк) -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="MainBackground" Color="#1a1a2e" />
+        <SolidColorBrush x:Key="PanelBackground" Color="#2d2d44" />
+        <SolidColorBrush x:Key="PrimaryForeground" Color="#eaeaea" />
+        <SolidColorBrush x:Key="SecondaryForeground" Color="#b0b0b0" />
+        <SolidColorBrush x:Key="ButtonBackground" Color="#3d3d5c" />
+    </Window.Resources>
 
-  <Window.Styles>
+    <Window.Styles>
     <Style Selector="Button">
       <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
