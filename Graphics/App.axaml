@@ -4,11 +4,4 @@
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
-  
-    <Application.Resources>
-        <ResourceDictionary>
-            <!-- Основной цвет приложения -->
-            <SolidColorBrush x:Key="PrimaryBrush" Color="#1976D2"/>
-        </ResourceDictionary>
-    </Application.Resources>
 </Application>
