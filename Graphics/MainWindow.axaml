@@ -234,7 +234,7 @@
           <TextBlock Text="Принять" 
                      Foreground="#eaeaea" 
                      VerticalAlignment="Center"
-                     Width = "300"/>
+                     Width = "100"/>
 
           <Button x:Name="AddTenButton"
                   Content="➕ +10 к счётчику"
