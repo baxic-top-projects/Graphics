@@ -491,7 +491,85 @@ public partial class MainWindow : Window
     {
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
+    }private void ShowRandomTime_Click(object? sender, RoutedEventArgs e)
+{
+    try
+    {
+        // Получаем текущее время и дату
+        string currentTime = DateTime.Now.ToString("HH:mm:ss");
+        string currentDate = DateTime.Now.ToString("dd.MM.yyyy");
+        string timeMessage = $"🕐 {currentTime}\n📅 {currentDate}";
+        
+        // Устанавливаем текст
+        RandomTimeText.Text = timeMessage;
+        
+        // Получаем размеры GameGrid
+        var grid = this.FindControl<Avalonia.Controls.Grid>("GameGrid");
+        if (grid != null)
+        {
+            // Принудительно обновляем макет для получения корректных размеров
+            grid.UpdateLayout();
+            
+            // Рассчитываем максимальные координаты с отступами
+            double maxX = Math.Max(0, grid.Bounds.Width - 250);
+            double maxY = Math.Max(0, grid.Bounds.Height - 80);
+            
+            // Генерируем случайные координаты
+            var random = new Random();
+            double randomX = random.NextDouble() * maxX;
+            double randomY = random.NextDouble() * maxY;
+            
+            // Устанавливаем позицию
+            RandomTimeText.Margin = new Thickness(randomX, randomY, 0, 0);
+            RandomTimeText.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
+            RandomTimeText.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        }
+        
+        // Показываем текст
+        RandomTimeText.IsVisible = true;
+        
+        // Анимация появления
+        RandomTimeText.Opacity = 0;
+        var fadeInTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(20)
+        };
+        int fadeSteps = 0;
+        fadeInTimer.Tick += (s, args) =>
+        {
+            fadeSteps++;
+            RandomTimeText.Opacity = fadeSteps / 10.0;
+            if (fadeSteps >= 10)
+                fadeInTimer.Stop();
+        };
+        fadeInTimer.Start();
+        
+        // Автоматически скрываем через 3 секунды с анимацией исчезновения
+        DispatcherTimer.RunOnce(() =>
+        {
+            var fadeOutTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(20)
+            };
+            int fadeOutSteps = 10;
+            fadeOutTimer.Tick += (s, args) =>
+            {
+                fadeOutSteps--;
+                RandomTimeText.Opacity = fadeOutSteps / 10.0;
+                if (fadeOutSteps <= 0)
+                {
+                    fadeOutTimer.Stop();
+                    RandomTimeText.IsVisible = false;
+                }
+            };
+            fadeOutTimer.Start();
+        }, TimeSpan.FromSeconds(3));
     }
+    catch (Exception ex)
+    {
+        InputTextBox.Text = $"Ошибка: {ex.Message}";
+    }
+}
 
     private void OpenDocs_Click(object sender, RoutedEventArgs e)
     {
