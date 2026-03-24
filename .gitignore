@@ -1,6 +1,26 @@
-/obj
-/.idea
-/bin
-/bin
-/Graphics/obj
-/Graphics/bin
+# .NET Core
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.suo.user
+
+# Rider
+.idea/
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Files to ignore
+*.log
+*.tmp
