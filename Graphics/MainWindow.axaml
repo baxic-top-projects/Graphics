@@ -11,14 +11,22 @@
   <Window.Resources>
     <!-- Динамический словарь сообщений уведомлений -->
     <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
+        </ResourceDictionary>
+      </ResourceDictionary.MergedDictionaries>
+
       <x:String x:Key="NotificationTitle">Уведомление</x:String>
       <x:String x:Key="NotificationMessage">Это динамическое уведомление</x:String>
       <x:String x:Key="NotificationErrorTitle">Ошибка</x:String>
       <x:String x:Key="NotificationErrorMessage">Произошла ошибка</x:String>
+      <x:String x:Key="WebsiteUrl">https://example.com</x:String>
+      <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+      <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
     </ResourceDictionary>
   </Window.Resources>
 
-    
   <Window.Styles>
     <Style Selector="Button">
       <Setter Property="Background" Value="#3d3d5c" />
@@ -110,39 +118,18 @@
     </Style>
   </Window.Styles>
 
-  <Window.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary>
-          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
-        </ResourceDictionary>
-      </ResourceDictionary.MergedDictionaries>
-      
-      <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-      <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-      <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
-    </ResourceDictionary>
-  </Window.Resources>
+  <DockPanel>
+    <!-- Верхняя панель с кнопками -->
+    <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Content="🕐 Показать время"
+                Click="ShowRandomTime_Click"
+                Background="#9b59b6" />
+        <Button Content="Документация" Click="OpenDocs_Click" />
+      </StackPanel>
+    </Border>
 
-    <DockPanel>
-        <!-- Верхняя панель с кнопками -->
-        <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="🕐 Показать время" 
-                        Click="ShowRandomTime_Click"
-                        Background="#9b59b6" />
-                <Button Content="Документация" Click="OpenDocs_Click" />
-            </StackPanel>
-        </Border>
-        <Window.Resources>
-            <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-            <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-
-            <!-- Динамический ресурс для цвета кнопок -->
-            <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#3d3d5c" />
-        </Window.Resources>
-      
-      <!-- Заголовок с калькулятором -->
+    <!-- Заголовок с калькулятором -->
     <Border DockPanel.Dock="Top"
             Background="#2d2d44"
             Padding="30,20">
