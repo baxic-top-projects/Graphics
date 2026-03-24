@@ -4,8 +4,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Metadata;
+using Avalonia.Threading;
 using System;
-using System.Diagnostics;
 using System.Diagnostics;
 
 namespace Graphics;
@@ -18,7 +18,8 @@ public partial class MainWindow : Window
     private string _currentOperator = "";
     private bool _newNumber = true;
     private bool _hasDecimal = false;
-    
+    private int _notificationCount = 0;
+
     // Для динамической смены темы
     private bool _isDarkTheme = true;
 
@@ -159,6 +160,95 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    /// Создаёт динамическое уведомление (Toast Notification)
+    /// </summary>
+    private void ShowNotification(int number, string message, bool isError = false)
+    {
+        // Динамическое создание Border - контейнера уведомления
+        var notification = new Border
+        {
+            Width = 300,
+            Margin = new Thickness(0, 0, 0, 10),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(15),
+            Background = new SolidColorBrush(isError ? Color.Parse("#e74c3c") : Color.Parse("#00b894")),
+            BoxShadow = new BoxShadows(new BoxShadow
+            {
+                OffsetX = 0,
+                OffsetY = 4,
+                Blur = 15,
+                Color = Color.Parse("#40000000")
+            })
+        };
+
+        // Динамическое создание контента
+        var stackPanel = new StackPanel { Spacing = 5 };
+
+        var titleText = new TextBlock
+        {
+            Text = $"Уведомление #{number}",
+            FontSize = 16,
+            FontWeight = FontWeight.Bold,
+            Foreground = Brushes.White
+        };
+
+        var messageText = new TextBlock
+        {
+            Text = message,
+            FontSize = 14,
+            Foreground = Brushes.White,
+            TextWrapping = TextWrapping.Wrap
+        };
+
+        stackPanel.Children.Add(titleText);
+        stackPanel.Children.Add(messageText);
+
+        notification.Child = stackPanel;
+
+        // Добавляем в контейнер
+        var container = NotificationContainer;
+        container.Children.Add(notification);
+
+        // Анимация появления
+        notification.Opacity = 0;
+        var fadeInTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(20)
+        };
+        int fadeSteps = 0;
+        fadeInTimer.Tick += (s, e) =>
+        {
+            fadeSteps++;
+            notification.Opacity = fadeSteps / 10.0;
+            if (fadeSteps >= 10)
+                fadeInTimer.Stop();
+        };
+        fadeInTimer.Start();
+
+        // Автоудаление через 3 секунды
+        DispatcherTimer.RunOnce(() =>
+        {
+            // Анимация исчезновения
+            var fadeOutTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(20)
+            };
+            int fadeOutSteps = 10;
+            fadeOutTimer.Tick += (s, e) =>
+            {
+                fadeOutSteps--;
+                notification.Opacity = fadeOutSteps / 10.0;
+                if (fadeOutSteps <= 0)
+                {
+                    fadeOutTimer.Stop();
+                    container.Children.Remove(notification);
+                }
+            };
+            fadeOutTimer.Start();
+        }, TimeSpan.FromSeconds(3));
+    }
+
     // Остальные методы остаются без изменений...
     private void CounterButton_Click(object? sender, RoutedEventArgs e)
     {
@@ -230,6 +320,16 @@ public partial class MainWindow : Window
     public void Click2(object? sender, RoutedEventArgs e)
     {
         InputTextBox.Text = "Спасибо за ознакомление с соглашением!";
+    }
+
+    private void NotificationButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _notificationCount++;
+        ShowNotification(
+            _notificationCount,
+            $"Это динамическое уведомление создано в {DateTime.Now:HH:mm:ss}",
+            isError: _notificationCount % 5 == 0
+        );
     }
 
     private void Fireworks_Click(object? sender, RoutedEventArgs e)

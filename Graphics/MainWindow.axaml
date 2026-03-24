@@ -360,7 +360,8 @@
                 Padding="20,10"
                 FontSize="14"
                 CornerRadius="6"
-                HorizontalAlignment="Center" />
+                HorizontalAlignment="Center"
+                Click="AboutButton_Click" />
 
       </StackPanel>
 
