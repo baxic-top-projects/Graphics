@@ -4,99 +4,23 @@
         Title="Graphics — Avalonia UI"
         Width="900" Height="600"
         MinWidth="600" MinHeight="400"
-        Background="#1a1a2e"
+        Background="{DynamicResource WindowBg}"
         WindowState="Maximized"
         PointerMoved="Window_PointerMoved">
 
-    
-  <Window.Styles>
-    <Style Selector="Button">
-      <Setter Property="Background" Value="#3d3d5c" />
-      <Setter Property="Foreground" Value="#eaeaea" />
-      <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="20,10" />
-      <Setter Property="FontSize" Value="14" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="Cursor" Value="Hand" />
-    </Style>
-    <Style Selector="Button:pointerover">
-      <Setter Property="Background" Value="#4a4a6a" />
-    </Style>
-    <Style Selector="Button:pressed">
-      <Setter Property="Background" Value="#2d2d44" />
-    </Style>
-    <Style Selector="CheckBox:checked">
-      <Setter Property="Foreground" Value="Green" />
-    </Style>
-    <!-- Стили для калькулятора -->
-    <Style Selector="Border.calculator">
-      <Setter Property="Background" Value="#2d2d44" />
-      <Setter Property="CornerRadius" Value="8" />
-      <Setter Property="Padding" Value="10" />
-      <Setter Property="BoxShadow" Value="0 4 15 #00000040" />
-    </Style>
-    <Style Selector="Button.calculator-button">
-      <Setter Property="Background" Value="#3d3d5c" />
-      <Setter Property="Foreground" Value="#eaeaea" />
-      <Setter Property="FontSize" Value="16" />
-      <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="Width" Value="45" />
-      <Setter Property="Height" Value="45" />
-      <Setter Property="Margin" Value="3" />
-      <Setter Property="CornerRadius" Value="4" />
-    </Style>
-    <Style Selector="Button.calculator-button:pointerover">
-      <Setter Property="Background" Value="#4a4a6a" />
-    </Style>
-    <Style Selector="Button.calculator-button.operator">
-      <Setter Property="Background" Value="#f39c12" />
-    </Style>
-    <Style Selector="Button.calculator-button.operator:pointerover">
-      <Setter Property="Background" Value="#e67e22" />
-    </Style>
-    <Style Selector="Button.calculator-button.equals">
-      <Setter Property="Background" Value="#00b894" />
-    </Style>
-    <Style Selector="Button.calculator-button.equals:pointerover">
-      <Setter Property="Background" Value="#00a884" />
-    </Style>
-    <Style Selector="Button.calculator-button.clear">
-      <Setter Property="Background" Value="#e74c3c" />
-    </Style>
-    <Style Selector="Button.calculator-button.clear:pointerover">
-      <Setter Property="Background" Value="#c0392b" />
-    </Style>
-    <Style Selector="TextBox.calculator-display">
-      <Setter Property="Background" Value="#1a1a2e" />
-      <Setter Property="Foreground" Value="#eaeaea" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="BorderBrush" Value="#4a4a6a" />
-      <Setter Property="CornerRadius" Value="4" />
-      <Setter Property="Padding" Value="10" />
-      <Setter Property="FontSize" Value="20" />
-      <Setter Property="TextAlignment" Value="Right" />
-      <Setter Property="IsReadOnly" Value="True" />
-    </Style>
-    <!-- Стиль для шарика -->
-    <Style Selector="Border.cursor-ball">
-      <Setter Property="Width" Value="20" />
-      <Setter Property="Height" Value="20" />
-      <Setter Property="CornerRadius" Value="10" />
-      <Setter Property="Background" Value="#808080" />
-      <Setter Property="BoxShadow" Value="0 0 10 #ffffff40" />
-      <Setter Property="ZIndex" Value="1000" />
-    </Style>
-  </Window.Styles>
-
-    <Window.Resources>
-        <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-        <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-    </Window.Resources>
+  <Window.Resources>
+    <!-- Динамические ресурсы -->
+    <SolidColorBrush x:Key="WindowBg" Color="#1a1a2e" />
+    <SolidColorBrush x:Key="PanelBg" Color="#2d2d44" />
+    <SolidColorBrush x:Key="ButtonBg" Color="#3d3d5c" />
+    <SolidColorBrush x:Key="TextColor" Color="#eaeaea" />
+    <x:String x:Key="WebsiteUrl">https://example.com</x:String>
+    <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+  </Window.Resources>
 
     <DockPanel>
         <!-- Верхняя панель с кнопками для открытия сайта -->
-        <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource PanelBg}" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
                 <Button Content="Документация"
                         Click="OpenDocs_Click" />
@@ -106,14 +30,14 @@
       
       <!-- Заголовок с калькулятором -->
     <Border DockPanel.Dock="Top"
-            Background="#2d2d44"
+            Background="{DynamicResource PanelBg}"
             Padding="30,20">
       <Grid>
         <StackPanel HorizontalAlignment="Center">
           <TextBlock Text="Добро пожаловать в Graphics"
                      FontSize="32"
                      FontWeight="Bold"
-                     Foreground="#eaeaea"
+                     Foreground="{DynamicResource TextColor}"
                      HorizontalAlignment="Center" />
           <TextBlock Text="Приложение на C# с Avalonia UI"
                      FontSize="14"
@@ -233,7 +157,7 @@
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
       <!-- Статус бар с кнопками -->
-      <Border Background="#2d2d44"
+      <Border Background="{DynamicResource PanelBg}"
               Padding="20,15"
               VerticalAlignment="Bottom">
         <StackPanel Orientation="Horizontal"
@@ -247,7 +171,7 @@
                     IsChecked="False" 
                     Click="Click2"/>
           <TextBlock Text="Принять" 
-                     Foreground="#eaeaea" 
+                     Foreground="{DynamicResource TextColor}" 
                      VerticalAlignment="Center"
                      Width = "100"/>
 
@@ -303,7 +227,7 @@
                   Spacing="20">
 
         <!-- Текстовое поле -->
-        <Border Background="#2d2d44"
+        <Border Background="{DynamicResource PanelBg}"
                 CornerRadius="10"
                 Padding="20"
                 BoxShadow="0 4 15 #00000030">
@@ -325,7 +249,7 @@
         </Border>
 
         <!-- Информационная панель -->
-        <Border Background="#2d2d44"
+        <Border Background="{DynamicResource PanelBg}"
                 CornerRadius="10"
                 Padding="20"
                 Margin="0,20,0,0"
