@@ -339,6 +339,12 @@
                     MinWidth="120"
                     FontSize="14"
                     Padding="15,8" />
+            <Button x:Name="MetalBtn" 
+                    Content="Металлическая кнопка" 
+                    Background="{StaticResource MetalGradient}"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
           </StackPanel>
         </StackPanel>
       </Border>
