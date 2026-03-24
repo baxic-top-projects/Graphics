@@ -47,6 +47,15 @@ public partial class SnakeWindow : Window
 
     private void SnakeWindow_KeyDown(object? sender, KeyEventArgs e)
     {
+        // Перезапуск при проигрыше
+        if (!_isRunning && GameOverMessage.IsVisible && e.Key == Key.Space)
+        {
+            GameOverMessage.IsVisible = false;
+            StartGame();
+            return;
+        }
+
+        // Запуск игры
         if (!_isRunning && e.Key == Key.Space)
         {
             StartGame();

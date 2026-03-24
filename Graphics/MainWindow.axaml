@@ -11,16 +11,31 @@
   <Window.Resources>
     <!-- Динамический словарь сообщений уведомлений -->
     <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
+        </ResourceDictionary>
+      </ResourceDictionary.MergedDictionaries>
+        
+        <x:String x:Key="BtnText">Нажми</x:String>
       <x:String x:Key="NotificationTitle">Уведомление</x:String>
       <x:String x:Key="NotificationMessage">Это динамическое уведомление</x:String>
       <x:String x:Key="NotificationErrorTitle">Ошибка</x:String>
       <x:String x:Key="NotificationErrorMessage">Произошла ошибка</x:String>
+      <x:String x:Key="WebsiteUrl">https://example.com</x:String>
+      <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+        <SolidColorBrush x:Key="BtnColor" Color="#3d5c5c"/>
+      <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
     </ResourceDictionary>
   </Window.Resources>
 
-    
   <Window.Styles>
-    <Style Selector="Button">
+      <Style Selector="Button">
+          <Setter Property="Background" Value="{DynamicResource BtnColor}"/>
+          <Setter Property="Foreground" Value="White"/>
+          <Setter Property="Padding" Value="20,10"/>
+      </Style>
+      <Style Selector="Button">
       <Setter Property="Background" Value="#3d3d5c" />
       <Setter Property="Foreground" Value="#eaeaea" />
       <Setter Property="BorderThickness" Value="0" />
@@ -110,39 +125,18 @@
     </Style>
   </Window.Styles>
 
-  <Window.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary>
-          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
-        </ResourceDictionary>
-      </ResourceDictionary.MergedDictionaries>
-      
-      <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-      <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-      <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
-    </ResourceDictionary>
-  </Window.Resources>
+  <DockPanel>
+    <!-- Верхняя панель с кнопками -->
+    <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Content="🕐 Показать время"
+                Click="ShowRandomTime_Click"
+                Background="#9b59b6" />
+        <Button Content="Документация" Click="OpenDocs_Click" />
+      </StackPanel>
+    </Border>
 
-    <DockPanel>
-        <!-- Верхняя панель с кнопками -->
-        <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="🕐 Показать время" 
-                        Click="ShowRandomTime_Click"
-                        Background="#9b59b6" />
-                <Button Content="Документация" Click="OpenDocs_Click" />
-            </StackPanel>
-        </Border>
-        <Window.Resources>
-            <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-            <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-
-            <!-- Динамический ресурс для цвета кнопок -->
-            <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#3d3d5c" />
-        </Window.Resources>
-      
-      <!-- Заголовок с калькулятором -->
+    <!-- Заголовок с калькулятором -->
     <Border DockPanel.Dock="Top"
             Background="#2d2d44"
             Padding="30,20">
@@ -270,69 +264,102 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками -->
+      <!-- Статус бар с кнопками - два ряда -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
-        <StackPanel Orientation="Horizontal"
+        <StackPanel Orientation="Vertical"
                     HorizontalAlignment="Center"
-                    Spacing="15">
+                    Spacing="10">
+          
+          <!-- Первый ряд кнопок -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Spacing="15">
+          
+            <Button x:Name="Clicks"
+                    Content="📄 Пользовательское соглашение" />
+            <CheckBox x:Name="DataCheckBox"
+                      IsChecked="False" />
+            <TextBlock Text="Принять"
+                       Foreground="#eaeaea"
+                       VerticalAlignment="Center"
+                       Width="100"/>
+          
+            <Button x:Name="AddTenButton"
+                    Content="➕ +10 к счётчику"
+                    Click="AddTenButton_Click"
+                    Background="Red" />
+            <Button x:Name="CounterButton"
+                    Content="Счетчик: 0"
+                    Click="CounterButton_Click"
+                    Background="#00b894" />
+            <Button x:Name="ClearButton"
+                    Content="🧹 Очистить поле"
+                    Click="ClearButton_Click"
+                    Background="#6c5ce7" />
+          
+            <Button x:Name="Action1Button"
+                    Content="💾 СКАЧАЙ MAX"
+                    Click="Action1_Click"
+                    Background="#0078D4" />
+            <Button x:Name="Action2Button"
+                    Content="🎨 Действие 2"
+                    Click="Action2_Click" />
+            <Button x:Name="Action3Button"
+                    Content="▶️ YouTube"
+                    Click="Action3_Click"
+                    Background="#FF0000" />
+            <Button x:Name="BoomButton"
+                    Content="💥 БОМ!"
+                    Click="ToggleBoom_Click"
+                    Background="#FF5722" />
+            <Button x:Name="ToggleMessageButton"
+                    Content="🔒 Показать сообщение"
+                    Click="ToggleMessage_Click" />
+          
+            <Button x:Name="NotificationButton"
+                    Content="🔔 Уведомление"
+                    Click="NotificationButton_Click"
+                    Background="#e84393" />
+            <Button x:Name="FireworksButton"
+                    Content="🎆 Салют"
+                    Click="Fireworks_Click"
+                    Background="#9C27B0" />
+          </StackPanel>
+          
+          <!-- Второй ряд кнопок -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Spacing="15">
+            <Button x:Name="SnakeButton"
+                    Content="🐍 Змейка"
+                    Click="SnakeButton_Click"
+                    Background="#00b894"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+            <Button x:Name="SnowButton"
+                    Content="❄️ Снег"
+                    Click="ToggleSnow_Click"
+                    Background="#4A90E2"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
 
-          <Button x:Name="Clicks"
-                  Content="📄 Пользовательское соглашение" />
-          <CheckBox x:Name="DataCheckBox"
-                    IsChecked="False" />
-          <TextBlock Text="Принять"
-                     Foreground="#eaeaea"
-                     VerticalAlignment="Center"
-                     Width = "100"/>
+            <Button x:Name="MetalBtn" 
+                    Content="Металлическая кнопка" 
+                    Background="{StaticResource MetalGradient}"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
 
-          <Button x:Name="AddTenButton"
-                  Content="➕ +10 к счётчику"
-                  Click="AddTenButton_Click"
-                  Background="Red" />
-          <Button x:Name="CounterButton"
-                  Content="Счетчик: 0"
-                  Click="CounterButton_Click"
-                  Background="#00b894" />
-          <Button x:Name="ClearButton"
-                  Content="🧹 Очистить поле"
-                  Click="ClearButton_Click"
-                  Background="#6c5ce7" />
+            
+            <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>
+            
 
-          <Button x:Name="Action1Button"
-                  Content="💾 СКАЧАЙ MAX"
-                  Click="Action1_Click"
-                  Background="#0078D4" />
-          <Button x:Name="Action2Button"
-                  Content="🎨 Действие 2"
-                  Click="Action2_Click" />
-          <Button x:Name="Action3Button"
-                  Content="▶️ YouTube"
-                  Click="Action3_Click"
-                  Background="#FF0000" />
-          <Button x:Name="BoomButton"
-                  Content="💥 БОМ!"
-                  Click="ToggleBoom_Click"
-                  Background="#FF5722" />
-          <Button x:Name="ToggleMessageButton"
-                  Content="🔒 Показать сообщение"
-                  Click="ToggleMessage_Click" />
-          <!-- Кнопка Уведомление -->
-          <Button x:Name="NotificationButton"
-                  Content="🔔 Уведомление"
-                  Click="NotificationButton_Click"
-                  Background="#e84393" />
-          <!-- Кнопка Салют -->
-          <Button x:Name="FireworksButton"
-                  Content="🎆 Салют"
-                  Click="Fireworks_Click"
-                  Background="#9C27B0" />
-          <!-- Кнопка Змейка -->
-          <Button x:Name="SnakeButton"
-                  Content="🐍 Змейка"
-                  Click="SnakeButton_Click"
-                  Background="#00b894" />
+          </StackPanel>
+          
         </StackPanel>
       </Border>
     </Grid>
@@ -456,9 +483,9 @@
               Margin="0,0,0,0"
               IsHitTestVisible="False" />
       
-      <Button x:Name="MyButton" 
-              Content="Послать докс" 
-              HorizontalAlignment="Center" 
+      <Button x:Name="MyButton"
+              Content="Послать докс"
+              HorizontalAlignment="Center"
               VerticalAlignment="Center"
               Padding="10,5"
               Background="DarkSlateGray"
@@ -472,6 +499,14 @@
                  VerticalAlignment="Stretch"
                  IsVisible="False">
       </TextBlock>
+
+      <!-- Canvas для снежинок -->
+      <Canvas x:Name="SnowCanvas"
+              IsHitTestVisible="False" />
+      
+      
+          
+      
 
     </Grid>
   </DockPanel>

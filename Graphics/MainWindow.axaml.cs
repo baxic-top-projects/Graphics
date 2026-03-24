@@ -40,7 +40,7 @@ public partial class MainWindow : Window
         
         // Инициализация таймера для снежинок (ДОБАВЛЕНО)
         snowTimer = new System.Timers.Timer();
-        snowTimer.Interval = 30;
+        snowTimer.Interval = 50; // Более плавная анимация
         snowTimer.Elapsed += SnowTimer_Elapsed;
     }
 
@@ -266,7 +266,7 @@ public partial class MainWindow : Window
     // Класс для снежинки
     private class Snowflake
     {
-        public TextBlock TextBlock { get; set; }
+        public TextBlock TextBlock { get; set; } = null!;
         public double X { get; set; }
         public double Y { get; set; }
         public double Speed { get; set; }
@@ -277,26 +277,26 @@ public partial class MainWindow : Window
     private void ToggleSnow_Click(object? sender, RoutedEventArgs e)
     {
         isSnowing = !isSnowing;
-        
+
         var button = sender as Button;
         if (isSnowing)
         {
-            button.Content = "❄️ Снег (вкл)";
-            button.Background = new SolidColorBrush(Color.Parse("#E67E22"));
+            button!.Content = "❄️ Снег (вкл)";
+            button!.Background = new SolidColorBrush(Color.Parse("#E67E22"));
             StartSnow();
         }
         else
         {
-            button.Content = "❄️ Снег";
-            button.Background = new SolidColorBrush(Color.Parse("#4A90E2"));
+            button!.Content = "❄️ Снег";
+            button!.Background = new SolidColorBrush(Color.Parse("#4A90E2"));
             StopSnow();
         }
     }
     
     private void StartSnow()
     {
-        // Создаем 30 снежинок
-        for (int i = 0; i < 30; i++)
+        // Создаем 100 снежинок для красивого эффекта
+        for (int i = 0; i < 100; i++)
         {
             CreateSnowflake();
         }
@@ -306,13 +306,13 @@ public partial class MainWindow : Window
     private void StopSnow()
     {
         snowTimer.Stop();
-        
+
         // Очищаем все снежинки в потоке UI
         Dispatcher.UIThread.Post(() =>
         {
             foreach (var snowflake in snowflakes)
             {
-                if (SnowCanvas.Children.Contains(snowflake.TextBlock))
+                if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
                     SnowCanvas.Children.Remove(snowflake.TextBlock);
             }
             snowflakes.Clear();
@@ -326,30 +326,31 @@ public partial class MainWindow : Window
             var snowflakeText = new TextBlock
             {
                 Text = GetRandomSnowflakeSymbol(),
-                Foreground = new SolidColorBrush(Colors.White),
-                FontSize = random.Next(12, 28),
-                Opacity = random.NextDouble() * 0.6 + 0.4
+                Foreground = new SolidColorBrush(Color.FromRgb(255, 255, 255)),
+                FontSize = random.Next(16, 32),
+                Opacity = random.NextDouble() * 0.5 + 0.5
             };
-            
-            double canvasWidth = SnowCanvas.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800;
-            double canvasHeight = SnowCanvas.Bounds.Height > 0 ? SnowCanvas.Bounds.Height : 600;
-            
+
+            double canvasWidth = SnowCanvas?.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800;
+            double canvasHeight = SnowCanvas?.Bounds.Height > 0 ? SnowCanvas.Bounds.Height : 600;
+
             double x = random.NextDouble() * canvasWidth;
-            double y = random.NextDouble() * canvasHeight - canvasHeight;
-            
+            // Начинаем сверху за пределами экрана
+            double y = random.NextDouble() * -200 - 50;
+
             Canvas.SetLeft(snowflakeText, x);
             Canvas.SetTop(snowflakeText, y);
-            SnowCanvas.Children.Add(snowflakeText);
-            
+            SnowCanvas?.Children.Add(snowflakeText);
+
             var snowflake = new Snowflake
             {
                 TextBlock = snowflakeText,
                 X = x,
                 Y = y,
-                Speed = random.NextDouble() * 2 + 0.5,
-                Drift = random.NextDouble() * 1.5 - 0.75
+                Speed = random.NextDouble() * 1 + 0.3, // Медленное падение
+                Drift = random.NextDouble() * 0.5 - 0.25 // Плавное покачивание
             };
-            
+
             snowflakes.Add(snowflake);
         });
     }
@@ -360,39 +361,39 @@ public partial class MainWindow : Window
         return symbols[random.Next(symbols.Length)];
     }
     
-    private void SnowTimer_Elapsed(object sender, ElapsedEventArgs e)
+    private void SnowTimer_Elapsed(object? sender, ElapsedEventArgs e)
     {
         if (!isSnowing) return;
-        
+
         Dispatcher.UIThread.Post(() =>
         {
-            double canvasWidth = SnowCanvas.Bounds.Width;
-            double canvasHeight = SnowCanvas.Bounds.Height;
-            
+            double canvasWidth = SnowCanvas?.Bounds.Width ?? 0;
+            double canvasHeight = SnowCanvas?.Bounds.Height ?? 0;
+
             if (canvasWidth <= 0 || canvasHeight <= 0) return;
-            
-            // Добавляем новые снежинки
-            if (snowflakes.Count < 50 && random.NextDouble() < 0.2)
+
+            // Добавляем новые снежинки сверху для непрерывного снега
+            if (snowflakes.Count < 150 && random.NextDouble() < 0.15)
             {
                 CreateSnowflake();
             }
-            
+
             // Обновляем позиции
             for (int i = snowflakes.Count - 1; i >= 0; i--)
             {
                 var snowflake = snowflakes[i];
-                
+
                 snowflake.Y += snowflake.Speed;
-                snowflake.X += snowflake.Drift;
-                
-                if (snowflake.Y > canvasHeight + 50 || 
-                    snowflake.X < -50 || 
+                snowflake.X += Math.Sin(snowflake.Y / 50) * 0.3 + snowflake.Drift; // Волнообразное движение
+
+                if (snowflake.Y > canvasHeight + 50 ||
+                    snowflake.X < -50 ||
                     snowflake.X > canvasWidth + 50)
                 {
-                    if (SnowCanvas.Children.Contains(snowflake.TextBlock))
+                    if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
                         SnowCanvas.Children.Remove(snowflake.TextBlock);
                     snowflakes.RemoveAt(i);
-                    
+
                     if (isSnowing)
                     {
                         CreateSnowflake();
@@ -402,10 +403,11 @@ public partial class MainWindow : Window
                 {
                     Canvas.SetLeft(snowflake.TextBlock, snowflake.X);
                     Canvas.SetTop(snowflake.TextBlock, snowflake.Y);
-                    
-                    if (random.NextDouble() < 0.02)
+
+                    // Мягкое мерцание
+                    if (random.NextDouble() < 0.01)
                     {
-                        snowflake.TextBlock.Opacity = random.NextDouble() * 0.6 + 0.3;
+                        snowflake.TextBlock.Opacity = random.NextDouble() * 0.3 + 0.6;
                     }
                 }
             }
@@ -757,5 +759,11 @@ public partial class MainWindow : Window
             // Можно добавить обработку ошибок или вывод сообщения
             Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
         }
+    }
+    
+    private void Button_Click(object? sender, RoutedEventArgs e)
+    {
+        Resources["BtnText"] = "Нажато!";
+        Resources["BtnColor"] = new SolidColorBrush(Colors.Red);
     }
 }
