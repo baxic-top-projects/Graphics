@@ -58,7 +58,7 @@ public partial class MainWindow : Window
             this.Resources["AppVersion"] = versionString;
 
         // Обновляем дату сборки
-        var buildDate = System.IO.File.GetLastWriteTime(System.Reflection.Assembly.GetExecutingAssembly().Location);
+        var buildDate = System.IO.File.GetLastWriteTime(AppContext.BaseDirectory);
         if (this.Resources.ContainsKey("AppBuildDate"))
             this.Resources["AppBuildDate"] = buildDate.Year.ToString();
     }
@@ -133,8 +133,8 @@ public partial class MainWindow : Window
         this.Resources["CurrentUpdateUrl"] = $"https://updates.example.com/{randomUpdate}";
 
         // Показываем сообщение об обновлении
-        var newDocsUrl = (string)this.Resources["CurrentDocsUrl"];
-        var newSupportUrl = (string)this.Resources["CurrentSupportUrl"];
+        var newDocsUrl = (string?)this.Resources["CurrentDocsUrl"];
+        var newSupportUrl = (string?)this.Resources["CurrentSupportUrl"];
 
         InputTextBox.Text = $"URL-адреса обновлены!\nДокументация: {newDocsUrl}\nПоддержка: {newSupportUrl}";
 
@@ -350,9 +350,9 @@ public partial class MainWindow : Window
 
     private void AboutButton_Click(object? sender, RoutedEventArgs e)
     {
-        var version = (string)this.Resources["AppVersion"];
-        var buildDate = (string)this.Resources["AppBuildDate"];
-        var developer = (string)this.Resources["DeveloperName"];
+        var version = (string?)this.Resources["AppVersion"];
+        var buildDate = (string?)this.Resources["AppBuildDate"];
+        var developer = (string?)this.Resources["DeveloperName"];
 
         InputTextBox.Text =
             $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
@@ -496,7 +496,7 @@ public partial class MainWindow : Window
     private void OpenDocs_Click(object sender, RoutedEventArgs e)
     {
         // Используем динамический URL из ресурсов
-        var url = (string)Resources["CurrentDocsUrl"];
+        var url = (string?)Resources["CurrentDocsUrl"];
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
