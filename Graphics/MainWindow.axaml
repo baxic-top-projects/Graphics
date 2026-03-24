@@ -254,6 +254,11 @@
           <Button x:Name="ToggleMessageButton"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
+          <!-- Кнопка Уведомление -->
+          <Button x:Name="NotificationButton"
+                  Content="🔔 Уведомление"
+                  Click="NotificationButton_Click"
+                  Background="#e84393" />
           <!-- Кнопка Салют -->
           <Button x:Name="FireworksButton"
                   Content="🎆 Салют"
@@ -270,6 +275,11 @@
 
     <!-- Центральная область -->
     <Grid x:Name="GameGrid" Margin="40">
+      <!-- Контейнер для динамических уведомлений -->
+      <Grid x:Name="NotificationContainer"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="20" />
       <StackPanel HorizontalAlignment="Center"
                   VerticalAlignment="Center"
                   Spacing="20">
