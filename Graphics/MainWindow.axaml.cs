@@ -343,4 +343,31 @@ public partial class MainWindow : Window
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
     }
+    private void OpenDocs_Click(object sender, RoutedEventArgs e)
+    {
+        var url = (string)Resources["DocsUrl"];
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            // Можно добавить обработку ошибок или вывод сообщения
+            Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
+        }
+    }
+
+    private void Click2(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "спасибо за ознакомление с соглашением!";
+    }
+
+    private void Click1(object? sender, RoutedEventArgs e)
+    {
+        InputTextBox.Text = "Общие положения Настоящее соглашение регулирует использование программного обеспечения. Используя его, вы соглашаетесь с условиями.\nПрава и обязанности пользователя Используйте программу только в законных целях. Запрещено модифицировать, копировать или распространять без разрешения. Не использовать для незаконных действий.\nОграничение ответственности Мы не несем ответственности за убытки при использовании программы.\nОбновления и измененияМожем вносить изменения без предварительного уведомления.\nЗавершение использования При нарушении условий доступ прекращается.";
+    }
 }
