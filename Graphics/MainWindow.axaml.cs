@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 
 using Avalonia.Metadata;
@@ -69,13 +71,23 @@ public partial class MainWindow : Window
 
     private void Action3_Click(object? sender, RoutedEventArgs e)
     {
-        InputTextBox.Text = "Действие 3 выполнено!";
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = "https://rutube.ru/",
+            UseShellExecute = true
+        });
     }
 
     private void ToggleBoom_Click(object? sender, RoutedEventArgs e)
     {
         BoomText.IsVisible = !BoomText.IsVisible;
     }
+    private void Doks_Click(object? sender, RoutedEventArgs e)
+    {
+        DoksTekst.IsVisible = !DoksTekst.IsVisible;
+    }
+
+   
 
     private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
     {
@@ -94,6 +106,23 @@ public partial class MainWindow : Window
     private void Fireworks_Click(object? sender, RoutedEventArgs e)
     {
         FireworksText.IsVisible = !FireworksText.IsVisible;
+    }
+
+    private void Window_PointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (CursorBall != null)
+        {
+            // Получаем координаты относительно Grid (центральной области)
+            var grid = this.FindControl<Avalonia.Controls.Grid>("GameGrid");
+            if (grid != null)
+            {
+                var point = e.GetPosition(grid);
+                // Центрируем шарик (размер 20x20, значит -10 для центра)
+                var x = point.X - 10;
+                var y = point.Y - 10;
+                CursorBall.Margin = new Thickness(x, y, 0, 0);
+            }
+        }
     }
 
     private void AboutButton_Click(object? sender, RoutedEventArgs e)
@@ -224,6 +253,12 @@ public partial class MainWindow : Window
         {
             CalculatorDisplay.Text = "Error";
         }
+    }
+
+    private void SnakeButton_Click(object? sender, RoutedEventArgs e)
+    {
+        var snakeWindow = new SnakeWindow();
+        snakeWindow.Show();
     }
 }
 

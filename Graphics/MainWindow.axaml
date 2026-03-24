@@ -5,7 +5,8 @@
         Width="900" Height="600"
         MinWidth="600" MinHeight="400"
         Background="#1a1a2e"
-        WindowState="Maximized">
+        WindowState="Maximized"
+        PointerMoved="Window_PointerMoved">
 
   <Window.Styles>
     <Style Selector="Button">
@@ -271,12 +272,17 @@
                   Content="🎆 Салют"
                   Click="Fireworks_Click"
                   Background="#9C27B0" />
+          <!-- Кнопка Змейка -->
+          <Button x:Name="SnakeButton"
+                  Content="🐍 Змейка"
+                  Click="SnakeButton_Click"
+                  Background="#00b894" />
         </StackPanel>
       </Border>
     </Grid>
 
     <!-- Центральная область -->
-    <Grid Margin="40">
+    <Grid x:Name="GameGrid" Margin="40">
       <StackPanel HorizontalAlignment="Center"
                   VerticalAlignment="Center"
                   Spacing="20">
@@ -377,7 +383,25 @@
               Classes="cursor-ball"
               HorizontalAlignment="Left"
               VerticalAlignment="Top"
-              Margin="0,0,0,0" />
+              Margin="0,0,0,0"
+              IsHitTestVisible="False" />
+      
+      <Button x:Name="MyButton" 
+              Content="Послать докс" 
+              HorizontalAlignment="Center" 
+              VerticalAlignment="Center"
+              Padding="10,5"
+              Background="DarkSlateGray"
+              FontSize="14"
+              Click="Doks_Click"/>
+      <TextBlock x:Name="DoksTekst"
+                 Text="Ваш айпи: 172.16.254.6767676767"
+                 FontSize="30"
+                 FontWeight="Bold"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Stretch"
+                 IsVisible="False">
+      </TextBlock>
 
     </Grid>
   </DockPanel>
