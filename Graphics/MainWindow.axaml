@@ -16,19 +16,26 @@
           <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
         </ResourceDictionary>
       </ResourceDictionary.MergedDictionaries>
-
+        
+        <x:String x:Key="BtnText">Нажми</x:String>
       <x:String x:Key="NotificationTitle">Уведомление</x:String>
       <x:String x:Key="NotificationMessage">Это динамическое уведомление</x:String>
       <x:String x:Key="NotificationErrorTitle">Ошибка</x:String>
       <x:String x:Key="NotificationErrorMessage">Произошла ошибка</x:String>
       <x:String x:Key="WebsiteUrl">https://example.com</x:String>
       <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+        <SolidColorBrush x:Key="BtnColor" Color="#3d5c5c"/>
       <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
     </ResourceDictionary>
   </Window.Resources>
 
   <Window.Styles>
-    <Style Selector="Button">
+      <Style Selector="Button">
+          <Setter Property="Background" Value="{DynamicResource BtnColor}"/>
+          <Setter Property="Foreground" Value="White"/>
+          <Setter Property="Padding" Value="20,10"/>
+      </Style>
+      <Style Selector="Button">
       <Setter Property="Background" Value="#3d3d5c" />
       <Setter Property="Foreground" Value="#eaeaea" />
       <Setter Property="BorderThickness" Value="0" />
@@ -339,13 +346,20 @@
                     MinWidth="120"
                     FontSize="14"
                     Padding="15,8" />
+
             <Button x:Name="MetalBtn" 
                     Content="Металлическая кнопка" 
                     Background="{StaticResource MetalGradient}"
                     MinWidth="120"
                     FontSize="14"
                     Padding="15,8" />
+
+            
+            <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>
+            
+
           </StackPanel>
+          
         </StackPanel>
       </Border>
     </Grid>
@@ -489,6 +503,10 @@
       <!-- Canvas для снежинок -->
       <Canvas x:Name="SnowCanvas"
               IsHitTestVisible="False" />
+      
+      
+          
+      
 
     </Grid>
   </DockPanel>

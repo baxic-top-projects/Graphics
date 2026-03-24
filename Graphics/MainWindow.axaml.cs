@@ -760,4 +760,10 @@ public partial class MainWindow : Window
             Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
         }
     }
+    
+    private void Button_Click(object? sender, RoutedEventArgs e)
+    {
+        Resources["BtnText"] = "Нажато!";
+        Resources["BtnColor"] = new SolidColorBrush(Colors.Red);
+    }
 }
