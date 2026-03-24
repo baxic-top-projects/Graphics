@@ -98,8 +98,7 @@
         <!-- Верхняя панель с кнопками для открытия сайта -->
         <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="Документация"
-                        Click="OpenDocs_Click" />
+                <Button Content="Документация" />
             </StackPanel>
         </Border>
   
@@ -241,13 +240,11 @@
                     Spacing="15">
 
           <Button x:Name="Clicks"
-                  Content="📄 Пользовательское соглашение"
-                  Click="Click1" />
+                  Content="📄 Пользовательское соглашение" />
           <CheckBox x:Name="DataCheckBox"
-                    IsChecked="False" 
-                    Click="Click2"/>
-          <TextBlock Text="Принять" 
-                     Foreground="#eaeaea" 
+                    IsChecked="False" />
+          <TextBlock Text="Принять"
+                     Foreground="#eaeaea"
                      VerticalAlignment="Center"
                      Width = "100"/>
 
