@@ -15,7 +15,7 @@ namespace Graphics;
 public partial class MainWindow : Window
 {
 
-    
+
 
     private int _counter = 0;
     private decimal _currentValue = 0;
@@ -27,8 +27,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        
-        
+
+
     }
 
 
@@ -82,12 +82,13 @@ public partial class MainWindow : Window
     {
         BoomText.IsVisible = !BoomText.IsVisible;
     }
+
     private void Doks_Click(object? sender, RoutedEventArgs e)
     {
         DoksTekst.IsVisible = !DoksTekst.IsVisible;
     }
 
-   
+
 
     private void ToggleMessage_Click(object? sender, RoutedEventArgs e)
     {
@@ -97,7 +98,8 @@ public partial class MainWindow : Window
 
     public void Click1(object? sender, RoutedEventArgs e)
     {
-        InputTextBox.Text = "Права и обязанности пользователяИспользуйте программу только в законных целях. Запрещено модифицировать, копировать или распространять без разрешения. Не использовать для незаконных действий.\nОграничение ответственностиМы не несем ответственности за убытки при использовании программы.\nОбновления и измененияМожем вносить изменения без предварительного уведомления.\nЗавершение использованияПри нарушении условий доступ прекращается.";
+        InputTextBox.Text =
+            "Права и обязанности пользователяИспользуйте программу только в законных целях. Запрещено модифицировать, копировать или распространять без разрешения. Не использовать для незаконных действий.\nОграничение ответственностиМы не несем ответственности за убытки при использовании программы.\nОбновления и измененияМожем вносить изменения без предварительного уведомления.\nЗавершение использованияПри нарушении условий доступ прекращается.";
     }
 
     public void Click2(object? sender, RoutedEventArgs e)
@@ -169,6 +171,7 @@ public partial class MainWindow : Window
             {
                 CalculatorDisplay.Text += ".";
             }
+
             _hasDecimal = true;
         }
     }
@@ -216,17 +219,20 @@ public partial class MainWindow : Window
         _newNumber = true;
         _hasDecimal = false;
     }
+
     private void CalculatorSign_Click(object? sender, RoutedEventArgs e)
     {
         _currentValue = -_currentValue;
         CalculatorDisplay.Text = _currentValue.ToString();
     }
+
     private void CalculatorPercent_Click(object? sender, RoutedEventArgs e)
     {
         _currentValue = _storedValue * (_currentValue / 100);
         CalculatorDisplay.Text = _currentValue.ToString();
     }
-    private void Calculate() 
+
+    private void Calculate()
     {
         try
         {
@@ -262,6 +268,25 @@ public partial class MainWindow : Window
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
     }
-}
+
+    private void OpenDocs_Click(object sender, RoutedEventArgs e)
+    {
+        var url = (string)Resources["DocsUrl"];
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            // Можно добавить обработку ошибок или вывод сообщения
+            Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
+        }
+
+    }
+}    
 
 
