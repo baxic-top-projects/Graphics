@@ -1,7 +1,14 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Graphics.App">
-  <Application.Styles>
-    <FluentTheme />
-  </Application.Styles>
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+  
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Динамический цвет приложения -->
+            <SolidColorBrush x:Key="AccentBrush" Color="#FF5722"/>
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>
