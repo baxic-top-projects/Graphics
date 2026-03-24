@@ -322,10 +322,8 @@
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
           <!-- Кнопка Уведомление -->
-          <Button x:Name="NotificationButton"
-                  Content="🔔 Уведомление"
-                  Click="NotificationButton_Click"
-                  Background="#e84393" />
+          <Button Content="Название кнопки"
+                  Click="ChangeTheme_Click" />
           <!-- Кнопка Салют -->
           <Button x:Name="FireworksButton"
                   Content="🎆 Салют"

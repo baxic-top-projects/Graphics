@@ -415,5 +415,6 @@ public partial class MainWindow : Window
         {
             InputTextBox.Text = $"Ошибка при открытии ссылки: {ex.Message}";
         }
+        
     }
 }
