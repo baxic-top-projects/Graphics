@@ -97,18 +97,41 @@
       <Setter Property="BoxShadow" Value="0 0 10 #ffffff40" />
       <Setter Property="ZIndex" Value="1000" />
     </Style>
+    <!-- Стиль для текста времени -->
+    <Style Selector="TextBlock.time-text">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#f39c12" />
+      <Setter Property="Effect">
+        <Setter.Value>
+          <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.5" />
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Styles>
 
-    <Window.Resources>
-        <x:String x:Key="WebsiteUrl">https://example.com</x:String>
-        <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-    </Window.Resources>
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
+        </ResourceDictionary>
+      </ResourceDictionary.MergedDictionaries>
+      
+      <x:String x:Key="WebsiteUrl">https://example.com</x:String>
+      <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+      <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
+    </ResourceDictionary>
+  </Window.Resources>
 
     <DockPanel>
-        <!-- Верхняя панель с кнопками для открытия сайта -->
+        <!-- Верхняя панель с кнопками -->
         <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="Документация" />
+                <Button Content="🕐 Показать время" 
+                        Click="ShowRandomTime_Click"
+                        Background="#9b59b6" />
+                <Button Content="Документация" Click="OpenDocs_Click" />
             </StackPanel>
         </Border>
   
@@ -409,6 +432,14 @@
                  HorizontalAlignment="Center"
                  VerticalAlignment="Center"
                  Foreground="Orange"
+                 IsVisible="False" />
+
+      <!-- Текстовое поле для отображения времени в случайном месте -->
+      <TextBlock x:Name="RandomTimeText"
+                 Classes="time-text"
+                 Text=""
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"
                  IsVisible="False" />
 
       <!-- Серый шарик, который следит за курсором -->
