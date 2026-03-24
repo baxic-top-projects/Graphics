@@ -161,6 +161,9 @@ public partial class MainWindow : Window
     /// </summary>
     private void ShowNotification(int number, string message, bool isError = false)
     {
+        // Получаем базовый текст из динамического ресурса
+        var baseTitle = (string?)this.Resources["NotificationTitle"] ?? "Уведомление";
+
         // Динамическое создание Border - контейнера уведомления
         var notification = new Border
         {
@@ -183,7 +186,7 @@ public partial class MainWindow : Window
 
         var titleText = new TextBlock
         {
-            Text = $"Уведомление #{number}",
+            Text = $"{baseTitle} #{number}",
             FontSize = 16,
             FontWeight = FontWeight.Bold,
             Foreground = Brushes.White

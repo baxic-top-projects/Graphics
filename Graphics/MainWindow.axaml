@@ -8,6 +8,16 @@
         WindowState="Maximized"
         PointerMoved="Window_PointerMoved">
 
+  <Window.Resources>
+    <!-- Динамический словарь сообщений уведомлений -->
+    <ResourceDictionary>
+      <x:String x:Key="NotificationTitle">Уведомление</x:String>
+      <x:String x:Key="NotificationMessage">Это динамическое уведомление</x:String>
+      <x:String x:Key="NotificationErrorTitle">Ошибка</x:String>
+      <x:String x:Key="NotificationErrorMessage">Произошла ошибка</x:String>
+    </ResourceDictionary>
+  </Window.Resources>
+
     
   <Window.Styles>
     <Style Selector="Button">
