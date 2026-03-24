@@ -264,74 +264,89 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками -->
+      <!-- Статус бар с кнопками - два ряда -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
-        <StackPanel Orientation="Horizontal"
+        <StackPanel Orientation="Vertical"
                     HorizontalAlignment="Center"
-                    Spacing="15">
-
-          <Button x:Name="Clicks"
-                  Content="📄 Пользовательское соглашение" />
-          <CheckBox x:Name="DataCheckBox"
-                    IsChecked="False" />
-          <TextBlock Text="Принять"
-                     Foreground="#eaeaea"
-                     VerticalAlignment="Center"
-                     Width = "100"/>
-
-          <Button x:Name="AddTenButton"
-                  Content="➕ +10 к счётчику"
-                  Click="AddTenButton_Click"
-                  Background="Red" />
-          <Button x:Name="CounterButton"
-                  Content="Счетчик: 0"
-                  Click="CounterButton_Click"
-                  Background="#00b894" />
-          <Button x:Name="ClearButton"
-                  Content="🧹 Очистить поле"
-                  Click="ClearButton_Click"
-                  Background="#6c5ce7" />
-
-          <Button x:Name="Action1Button"
-                  Content="💾 СКАЧАЙ MAX"
-                  Click="Action1_Click"
-                  Background="#0078D4" />
-          <Button x:Name="Action2Button"
-                  Content="🎨 Действие 2"
-                  Click="Action2_Click" />
-          <Button x:Name="Action3Button"
-                  Content="▶️ YouTube"
-                  Click="Action3_Click"
-                  Background="#FF0000" />
-          <Button x:Name="BoomButton"
-                  Content="💥 БОМ!"
-                  Click="ToggleBoom_Click"
-                  Background="#FF5722" />
-          <Button x:Name="ToggleMessageButton"
-                  Content="🔒 Показать сообщение"
-                  Click="ToggleMessage_Click" />
-          <!-- Кнопка Уведомление -->
-          <Button x:Name="NotificationButton"
-                  Content="🔔 Уведомление"
-                  Click="NotificationButton_Click"
-                  Background="#e84393" />
-          <!-- Кнопка Салют -->
-          <Button x:Name="FireworksButton"
-                  Content="🎆 Салют"
-                  Click="Fireworks_Click"
-                  Background="#9C27B0" />
-          <!-- Кнопка Змейка -->
-          <Button x:Name="SnakeButton"
-                  Content="🐍 Змейка"
-                  Click="SnakeButton_Click"
-                  Background="#00b894" />
-          <!-- Кнопка Снег -->
-          <Button x:Name="SnowButton"
-                  Content="❄️ Снег"
-                  Click="ToggleSnow_Click"
-                  Background="#4A90E2" />
+                    Spacing="10">
+          
+          <!-- Первый ряд кнопок -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Spacing="15">
+          
+            <Button x:Name="Clicks"
+                    Content="📄 Пользовательское соглашение" />
+            <CheckBox x:Name="DataCheckBox"
+                      IsChecked="False" />
+            <TextBlock Text="Принять"
+                       Foreground="#eaeaea"
+                       VerticalAlignment="Center"
+                       Width="100"/>
+          
+            <Button x:Name="AddTenButton"
+                    Content="➕ +10 к счётчику"
+                    Click="AddTenButton_Click"
+                    Background="Red" />
+            <Button x:Name="CounterButton"
+                    Content="Счетчик: 0"
+                    Click="CounterButton_Click"
+                    Background="#00b894" />
+            <Button x:Name="ClearButton"
+                    Content="🧹 Очистить поле"
+                    Click="ClearButton_Click"
+                    Background="#6c5ce7" />
+          
+            <Button x:Name="Action1Button"
+                    Content="💾 СКАЧАЙ MAX"
+                    Click="Action1_Click"
+                    Background="#0078D4" />
+            <Button x:Name="Action2Button"
+                    Content="🎨 Действие 2"
+                    Click="Action2_Click" />
+            <Button x:Name="Action3Button"
+                    Content="▶️ YouTube"
+                    Click="Action3_Click"
+                    Background="#FF0000" />
+            <Button x:Name="BoomButton"
+                    Content="💥 БОМ!"
+                    Click="ToggleBoom_Click"
+                    Background="#FF5722" />
+            <Button x:Name="ToggleMessageButton"
+                    Content="🔒 Показать сообщение"
+                    Click="ToggleMessage_Click" />
+          
+            <Button x:Name="NotificationButton"
+                    Content="🔔 Уведомление"
+                    Click="NotificationButton_Click"
+                    Background="#e84393" />
+            <Button x:Name="FireworksButton"
+                    Content="🎆 Салют"
+                    Click="Fireworks_Click"
+                    Background="#9C27B0" />
+          </StackPanel>
+          
+          <!-- Второй ряд кнопок -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Center"
+                      Spacing="15">
+            <Button x:Name="SnakeButton"
+                    Content="🐍 Змейка"
+                    Click="SnakeButton_Click"
+                    Background="#00b894"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+            <Button x:Name="SnowButton"
+                    Content="❄️ Снег"
+                    Click="ToggleSnow_Click"
+                    Background="#4A90E2"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+          </StackPanel>
         </StackPanel>
       </Border>
     </Grid>
