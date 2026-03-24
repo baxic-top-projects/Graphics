@@ -4,8 +4,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Metadata;
-using Avalonia.Threading;
 using System;
+using System.Diagnostics;
 using System.Diagnostics;
 
 namespace Graphics;
@@ -18,7 +18,6 @@ public partial class MainWindow : Window
     private string _currentOperator = "";
     private bool _newNumber = true;
     private bool _hasDecimal = false;
-    private int _notificationCount = 0;
 
     // Для динамической смены темы
     private bool _isDarkTheme = true;
@@ -26,7 +25,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        
+
         // Подписываемся на событие загрузки окна
         this.Loaded += MainWindow_Loaded;
     }
@@ -35,16 +34,13 @@ public partial class MainWindow : Window
     {
         // Динамически обновляем информацию о версии
         UpdateVersionInfo();
-        
+
         // Запускаем таймер для демонстрации динамического обновления ресурсов
         var timer = new System.Timers.Timer(10000); // Обновляем каждые 10 секунд
-        timer.Elapsed += (s, e) => 
+        timer.Elapsed += (s, e) =>
         {
             // Используем Dispatcher для обновления UI из другого потока
-            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-            {
-                UpdateDynamicStatus();
-            });
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => { UpdateDynamicStatus(); });
         };
         timer.Start();
     }
@@ -53,11 +49,13 @@ public partial class MainWindow : Window
     {
         // Динамически обновляем версию приложения
         var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-        var versionString = version != null ? $"Graphics v{version.Major}.{version.Minor}.{version.Build}" : "Graphics v1.0.0";
-        
+        var versionString = version != null
+            ? $"Graphics v{version.Major}.{version.Minor}.{version.Build}"
+            : "Graphics v1.0.0";
+
         if (this.Resources.ContainsKey("AppVersion"))
             this.Resources["AppVersion"] = versionString;
-        
+
         // Обновляем дату сборки
         var buildDate = System.IO.File.GetLastWriteTime(System.Reflection.Assembly.GetExecutingAssembly().Location);
         if (this.Resources.ContainsKey("AppBuildDate"))
@@ -68,14 +66,14 @@ public partial class MainWindow : Window
     {
         // Динамическое обновление статуса (демонстрация)
         var random = new Random();
-        var statusMessages = new[] 
-        { 
-            "Все системы работают", 
+        var statusMessages = new[]
+        {
+            "Все системы работают",
             "Обработано запросов: " + _counter,
             "Активность: нормальная",
             "Загрузка: " + random.Next(10, 50) + "%"
         };
-        
+
         // Обновляем динамический текст в информационной панели
         if (this.Resources.ContainsKey("DeveloperName"))
             this.Resources["DeveloperName"] = "Статус: " + statusMessages[random.Next(statusMessages.Length)];
@@ -84,7 +82,7 @@ public partial class MainWindow : Window
     private void ChangeTheme_Click(object? sender, RoutedEventArgs e)
     {
         _isDarkTheme = !_isDarkTheme;
-        
+
         if (_isDarkTheme)
         {
             // Темная тема
@@ -107,7 +105,7 @@ public partial class MainWindow : Window
             this.Resources["ButtonHoverBackground"] = new SolidColorBrush(Color.Parse("#bdc3c7"));
             this.Resources["BallColor"] = new SolidColorBrush(Color.Parse("#3498db"));
         }
-        
+
         // Обновляем текст кнопки
         if (sender is Button btn)
             btn.Content = _isDarkTheme ? "🌙 Темная тема" : "☀️ Светлая тема";
@@ -119,134 +117,42 @@ public partial class MainWindow : Window
         var random = new Random();
         var versions = new[] { "v1", "v2", "beta", "stable", "latest" };
         var randomVersion = versions[random.Next(versions.Length)];
-        
+
         // Обновляем документацию
         this.Resources["CurrentDocsUrl"] = $"https://docs.example.com/{randomVersion}";
-        
+
         // Обновляем URL поддержки
         var supportVersions = new[] { "support", "help", "assistance", "faq" };
         var randomSupport = supportVersions[random.Next(supportVersions.Length)];
         this.Resources["CurrentSupportUrl"] = $"https://{randomSupport}.example.com";
-        
+
         // Обновляем URL обновлений
         var updateVersions = new[] { "updates", "download", "releases", "patch" };
         var randomUpdate = updateVersions[random.Next(updateVersions.Length)];
         this.Resources["CurrentUpdateUrl"] = $"https://updates.example.com/{randomUpdate}";
-        
+
         // Показываем сообщение об обновлении
         var newDocsUrl = (string)this.Resources["CurrentDocsUrl"];
         var newSupportUrl = (string)this.Resources["CurrentSupportUrl"];
-        
+
         InputTextBox.Text = $"URL-адреса обновлены!\nДокументация: {newDocsUrl}\nПоддержка: {newSupportUrl}";
-        
+
         // Анимация кнопки (демонстрация динамического изменения стиля)
         if (sender is Button btn)
         {
             var originalBackground = btn.Background;
             btn.Background = new SolidColorBrush(Color.Parse("#27ae60"));
-            
+
             // Возвращаем исходный цвет через 500мс
             var timer = new System.Timers.Timer(500);
             timer.Elapsed += (s, e) =>
             {
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    btn.Background = originalBackground;
-                });
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => { btn.Background = originalBackground; });
                 timer.Stop();
                 timer.Dispose();
             };
             timer.Start();
         }
-    }
-
-    /// <summary>
-    /// Создаёт динамическое уведомление (Toast Notification)
-    /// </summary>
-    private void ShowNotification(int number, string message, bool isError = false)
-    {
-        // Динамическое создание Border - контейнера уведомления
-        var notification = new Border
-        {
-            Width = 300,
-            Margin = new Thickness(0, 0, 0, 10),
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(15),
-            Background = new SolidColorBrush(isError ? Color.Parse("#e74c3c") : Color.Parse("#00b894")),
-            BoxShadow = new BoxShadows(new BoxShadow
-            {
-                OffsetX = 0,
-                OffsetY = 4,
-                Blur = 15,
-                Color = Color.Parse("#40000000")
-            })
-        };
-
-        // Динамическое создание контента
-        var stackPanel = new StackPanel { Spacing = 5 };
-
-        var titleText = new TextBlock
-        {
-            Text = $"Уведомление #{number}",
-            FontSize = 16,
-            FontWeight = FontWeight.Bold,
-            Foreground = Brushes.White
-        };
-
-        var messageText = new TextBlock
-        {
-            Text = message,
-            FontSize = 14,
-            Foreground = Brushes.White,
-            TextWrapping = TextWrapping.Wrap
-        };
-
-        stackPanel.Children.Add(titleText);
-        stackPanel.Children.Add(messageText);
-
-        notification.Child = stackPanel;
-
-        // Добавляем в контейнер
-        var container = NotificationContainer;
-        container.Children.Add(notification);
-
-        // Анимация появления
-        notification.Opacity = 0;
-        var fadeInTimer = new DispatcherTimer
-        {
-            Interval = TimeSpan.FromMilliseconds(20)
-        };
-        int fadeSteps = 0;
-        fadeInTimer.Tick += (s, e) =>
-        {
-            fadeSteps++;
-            notification.Opacity = fadeSteps / 10.0;
-            if (fadeSteps >= 10)
-                fadeInTimer.Stop();
-        };
-        fadeInTimer.Start();
-
-        // Автоудаление через 3 секунды
-        DispatcherTimer.RunOnce(() =>
-        {
-            // Анимация исчезновения
-            var fadeOutTimer = new DispatcherTimer
-            {
-                Interval = TimeSpan.FromMilliseconds(20)
-            };
-            int fadeOutSteps = 10;
-            fadeOutTimer.Tick += (s, e) =>
-            {
-                fadeOutSteps--;
-                notification.Opacity = fadeOutSteps / 10.0;
-                if (fadeOutSteps <= 0)
-                {
-                    fadeOutTimer.Stop();
-                    container.Children.Remove(notification);
-                }
-            };
-            fadeOutTimer.Start();
-        }, TimeSpan.FromSeconds(3));
     }
 
     // Остальные методы остаются без изменений...
@@ -322,16 +228,6 @@ public partial class MainWindow : Window
         InputTextBox.Text = "Спасибо за ознакомление с соглашением!";
     }
 
-    private void NotificationButton_Click(object? sender, RoutedEventArgs e)
-    {
-        _notificationCount++;
-        ShowNotification(
-            _notificationCount,
-            $"Это динамическое уведомление создано в {DateTime.Now:HH:mm:ss}",
-            isError: _notificationCount % 5 == 0
-        );
-    }
-
     private void Fireworks_Click(object? sender, RoutedEventArgs e)
     {
         FireworksText.IsVisible = !FireworksText.IsVisible;
@@ -357,8 +253,9 @@ public partial class MainWindow : Window
         var version = (string)this.Resources["AppVersion"];
         var buildDate = (string)this.Resources["AppBuildDate"];
         var developer = (string)this.Resources["DeveloperName"];
-        
-        InputTextBox.Text = $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
+
+        InputTextBox.Text =
+            $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
     }
 
     private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
@@ -507,13 +404,12 @@ public partial class MainWindow : Window
                 FileName = url,
                 UseShellExecute = true
             });
-            
-            // Обновляем текст с информацией о посещенном URL
-            InputTextBox.Text = $"Открыта документация: {url}";
+
         }
         catch (Exception ex)
         {
-            InputTextBox.Text = $"Ошибка при открытии ссылки: {ex.Message}";
+            // Можно добавить обработку ошибок или вывод сообщения
+            Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
         }
     }
 }
