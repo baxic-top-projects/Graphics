@@ -7,6 +7,9 @@ using Avalonia.Metadata;
 using System;
 using System.Diagnostics;
 using System.Diagnostics;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace Graphics;
 
@@ -21,6 +24,10 @@ public partial class MainWindow : Window
 
     // Для динамической смены темы
     private bool _isDarkTheme = true;
+    
+    // Для динамических ресурсов
+    private readonly HttpClient _httpClient = new();
+    private DynamicResources _dynamicResources = new();
 
     public MainWindow()
     {
@@ -30,10 +37,16 @@ public partial class MainWindow : Window
         this.Loaded += MainWindow_Loaded;
     }
 
-    private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
+    private async void MainWindow_Loaded(object? sender, RoutedEventArgs e)
     {
         // Динамически обновляем информацию о версии
         UpdateVersionInfo();
+
+        // Загружаем динамические ресурсы из интернета
+        await LoadDynamicResourcesAsync();
+        
+        // Обновляем все URL из загруженных ресурсов
+        UpdateUrlsFromDynamicResources();
 
         // Запускаем таймер для демонстрации динамического обновления ресурсов
         var timer = new System.Timers.Timer(10000); // Обновляем каждые 10 секунд
@@ -43,6 +56,17 @@ public partial class MainWindow : Window
             Avalonia.Threading.Dispatcher.UIThread.Post(() => { UpdateDynamicStatus(); });
         };
         timer.Start();
+        
+        // Запускаем таймер для периодической проверки обновлений ресурсов (раз в час)
+        var updateTimer = new System.Timers.Timer(3600000); // 1 час
+        updateTimer.Elapsed += async (s, e) =>
+        {
+            await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                await RefreshDynamicResourcesAsync();
+            });
+        };
+        updateTimer.Start();
     }
 
     private void UpdateVersionInfo()
@@ -79,6 +103,119 @@ public partial class MainWindow : Window
             this.Resources["DeveloperName"] = "Статус: " + statusMessages[random.Next(statusMessages.Length)];
     }
 
+    /// <summary>
+    /// Загружает динамические ресурсы из внешнего источника (GitHub)
+    /// </summary>
+    private async Task LoadDynamicResourcesAsync()
+    {
+        try
+        {
+            // Основной источник ресурсов (можно заменить на свой)
+            var resourceUrl = "https://raw.githubusercontent.com/nikita29a/FreeProxyList/main/dynamic_resources.json";
+            
+            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("GraphicsApp/1.0");
+            var json = await _httpClient.GetStringAsync(resourceUrl);
+            
+            _dynamicResources = JsonSerializer.Deserialize<DynamicResources>(json) ?? new DynamicResources();
+            
+            // Сохраняем время последнего обновления
+            _dynamicResources.LastLocalUpdate = DateTime.Now;
+            
+            // Обновляем ресурсы в приложении
+            UpdateUrlsFromDynamicResources();
+            
+            // Показываем сообщение об успешной загрузке
+            InputTextBox.Text = $"✅ Динамические ресурсы загружены!\n📅 Обновлено: {_dynamicResources.LastUpdated}\n📚 Версия: {_dynamicResources.Version}";
+        }
+        catch (Exception ex)
+        {
+            // Если не удалось загрузить, используем резервные URL
+            SetFallbackResources();
+            Console.WriteLine($"Ошибка загрузки динамических ресурсов: {ex.Message}");
+            InputTextBox.Text = "⚠️ Не удалось загрузить динамические ресурсы. Используются резервные URL.";
+        }
+    }
+
+    /// <summary>
+    /// Принудительное обновление динамических ресурсов
+    /// </summary>
+    private async Task RefreshDynamicResourcesAsync()
+    {
+        try
+        {
+            var oldVersion = _dynamicResources.Version;
+            await LoadDynamicResourcesAsync();
+            
+            if (oldVersion != _dynamicResources.Version)
+            {
+                // Если версия изменилась, показываем уведомление
+                InputTextBox.Text = $"🔄 Ресурсы обновлены!\nСтарая версия: {oldVersion}\nНовая версия: {_dynamicResources.Version}";
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка обновления ресурсов: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Обновляет все URL в ресурсах приложения из динамических данных
+    /// </summary>
+    private void UpdateUrlsFromDynamicResources()
+    {
+        // Обновляем URL документации
+        if (!string.IsNullOrEmpty(_dynamicResources.DocsUrl))
+            this.Resources["CurrentDocsUrl"] = _dynamicResources.DocsUrl;
+            
+        // Обновляем URL поддержки
+        if (!string.IsNullOrEmpty(_dynamicResources.SupportUrl))
+            this.Resources["CurrentSupportUrl"] = _dynamicResources.SupportUrl;
+            
+        // Обновляем URL обновлений
+        if (!string.IsNullOrEmpty(_dynamicResources.UpdateUrl))
+            this.Resources["CurrentUpdateUrl"] = _dynamicResources.UpdateUrl;
+            
+        // Обновляем URL Telegram канала
+        if (!string.IsNullOrEmpty(_dynamicResources.TelegramChannel))
+            this.Resources["TelegramChannel"] = _dynamicResources.TelegramChannel;
+            
+        // Обновляем список прокси-источников
+        if (_dynamicResources.ProxySources?.Count > 0)
+            this.Resources["ProxySources"] = _dynamicResources.ProxySources;
+            
+        // Обновляем информацию о разработчике
+        if (!string.IsNullOrEmpty(_dynamicResources.DeveloperName))
+            this.Resources["DeveloperName"] = _dynamicResources.DeveloperName;
+            
+        // Обновляем версию приложения из динамических данных
+        if (!string.IsNullOrEmpty(_dynamicResources.AppVersion))
+            this.Resources["AppVersion"] = $"Graphics {_dynamicResources.AppVersion}";
+    }
+
+    /// <summary>
+    /// Устанавливает резервные URL на случай недоступности динамических ресурсов
+    /// </summary>
+    private void SetFallbackResources()
+    {
+        _dynamicResources = new DynamicResources
+        {
+            DocsUrl = "https://telegra.ph/Kak-polzovatsya-FPL-04-04",
+            SupportUrl = "https://github.com/nikita29a/FreeProxyList/issues",
+            UpdateUrl = "https://github.com/nikita29a/FreeProxyList/releases",
+            TelegramChannel = "https://t.me/freeproxylist_channel",
+            Version = "fallback",
+            LastUpdated = DateTime.Now.ToString("yyyy-MM-dd"),
+            ProxySources = new System.Collections.Generic.List<string>
+            {
+                "https://github.com/nikita29a/FreeProxyList/raw/refs/heads/main/mirror/1.txt",
+                "https://raw.githubusercontent.com/rtwo2/FastNodes/main/sub/Best-Results/top500.txt",
+                "https://raw.githubusercontent.com/Ian-Lusule/Proxies/main/proxies/http.txt"
+            }
+        };
+        
+        UpdateUrlsFromDynamicResources();
+    }
+
     private void ChangeTheme_Click(object? sender, RoutedEventArgs e)
     {
         _isDarkTheme = !_isDarkTheme;
@@ -111,31 +248,16 @@ public partial class MainWindow : Window
             btn.Content = _isDarkTheme ? "🌙 Темная тема" : "☀️ Светлая тема";
     }
 
-    private void UpdateUrls_Click(object? sender, RoutedEventArgs e)
+    private async void UpdateUrls_Click(object? sender, RoutedEventArgs e)
     {
-        // Динамическое обновление URL-адресов
-        var random = new Random();
-        var versions = new[] { "v1", "v2", "beta", "stable", "latest" };
-        var randomVersion = versions[random.Next(versions.Length)];
-
-        // Обновляем документацию
-        this.Resources["CurrentDocsUrl"] = $"https://docs.example.com/{randomVersion}";
-
-        // Обновляем URL поддержки
-        var supportVersions = new[] { "support", "help", "assistance", "faq" };
-        var randomSupport = supportVersions[random.Next(supportVersions.Length)];
-        this.Resources["CurrentSupportUrl"] = $"https://{randomSupport}.example.com";
-
-        // Обновляем URL обновлений
-        var updateVersions = new[] { "updates", "download", "releases", "patch" };
-        var randomUpdate = updateVersions[random.Next(updateVersions.Length)];
-        this.Resources["CurrentUpdateUrl"] = $"https://updates.example.com/{randomUpdate}";
-
-        // Показываем сообщение об обновлении
+        // Принудительное обновление URL из динамических ресурсов
+        await RefreshDynamicResourcesAsync();
+        
         var newDocsUrl = (string)this.Resources["CurrentDocsUrl"];
         var newSupportUrl = (string)this.Resources["CurrentSupportUrl"];
+        var telegramChannel = (string)this.Resources["TelegramChannel"];
 
-        InputTextBox.Text = $"URL-адреса обновлены!\nДокументация: {newDocsUrl}\nПоддержка: {newSupportUrl}";
+        InputTextBox.Text = $"✅ URL-адреса обновлены!\n📚 Документация: {newDocsUrl}\n🆘 Поддержка: {newSupportUrl}\n📱 Telegram: {telegramChannel}\n🔄 Версия ресурсов: {_dynamicResources.Version}";
 
         // Анимация кнопки (демонстрация динамического изменения стиля)
         if (sender is Button btn)
@@ -155,7 +277,44 @@ public partial class MainWindow : Window
         }
     }
 
-    // Остальные методы остаются без изменений...
+    /// <summary>
+    /// Открывает прокси-источники в браузере
+    /// </summary>
+    private async void OpenProxySources_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            // Получаем список прокси-источников
+            var proxySources = this.Resources["ProxySources"] as System.Collections.Generic.List<string>;
+            
+            if (proxySources != null && proxySources.Count > 0)
+            {
+                // Открываем первый доступный источник
+                var url = proxySources[0];
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = url,
+                    UseShellExecute = true
+                });
+                
+                InputTextBox.Text = $"🌐 Открыт прокси-источник:\n{url}\n\nДоступно источников: {proxySources.Count}";
+            }
+            else
+            {
+                // Если список пуст, открываем GitHub репозиторий
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "https://github.com/nikita29a/FreeProxyList",
+                    UseShellExecute = true
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            InputTextBox.Text = $"❌ Ошибка: {ex.Message}";
+        }
+    }
+
     private void CounterButton_Click(object? sender, RoutedEventArgs e)
     {
         _counter++;
@@ -253,9 +412,16 @@ public partial class MainWindow : Window
         var version = (string)this.Resources["AppVersion"];
         var buildDate = (string)this.Resources["AppBuildDate"];
         var developer = (string)this.Resources["DeveloperName"];
+        var resourcesVersion = _dynamicResources.Version;
 
         InputTextBox.Text =
-            $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
+            $"Graphics — приложение на Avalonia UI\n" +
+            $"Версия: {version}\n" +
+            $"Дата сборки: {buildDate}\n" +
+            $"Разработчик: {developer}\n" +
+            $"Платформа: .NET\n" +
+            $"Версия ресурсов: {resourcesVersion}\n" +
+            $"Последнее обновление: {_dynamicResources.LastUpdated}";
     }
 
     private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
@@ -393,23 +559,59 @@ public partial class MainWindow : Window
         snakeWindow.Show();
     }
 
-    private void OpenDocs_Click(object sender, RoutedEventArgs e)
+    private async void OpenDocs_Click(object sender, RoutedEventArgs e)
     {
         // Используем динамический URL из ресурсов
         var url = (string)Resources["CurrentDocsUrl"];
+        
         try
         {
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            Process.Start(new ProcessStartInfo
             {
                 FileName = url,
                 UseShellExecute = true
             });
-
+            
+            // Логируем открытие документации
+            Console.WriteLine($"Открыта документация: {url}");
         }
         catch (Exception ex)
         {
-            // Можно добавить обработку ошибок или вывод сообщения
             Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
+            
+            // Показываем сообщение об ошибке
+            InputTextBox.Text = $"❌ Не удалось открыть ссылку: {url}\nОшибка: {ex.Message}\n\nПроверьте интернет-соединение.";
+            
+            // Пробуем открыть резервную ссылку
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "https://github.com/nikita29a/FreeProxyList",
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                // Игнорируем
+            }
         }
     }
+}
+
+/// <summary>
+/// Класс для хранения динамических ресурсов
+/// </summary>
+public class DynamicResources
+{
+    public string Version { get; set; } = "1.0.0";
+    public string LastUpdated { get; set; } = DateTime.Now.ToString("yyyy-MM-dd");
+    public string DocsUrl { get; set; } = "";
+    public string SupportUrl { get; set; } = "";
+    public string UpdateUrl { get; set; } = "";
+    public string TelegramChannel { get; set; } = "";
+    public string DeveloperName { get; set; } = "Graphics Team";
+    public string AppVersion { get; set; } = "";
+    public System.Collections.Generic.List<string> ProxySources { get; set; } = new();
+    public DateTime LastLocalUpdate { get; set; } = DateTime.Now;
 }
