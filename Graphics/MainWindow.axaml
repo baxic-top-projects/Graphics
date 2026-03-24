@@ -134,7 +134,13 @@
                 <Button Content="Документация" Click="OpenDocs_Click" />
             </StackPanel>
         </Border>
-  
+        <Window.Resources>
+            <x:String x:Key="WebsiteUrl">https://example.com</x:String>
+            <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
+
+            <!-- Динамический ресурс для цвета кнопок -->
+            <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#3d3d5c" />
+        </Window.Resources>
       
       <!-- Заголовок с калькулятором -->
     <Border DockPanel.Dock="Top"

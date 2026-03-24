@@ -4,4 +4,11 @@
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
+  
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Динамический цвет приложения -->
+            <SolidColorBrush x:Key="AccentBrush" Color="#FF5722"/>
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>
