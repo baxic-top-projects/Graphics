@@ -87,6 +87,17 @@
       <Setter Property="BoxShadow" Value="0 0 10 #ffffff40" />
       <Setter Property="ZIndex" Value="1000" />
     </Style>
+    <!-- Стиль для текста времени -->
+    <Style Selector="TextBlock.time-text">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#f39c12" />
+      <Setter Property="Effect">
+        <Setter.Value>
+          <DropShadowEffect BlurRadius="10" Color="Black" Opacity="0.5" />
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Styles>
 
   <Window.Resources>
@@ -104,11 +115,13 @@
   </Window.Resources>
 
     <DockPanel>
-        <!-- Верхняя панель с кнопками для открытия сайта -->
+        <!-- Верхняя панель с кнопками -->
         <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                <Button Content="Документация"
-                        Click="OpenDocs_Click" />
+                <Button Content="🕐 Показать время" 
+                        Click="ShowRandomTime_Click"
+                        Background="#9b59b6" />
+                <Button Content="Документация" Click="OpenDocs_Click" />
             </StackPanel>
         </Border>
   
@@ -250,13 +263,11 @@
                     Spacing="15">
 
           <Button x:Name="Clicks"
-                  Content="📄 Пользовательское соглашение"
-                  Click="Click1" />
+                  Content="📄 Пользовательское соглашение" />
           <CheckBox x:Name="DataCheckBox"
-                    IsChecked="False" 
-                    Click="Click2"/>
-          <TextBlock Text="Принять" 
-                     Foreground="#eaeaea" 
+                    IsChecked="False" />
+          <TextBlock Text="Принять"
+                     Foreground="#eaeaea"
                      VerticalAlignment="Center"
                      Width = "100"/>
 
@@ -291,6 +302,11 @@
           <Button x:Name="ToggleMessageButton"
                   Content="🔒 Показать сообщение"
                   Click="ToggleMessage_Click" />
+          <!-- Кнопка Уведомление -->
+          <Button x:Name="NotificationButton"
+                  Content="🔔 Уведомление"
+                  Click="NotificationButton_Click"
+                  Background="#e84393" />
           <!-- Кнопка Салют -->
           <Button x:Name="FireworksButton"
                   Content="🎆 Салют"
@@ -307,6 +323,11 @@
 
     <!-- Центральная область -->
     <Grid x:Name="GameGrid" Margin="40">
+      <!-- Контейнер для динамических уведомлений -->
+      <Grid x:Name="NotificationContainer"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="20" />
       <StackPanel HorizontalAlignment="Center"
                   VerticalAlignment="Center"
                   Spacing="20">
@@ -362,7 +383,8 @@
                 Padding="20,10"
                 FontSize="14"
                 CornerRadius="6"
-                HorizontalAlignment="Center" />
+                HorizontalAlignment="Center"
+                Click="AboutButton_Click" />
 
       </StackPanel>
 
@@ -400,6 +422,14 @@
                  HorizontalAlignment="Center"
                  VerticalAlignment="Center"
                  Foreground="Orange"
+                 IsVisible="False" />
+
+      <!-- Текстовое поле для отображения времени в случайном месте -->
+      <TextBlock x:Name="RandomTimeText"
+                 Classes="time-text"
+                 Text=""
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"
                  IsVisible="False" />
 
       <!-- Серый шарик, который следит за курсором -->
