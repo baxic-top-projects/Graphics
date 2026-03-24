@@ -4,14 +4,14 @@
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
-  
+
     <Application.Resources>
         <ResourceDictionary>
             <!-- Динамический цвет приложения -->
             <SolidColorBrush x:Key="AccentBrush" Color="#FF5722"/>
         </ResourceDictionary>
-        
-        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%" x:Key="RainbowGradient">
+
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Key="RainbowGradient">
             <GradientStop Offset="0" Color="Red" />
             <GradientStop Offset="0.2" Color="Orange" />
             <GradientStop Offset="0.4" Color="Yellow" />
@@ -19,25 +19,13 @@
             <GradientStop Offset="0.8" Color="DodgerBlue" />
             <GradientStop Offset="1" Color="Purple" />
         </LinearGradientBrush>
-      
-        <LinearGradientBrush StartPoint="0%,0%" EndPoint="20%,100%" x:Key="MetalGradient">
+
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1" x:Key="MetalGradient">
             <GradientStop Offset="0" Color="#bbbbbb" />
             <GradientStop Offset="0.7" Color="#6e6e6e" />
             <GradientStop Offset="1" Color="#bbbbbb" />
         </LinearGradientBrush>
-      
-        <Animation x:Key="PulseAnimation">
-            <KeyFrame KeyTime="0%">
-                <Setter Property="RenderTransform" Value="scale(1)" />
-            </KeyFrame>
-            <KeyFrame KeyTime="50%">
-                <Setter Property="RenderTransform" Value="scale(1.2)" />
-            </KeyFrame>
-            <KeyFrame KeyTime="100%">
-                <Setter Property="RenderTransform" Value="scale(1)" />
-            </KeyFrame>
-        </Animation>
-      
+
         <SolidColorBrush Color="#989cab" x:Key="WetAsphalt" />
         <SolidColorBrush Color="#ffbd88" x:Key="MacAndCheese" />
         <SolidColorBrush Color="#556832" x:Key="DarkOlive" />
