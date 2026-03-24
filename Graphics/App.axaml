@@ -7,8 +7,8 @@
   
     <Application.Resources>
         <ResourceDictionary>
-            <!-- Основной цвет приложения -->
-            <SolidColorBrush x:Key="PrimaryBrush" Color="#1976D2"/>
+            <!-- Динамический цвет приложения -->
+            <SolidColorBrush x:Key="AccentBrush" Color="#FF5722"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
