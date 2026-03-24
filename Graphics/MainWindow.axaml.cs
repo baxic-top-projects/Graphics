@@ -6,7 +6,9 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Threading;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Timers;
 
 namespace Graphics;
 
@@ -22,6 +24,12 @@ public partial class MainWindow : Window
 
     // Для динамической смены темы
     private bool _isDarkTheme = true;
+    
+    // ПОЛЯ ДЛЯ СНЕЖИНОК (ДОБАВЛЕНЫ)
+    private List<Snowflake> snowflakes = new List<Snowflake>();
+    private System.Timers.Timer snowTimer;
+    private bool isSnowing = false;
+    private Random random = new Random();
 
     public MainWindow()
     {
@@ -29,6 +37,11 @@ public partial class MainWindow : Window
 
         // Подписываемся на событие загрузки окна
         this.Loaded += MainWindow_Loaded;
+        
+        // Инициализация таймера для снежинок (ДОБАВЛЕНО)
+        snowTimer = new System.Timers.Timer();
+        snowTimer.Interval = 30;
+        snowTimer.Elapsed += SnowTimer_Elapsed;
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
@@ -245,7 +258,159 @@ public partial class MainWindow : Window
         }, TimeSpan.FromSeconds(3));
     }
 
-    // Остальные методы остаются без изменений...
+    // ==================== МЕТОДЫ ДЛЯ СНЕЖИНОК (ДОБАВЛЕНЫ) ====================
+    
+    // Класс для снежинки
+    private class Snowflake
+    {
+        public TextBlock TextBlock { get; set; }
+        public double X { get; set; }
+        public double Y { get; set; }
+        public double Speed { get; set; }
+        public double Drift { get; set; }
+    }
+    
+    // Метод для включения/выключения снега
+    private void ToggleSnow_Click(object? sender, RoutedEventArgs e)
+    {
+        isSnowing = !isSnowing;
+        
+        var button = sender as Button;
+        if (isSnowing)
+        {
+            button.Content = "❄️ Снег (вкл)";
+            button.Background = new SolidColorBrush(Color.Parse("#E67E22"));
+            StartSnow();
+        }
+        else
+        {
+            button.Content = "❄️ Снег";
+            button.Background = new SolidColorBrush(Color.Parse("#4A90E2"));
+            StopSnow();
+        }
+    }
+    
+    private void StartSnow()
+    {
+        // Создаем 30 снежинок
+        for (int i = 0; i < 30; i++)
+        {
+            CreateSnowflake();
+        }
+        snowTimer.Start();
+    }
+    
+    private void StopSnow()
+    {
+        snowTimer.Stop();
+        
+        // Очищаем все снежинки в потоке UI
+        Dispatcher.UIThread.Post(() =>
+        {
+            foreach (var snowflake in snowflakes)
+            {
+                if (SnowCanvas.Children.Contains(snowflake.TextBlock))
+                    SnowCanvas.Children.Remove(snowflake.TextBlock);
+            }
+            snowflakes.Clear();
+        });
+    }
+    
+    private void CreateSnowflake()
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            var snowflakeText = new TextBlock
+            {
+                Text = GetRandomSnowflakeSymbol(),
+                Foreground = new SolidColorBrush(Colors.White),
+                FontSize = random.Next(12, 28),
+                Opacity = random.NextDouble() * 0.6 + 0.4
+            };
+            
+            double canvasWidth = SnowCanvas.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800;
+            double canvasHeight = SnowCanvas.Bounds.Height > 0 ? SnowCanvas.Bounds.Height : 600;
+            
+            double x = random.NextDouble() * canvasWidth;
+            double y = random.NextDouble() * canvasHeight - canvasHeight;
+            
+            Canvas.SetLeft(snowflakeText, x);
+            Canvas.SetTop(snowflakeText, y);
+            SnowCanvas.Children.Add(snowflakeText);
+            
+            var snowflake = new Snowflake
+            {
+                TextBlock = snowflakeText,
+                X = x,
+                Y = y,
+                Speed = random.NextDouble() * 2 + 0.5,
+                Drift = random.NextDouble() * 1.5 - 0.75
+            };
+            
+            snowflakes.Add(snowflake);
+        });
+    }
+    
+    private string GetRandomSnowflakeSymbol()
+    {
+        string[] symbols = { "❄️", "❅", "❆", "✻", "✼", "❉" };
+        return symbols[random.Next(symbols.Length)];
+    }
+    
+    private void SnowTimer_Elapsed(object sender, ElapsedEventArgs e)
+    {
+        if (!isSnowing) return;
+        
+        Dispatcher.UIThread.Post(() =>
+        {
+            double canvasWidth = SnowCanvas.Bounds.Width;
+            double canvasHeight = SnowCanvas.Bounds.Height;
+            
+            if (canvasWidth <= 0 || canvasHeight <= 0) return;
+            
+            // Добавляем новые снежинки
+            if (snowflakes.Count < 50 && random.NextDouble() < 0.2)
+            {
+                CreateSnowflake();
+            }
+            
+            // Обновляем позиции
+            for (int i = snowflakes.Count - 1; i >= 0; i--)
+            {
+                var snowflake = snowflakes[i];
+                
+                snowflake.Y += snowflake.Speed;
+                snowflake.X += snowflake.Drift;
+                
+                if (snowflake.Y > canvasHeight + 50 || 
+                    snowflake.X < -50 || 
+                    snowflake.X > canvasWidth + 50)
+                {
+                    if (SnowCanvas.Children.Contains(snowflake.TextBlock))
+                        SnowCanvas.Children.Remove(snowflake.TextBlock);
+                    snowflakes.RemoveAt(i);
+                    
+                    if (isSnowing)
+                    {
+                        CreateSnowflake();
+                    }
+                }
+                else
+                {
+                    Canvas.SetLeft(snowflake.TextBlock, snowflake.X);
+                    Canvas.SetTop(snowflake.TextBlock, snowflake.Y);
+                    
+                    if (random.NextDouble() < 0.02)
+                    {
+                        snowflake.TextBlock.Opacity = random.NextDouble() * 0.6 + 0.3;
+                    }
+                }
+            }
+        });
+    }
+
+    // ==================== ОСТАЛЬНЫЕ СУЩЕСТВУЮЩИЕ МЕТОДЫ ====================
+    
     private void CounterButton_Click(object? sender, RoutedEventArgs e)
     {
         _counter++;
