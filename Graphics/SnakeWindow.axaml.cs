@@ -266,11 +266,11 @@ public partial class SnakeWindow : Window
             if (isHead)
             {
                 body.Background = new SolidColorBrush(Color.Parse("#00b894"));
-                
-                // Глаза
-                var eyePanel = new Panel();
+
+                // Глаза - добавляем прямо на canvas с правильными координатами
                 var eyeSize = 4;
-                
+                var eyeOffset = 5;
+
                 var leftEye = new Border
                 {
                     Width = eyeSize,
@@ -278,7 +278,10 @@ public partial class SnakeWindow : Window
                     Background = Brushes.White,
                     CornerRadius = new CornerRadius(eyeSize / 2)
                 };
-                
+                Canvas.SetLeft(leftEye, segment.X * CellSize + eyeOffset);
+                Canvas.SetTop(leftEye, segment.Y * CellSize + 4);
+                canvas.Children.Add(leftEye);
+
                 var rightEye = new Border
                 {
                     Width = eyeSize,
@@ -286,17 +289,9 @@ public partial class SnakeWindow : Window
                     Background = Brushes.White,
                     CornerRadius = new CornerRadius(eyeSize / 2)
                 };
-                
-                eyePanel.Children.Add(leftEye);
-                eyePanel.Children.Add(rightEye);
-                
-                var headContainer = new Panel();
-                headContainer.Children.Add(body);
-                headContainer.Children.Add(eyePanel);
-                
-                Canvas.SetLeft(headContainer, segment.X * CellSize + 1);
-                Canvas.SetTop(headContainer, segment.Y * CellSize + 1);
-                canvas.Children.Add(headContainer);
+                Canvas.SetLeft(rightEye, segment.X * CellSize + eyeOffset + 8);
+                Canvas.SetTop(rightEye, segment.Y * CellSize + 4);
+                canvas.Children.Add(rightEye);
             }
             else
             {

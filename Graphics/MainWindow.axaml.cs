@@ -22,10 +22,9 @@ public partial class MainWindow : Window
     private bool _newNumber = true;
     private bool _hasDecimal = false;
     private int _notificationCount = 0;
-    private bool _isDarkTheme = true;
+    private bool isSnowing = false;
     private List<Snowflake> snowflakes = new List<Snowflake>();
     private System.Timers.Timer snowTimer;
-    private bool isSnowing = false;
     private Random random = new Random();
 
     public MainWindow()
@@ -36,7 +35,6 @@ public partial class MainWindow : Window
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
         DataContext = new MainViewModel();
-        DataContext = new FruitData();
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
@@ -51,79 +49,7 @@ public partial class MainWindow : Window
     }
 
     // ==================== МЕТОДЫ ДЛЯ ДИНАМИЧЕСКИХ КНОПОК ====================
-    
-    private void AddNewButton_Click(object? sender, RoutedEventArgs e)
-    {
-        var newButton = new Button
-        {
-            Content = $"Кнопка {ButtonsContainer.Children.Count + 1}",
-            Background = new SolidColorBrush(Color.Parse(GetRandomColor())),
-            Foreground = Brushes.White,
-            Padding = new Thickness(10, 5),
-            FontSize = 12,
-            CornerRadius = new CornerRadius(4),
-            Margin = new Thickness(0, 2, 0, 2)
-        };
-        
-        newButton.Click += DynamicButton_Click;
-        ButtonsContainer.Children.Add(newButton);
-        
-        ShowNotification(++_notificationCount, $"➕ Добавлена новая кнопка: {newButton.Content}");
-    }
-
-    private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
-    {
-        var buttons = ButtonsContainer.Children
-            .OfType<Button>()
-            .ToList();
-        
-        if (buttons.Count == 0)
-        {
-            ShowNotification(++_notificationCount, "❌ Нет кнопок для удаления!", true);
-            return;
-        }
-        
-        var random = new Random();
-        var buttonToDelete = buttons[random.Next(buttons.Count)];
-        var buttonContent = buttonToDelete.Content?.ToString() ?? "неизвестная кнопка";
-        
-        ButtonsContainer.Children.Remove(buttonToDelete);
-        
-        ShowNotification(++_notificationCount, $"🗑️ Удалена кнопка: {buttonContent}");
-        
-        RenumberButtons();
-    }
-
-    private void DynamicButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is Button button)
-        {
-            ShowNotification(++_notificationCount, $"🔘 Нажата кнопка: {button.Content}");
-        }
-    }
-
-    private void RenumberButtons()
-    {
-        var buttons = ButtonsContainer.Children
-            .OfType<Button>()
-            .ToList();
-        
-        for (int i = 0; i < buttons.Count; i++)
-        {
-            buttons[i].Content = $"Кнопка {i + 1}";
-        }
-    }
-
-    private string GetRandomColor()
-    {
-        var colors = new[] 
-        { 
-            "#3498db", "#2ecc71", "#e74c3c", "#f39c12", 
-            "#9b59b6", "#1abc9c", "#e67e22", "#34495e",
-            "#16a085", "#27ae60", "#2980b9", "#8e44ad"
-        };
-        return colors[random.Next(colors.Length)];
-    }
+    // Методы удалены, т.к. ButtonsContainer отсутствует в интерфейсе
 
     // ==================== СНЕЖИНКИ ====================
     
@@ -538,7 +464,7 @@ public partial class MainWindow : Window
 
     private void OpenDocs_Click(object sender, RoutedEventArgs e)
     {
-        var url = (string?)Resources["CurrentDocsUrl"] ?? "https://docs.example.com";
+        var url = (string?)Resources["DocsUrl"] ?? "https://docs.example.com";
         try
         {
             Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });

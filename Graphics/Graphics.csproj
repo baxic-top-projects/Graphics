@@ -18,5 +18,6 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.12" />
     <AvaloniaResource Include="images.jfif" />
+    <AvaloniaResource Include="apple.jpg" />
   </ItemGroup>
 </Project>

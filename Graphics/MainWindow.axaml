@@ -30,12 +30,7 @@
   </Window.Resources>
 
   <Window.Styles>
-      <Style Selector="Button">
-          <Setter Property="Background" Value="{DynamicResource BtnColor}"/>
-          <Setter Property="Foreground" Value="White"/>
-          <Setter Property="Padding" Value="20,10"/>
-      </Style>
-      <Style Selector="Button">
+    <Style Selector="Button">
       <Setter Property="Background" Value="#3d3d5c" />
       <Setter Property="Foreground" Value="#eaeaea" />
       <Setter Property="BorderThickness" Value="0" />
@@ -358,8 +353,7 @@
             <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>
             
             <StackPanel x:Name="ImagesPanel" MinWidth="120" Orientation="Vertical" Background="AliceBlue">
-                <Label Content="{Binding Fruit}"></Label>
-                <Image Source="{StaticResource AppleImage}" Width="60"/>
+                <Image Source="avares://Graphics/apple.jpg" Width="60"/>
             </StackPanel>
           </StackPanel>
           
