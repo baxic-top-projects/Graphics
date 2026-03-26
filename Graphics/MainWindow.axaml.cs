@@ -9,6 +9,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Timers;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.VisualTree;
 
 namespace Graphics;
@@ -69,6 +71,11 @@ public partial class MainWindow : Window
         ButtonsContainer.Children.Add(newButton);
         
         ShowNotification(++_notificationCount, $"➕ Добавлена новая кнопка: {newButton.Content}");
+    }
+
+    private void FruitChanger_Click(object? sender, RoutedEventArgs e)
+    {
+        this.FindControl<Image>("fruit").Source = new Bitmap(AssetLoader.Open(new Uri("avares://Graphics/Graphics/banana.png")));
     }
 
     private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
