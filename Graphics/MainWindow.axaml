@@ -271,7 +271,9 @@
           <StackPanel Orientation="Horizontal"
                       HorizontalAlignment="Center"
                       Spacing="15">
-          
+              
+              
+              <!-- Пользовательское соглашение не трогать!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
             <Button x:Name="Clicks"
                     Content="📄 Пользовательское соглашение" 
                     Click="Click1"/>
@@ -281,7 +283,9 @@
                        Foreground="#eaeaea"
                        VerticalAlignment="Center"
                        Width="100"/>
-          
+              <!-- Пользовательское соглашение не трогать!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+              
+              
             <Button x:Name="AddTenButton"
                     Content="➕ +10 к счётчику"
                     Click="AddTenButton_Click"
