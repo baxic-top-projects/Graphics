@@ -42,6 +42,7 @@ public partial class MainWindow : Window
         snowTimer = new System.Timers.Timer();
         snowTimer.Interval = 50; // Более плавная анимация
         snowTimer.Elapsed += SnowTimer_Elapsed;
+        DataContext = new MainViewModel();
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
