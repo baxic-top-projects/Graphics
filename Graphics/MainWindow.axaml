@@ -500,10 +500,6 @@
       <!-- Canvas для снежинок -->
       <Canvas x:Name="SnowCanvas"
               IsHitTestVisible="False" />
-      
-      
-          
-      
 
     </Grid>
   </DockPanel>
