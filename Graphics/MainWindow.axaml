@@ -225,66 +225,140 @@
       </Border>
     </Grid>
 
-    <!-- Центральная область -->
+    
+    <!-- Центральная область с горизонтальным StackPanel -->
     <Grid x:Name="GameGrid" Margin="40">
       <Grid x:Name="NotificationContainer"
             HorizontalAlignment="Right"
             VerticalAlignment="Top"
             Margin="20" />
       
-      <StackPanel HorizontalAlignment="Center"
+      <!-- Горизонтальный StackPanel для двух колонок -->
+      <StackPanel Orientation="Horizontal"
+                  HorizontalAlignment="Center"
                   VerticalAlignment="Center"
-                  Spacing="20">
-        <Border Background="#2d2d44"
-                CornerRadius="10"
-                Padding="20"
-                BoxShadow="0 4 15 #00000030">
-          <StackPanel Spacing="10">
-            <TextBlock Text="Введите текст:"
-                       FontSize="16"
-                       Foreground="#b0b0b0" />
-            <TextBox x:Name="InputTextBox"
-                     Width="400"
-                     Height="120"
-                     Background="#1a1a2e"
-                     Foreground="White"
-                     BorderThickness="0"
-                     Padding="15"
-                     CornerRadius="6"
-                     TextWrapping="Wrap"
-                     AcceptsReturn="True" />
-          </StackPanel>
-        </Border>
+                  Spacing="30">
+        
+        <!-- Левая колонка - существующие элементы -->
+        <StackPanel Spacing="20">
+          <Border Background="#2d2d44"
+                  CornerRadius="10"
+                  Padding="20"
+                  BoxShadow="0 4 15 #00000030">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Введите текст:"
+                         FontSize="16"
+                         Foreground="#b0b0b0" />
+              <TextBox x:Name="InputTextBox"
+                       Width="400"
+                       Height="120"
+                       Background="#1a1a2e"
+                       Foreground="White"
+                       BorderThickness="0"
+                       Padding="15"
+                       CornerRadius="6"
+                       TextWrapping="Wrap"
+                       AcceptsReturn="True" />
+            </StackPanel>
+          </Border>
 
+          <Border Background="#2d2d44"
+                  CornerRadius="10"
+                  Padding="20"
+                  Margin="0,20,0,0"
+                  BoxShadow="0 4 15 #00000030">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Команды запуска:"
+                         FontSize="16"
+                         Foreground="#b0b0b0" />
+              <Border Background="#1a1a2e"
+                      CornerRadius="6"
+                      Padding="15">
+                <TextBlock Text="dotnet run"
+                           FontFamily="Consolas"
+                           Foreground="#7ee787"
+                           FontSize="16" />
+              </Border>
+            </StackPanel>
+          </Border>
+          
+          <Button x:Name="AboutButton"
+                  Content="ℹ️ О приложении"
+                  Background="#0984e3"
+                  Foreground="White"
+                  Padding="20,10"
+                  FontSize="14"
+                  CornerRadius="6"
+                  HorizontalAlignment="Center"
+                  Click="AboutButton_Click" />
+        </StackPanel>
+        
+        <!-- Правая колонка - новая панель StackPanel -->
         <Border Background="#2d2d44"
-                CornerRadius="10"
+                CornerRadius="12"
                 Padding="20"
-                Margin="0,20,0,0"
-                BoxShadow="0 4 15 #00000030">
-          <StackPanel Spacing="10">
-            <TextBlock Text="Команды запуска:"
-                       FontSize="16"
-                       Foreground="#b0b0b0" />
+                BoxShadow="0 4 15 #00000040">
+          <StackPanel Spacing="15">
+            <TextBlock Text="✨ Дополнительная информация"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#f39c12"
+                       HorizontalAlignment="Center" />
+            
+            <TextBlock Text="Это новая панель, добавленная с помощью StackPanel"
+                       FontSize="14"
+                       Foreground="#b0b0b0"
+                       TextWrapping="Wrap"
+                       Width="280"
+                       TextAlignment="Center" />
+            
             <Border Background="#1a1a2e"
-                    CornerRadius="6"
-                    Padding="15">
-              <TextBlock Text="dotnet run"
-                         FontFamily="Consolas"
-                         Foreground="#7ee787"
-                         FontSize="16" />
+                    CornerRadius="8"
+                    Padding="12">
+              <StackPanel Spacing="8">
+                <TextBlock Text="📊 Статистика:" 
+                           Foreground="#eaeaea"
+                           FontWeight="Bold"
+                           FontSize="13" />
+                <TextBlock Text="• Активных элементов: 25"
+                           Foreground="#b0b0b0"
+                           FontSize="12" />
+                <TextBlock Text="• Количество кнопок: 16"
+                           Foreground="#b0b0b0"
+                           FontSize="12" />
+                <TextBlock Text="• Версия: 2.0"
+                           Foreground="#b0b0b0"
+                           FontSize="12" />
+                <TextBlock Text="• Динамических кнопок: 3+"
+                           Foreground="#b0b0b0"
+                           FontSize="12" />
+              </StackPanel>
+            </Border>
+            
+            <Border Background="#1a1a2e"
+                    CornerRadius="8"
+                    Padding="12">
+              <StackPanel Spacing="8">
+                <TextBlock Text="🎯 Быстрые действия:" 
+                           Foreground="#eaeaea"
+                           FontWeight="Bold"
+                           FontSize="13" />
+                <Button Content="Очистить все уведомления"
+                        Background="#e74c3c"
+                        Foreground="White"
+                        Padding="10,6"
+                        FontSize="11"
+                        CornerRadius="4" />
+                <Button Content="Показать справку"
+                        Background="#3498db"
+                        Foreground="White"
+                        Padding="10,6"
+                        FontSize="11"
+                        CornerRadius="4" />
+              </StackPanel>
             </Border>
           </StackPanel>
         </Border>
-        
-        <Button x:Name="AboutButton"
-                Content="ℹ️ О приложении"
-                Background="#0984e3"
-                Foreground="White"
-                Padding="20,10"
-                FontSize="14"
-                CornerRadius="6"
-                HorizontalAlignment="Center"
-                Click="AboutButton_Click" />
       </StackPanel>
 
       <!-- НОВАЯ: Панель с динамическими кнопками -->
