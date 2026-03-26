@@ -29,5 +29,7 @@
         <SolidColorBrush Color="#989cab" x:Key="WetAsphalt" />
         <SolidColorBrush Color="#ffbd88" x:Key="MacAndCheese" />
         <SolidColorBrush Color="#556832" x:Key="DarkOlive" />
+        
+        <Image Source="apple.jpg" />
     </Application.Resources>
 </Application>

@@ -9,23 +9,33 @@
         PointerMoved="Window_PointerMoved">
 
   <Window.Resources>
+    <!-- Динамический словарь сообщений уведомлений -->
     <ResourceDictionary>
-      <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
-      <x:String x:Key="BtnText">Нажми</x:String>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary>
+          <x:String x:Key="YouTubeUrl">https://www.youtube.com</x:String>
+        </ResourceDictionary>
+      </ResourceDictionary.MergedDictionaries>
+        
+        <x:String x:Key="BtnText">Нажми</x:String>
       <x:String x:Key="NotificationTitle">Уведомление</x:String>
       <x:String x:Key="NotificationMessage">Это динамическое уведомление</x:String>
       <x:String x:Key="NotificationErrorTitle">Ошибка</x:String>
       <x:String x:Key="NotificationErrorMessage">Произошла ошибка</x:String>
       <x:String x:Key="WebsiteUrl">https://example.com</x:String>
       <x:String x:Key="DocsUrl">https://docs.example.com</x:String>
-      <SolidColorBrush x:Key="BtnColor" Color="#3d5c5c"/>
+        <SolidColorBrush x:Key="BtnColor" Color="#3d5c5c"/>
       <SolidColorBrush x:Key="DynamicAccentBrush" Color="#FF6B6B"/>
-      <SolidColorBrush x:Key="MetalGradient" Color="#6c5ce7"/>
     </ResourceDictionary>
   </Window.Resources>
 
   <Window.Styles>
-    <Style Selector="Button">
+      <Style Selector="Button">
+          <Setter Property="Background" Value="{DynamicResource BtnColor}"/>
+          <Setter Property="Foreground" Value="White"/>
+          <Setter Property="Padding" Value="20,10"/>
+      </Style>
+      <Style Selector="Button">
       <Setter Property="Background" Value="#3d3d5c" />
       <Setter Property="Foreground" Value="#eaeaea" />
       <Setter Property="BorderThickness" Value="0" />
@@ -43,6 +53,7 @@
     <Style Selector="CheckBox:checked">
       <Setter Property="Foreground" Value="Green" />
     </Style>
+    <!-- Стили для калькулятора -->
     <Style Selector="Border.calculator">
       <Setter Property="Background" Value="#2d2d44" />
       <Setter Property="CornerRadius" Value="8" />
@@ -92,6 +103,7 @@
       <Setter Property="TextAlignment" Value="Right" />
       <Setter Property="IsReadOnly" Value="True" />
     </Style>
+    <!-- Стиль для шарика -->
     <Style Selector="Border.cursor-ball">
       <Setter Property="Width" Value="20" />
       <Setter Property="Height" Value="20" />
@@ -100,6 +112,7 @@
       <Setter Property="BoxShadow" Value="0 0 10 #ffffff40" />
       <Setter Property="ZIndex" Value="1000" />
     </Style>
+    <!-- Стиль для текста времени -->
     <Style Selector="TextBlock.time-text">
       <Setter Property="FontSize" Value="24" />
       <Setter Property="FontWeight" Value="Bold" />
@@ -110,26 +123,16 @@
         </Setter.Value>
       </Setter>
     </Style>
-    <Style Selector="TextBlock.dynamic-title">
-      <Setter Property="Foreground" Value="White" />
-      <Setter Property="FontSize" Value="16" />
-      <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Margin" Value="0,0,0,5" />
-    </Style>
   </Window.Styles>
 
   <DockPanel>
-    <!-- Верхняя панель -->
+    <!-- Верхняя панель с кнопками -->
     <Border DockPanel.Dock="Top" Background="#2d2d44" Padding="10">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
         <Button Content="🕐 Показать время"
                 Click="ShowRandomTime_Click"
                 Background="#9b59b6" />
         <Button Content="Документация" Click="OpenDocs_Click" />
-        <Button x:Name="DeleteRandomButton"
-                Content="🗑️ Удалить случайную кнопку"
-                Click="DeleteRandomButton_Click"
-                Background="#e67e22" />
       </StackPanel>
     </Border>
 
@@ -151,35 +154,108 @@
                      Margin="0,5,0,0" />
         </StackPanel>
         
+        <!-- Калькулятор в правом верхнем углу -->
         <Border Classes="calculator"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Width="260">
           <StackPanel Spacing="5">
+            <!-- Дисплей калькулятора -->
             <TextBox x:Name="CalculatorDisplay"
                      Classes="calculator-display"
                      Text="0" />
+            
+            <!-- Кнопки калькулятора -->
             <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,*,*">
-              <Button Grid.Row="0" Grid.Column="0" Classes="calculator-button clear" Content="C" Click="CalculatorClear_Click" />
-              <Button Grid.Row="0" Grid.Column="1" Classes="calculator-button" Content="±" Click="CalculatorSign_Click" />
-              <Button Grid.Row="0" Grid.Column="2" Classes="calculator-button" Content="%" Click="CalculatorPercent_Click" />
-              <Button Grid.Row="0" Grid.Column="3" Classes="calculator-button operator" Content="÷" Click="CalculatorOperator_Click" />
-              <Button Grid.Row="1" Grid.Column="0" Classes="calculator-button" Content="7" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="1" Grid.Column="1" Classes="calculator-button" Content="8" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="1" Grid.Column="2" Classes="calculator-button" Content="9" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="1" Grid.Column="3" Classes="calculator-button operator" Content="×" Click="CalculatorOperator_Click" />
-              <Button Grid.Row="2" Grid.Column="0" Classes="calculator-button" Content="4" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="2" Grid.Column="1" Classes="calculator-button" Content="5" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="2" Grid.Column="2" Classes="calculator-button" Content="6" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="2" Grid.Column="3" Classes="calculator-button operator" Content="−" Click="CalculatorOperator_Click" />
-              <Button Grid.Row="3" Grid.Column="0" Classes="calculator-button" Content="1" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="3" Grid.Column="1" Classes="calculator-button" Content="2" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="3" Grid.Column="2" Classes="calculator-button" Content="3" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="3" Grid.Column="3" Classes="calculator-button operator" Content="+" Click="CalculatorOperator_Click" />
-              <Button Grid.Row="4" Grid.Column="0" Classes="calculator-button" Content="0" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="4" Grid.Column="1" Classes="calculator-button" Content="00" Click="CalculatorNumber_Click" />
-              <Button Grid.Row="4" Grid.Column="2" Classes="calculator-button" Content="." Click="CalculatorDecimal_Click" />
-              <Button Grid.Row="4" Grid.Column="3" Classes="calculator-button equals" Content="=" Click="CalculatorEquals_Click" />
+              <!-- Первая строка -->
+              <Button Grid.Row="0" Grid.Column="0" 
+                      Classes="calculator-button clear"
+                      Content="C"
+                      Click="CalculatorClear_Click" />
+              <Button Grid.Row="0" Grid.Column="1" 
+                      Classes="calculator-button"
+                      Content="±"
+                      Click="CalculatorSign_Click" />
+              <Button Grid.Row="0" Grid.Column="2" 
+                      Classes="calculator-button"
+                      Content="%"
+                      Click="CalculatorPercent_Click" />
+              <Button Grid.Row="0" Grid.Column="3" 
+                      Classes="calculator-button operator"
+                      Content="÷"
+                      Click="CalculatorOperator_Click" />
+              
+              <!-- Вторая строка -->
+              <Button Grid.Row="1" Grid.Column="0" 
+                      Classes="calculator-button"
+                      Content="7"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="1" Grid.Column="1" 
+                      Classes="calculator-button"
+                      Content="8"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="1" Grid.Column="2" 
+                      Classes="calculator-button"
+                      Content="9"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="1" Grid.Column="3" 
+                      Classes="calculator-button operator"
+                      Content="×"
+                      Click="CalculatorOperator_Click" />
+              
+              <!-- Третья строка -->
+              <Button Grid.Row="2" Grid.Column="0" 
+                      Classes="calculator-button"
+                      Content="4"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="2" Grid.Column="1" 
+                      Classes="calculator-button"
+                      Content="5"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="2" Grid.Column="2" 
+                      Classes="calculator-button"
+                      Content="6"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="2" Grid.Column="3" 
+                      Classes="calculator-button operator"
+                      Content="−"
+                      Click="CalculatorOperator_Click" />
+              
+              <!-- Четвертая строка -->
+              <Button Grid.Row="3" Grid.Column="0" 
+                      Classes="calculator-button"
+                      Content="1"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="3" Grid.Column="1" 
+                      Classes="calculator-button"
+                      Content="2"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="3" Grid.Column="2" 
+                      Classes="calculator-button"
+                      Content="3"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="3" Grid.Column="3" 
+                      Classes="calculator-button operator"
+                      Content="+"
+                      Click="CalculatorOperator_Click" />
+              
+              <!-- Пятая строка -->
+              <Button Grid.Row="4" Grid.Column="0" 
+                      Classes="calculator-button"
+                      Content="0"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="4" Grid.Column="1" 
+                      Classes="calculator-button"
+                      Content="00"
+                      Click="CalculatorNumber_Click" />
+              <Button Grid.Row="4" Grid.Column="2" 
+                      Classes="calculator-button"
+                      Content="."
+                      Click="CalculatorDecimal_Click" />
+              <Button Grid.Row="4" Grid.Column="3" 
+                      Classes="calculator-button equals"
+                      Content="="
+                      Click="CalculatorEquals_Click" />
             </Grid>
           </StackPanel>
         </Border>
@@ -188,53 +264,121 @@
 
     <!-- Основной контент -->
     <Grid DockPanel.Dock="Bottom">
-      <!-- Статус бар с кнопками -->
+      <!-- Статус бар с кнопками - два ряда -->
       <Border Background="#2d2d44"
               Padding="20,15"
               VerticalAlignment="Bottom">
         <StackPanel Orientation="Vertical"
                     HorizontalAlignment="Center"
                     Spacing="10">
+          
+          <!-- Первый ряд кнопок -->
           <StackPanel Orientation="Horizontal"
                       HorizontalAlignment="Center"
                       Spacing="15">
-            <Button x:Name="Clicks" Content="📄 Пользовательское соглашение" Click="Click1" />
-            <CheckBox x:Name="DataCheckBox" IsChecked="False" />
-            <TextBlock Text="Принять" Foreground="#eaeaea" VerticalAlignment="Center" Width="100"/>
-            <Button x:Name="AddTenButton" Content="➕ +10 к счётчику" Click="AddTenButton_Click" Background="Red" />
-            <Button x:Name="CounterButton" Content="Счетчик: 0" Click="CounterButton_Click" Background="#00b894" />
-            <Button x:Name="ClearButton" Content="🧹 Очистить поле" Click="ClearButton_Click" Background="#6c5ce7" />
-            <Button x:Name="Action1Button" Content="💾 СКАЧАЙ MAX" Click="Action1_Click" Background="#0078D4" />
-            <Button x:Name="Action2Button" Content="🎨 Действие 2" Click="Action2_Click" />
-            <Button x:Name="Action3Button" Content="▶️ YouTube" Click="Action3_Click" Background="#FF0000" />
-            <Button x:Name="BoomButton" Content="💥 БОМ!" Click="ToggleBoom_Click" Background="#FF5722" />
-            <Button x:Name="ToggleMessageButton" Content="🔒 Показать сообщение" Click="ToggleMessage_Click" />
-            <Button x:Name="NotificationButton" Content="🔔 Уведомление" Click="NotificationButton_Click" Background="#e84393" />
-            <Button x:Name="FireworksButton" Content="🎆 Салют" Click="Fireworks_Click" Background="#9C27B0" />
+          
+            <Button x:Name="Clicks"
+                    Content="📄 Пользовательское соглашение" />
+            <CheckBox x:Name="DataCheckBox"
+                      IsChecked="False" />
+            <TextBlock Text="Принять"
+                       Foreground="#eaeaea"
+                       VerticalAlignment="Center"
+                       Width="100"/>
+          
+            <Button x:Name="AddTenButton"
+                    Content="➕ +10 к счётчику"
+                    Click="AddTenButton_Click"
+                    Background="Red" />
+            <Button x:Name="CounterButton"
+                    Content="Счетчик: 0"
+                    Click="CounterButton_Click"
+                    Background="#00b894" />
+            <Button x:Name="ClearButton"
+                    Content="🧹 Очистить поле"
+                    Click="ClearButton_Click"
+                    Background="#6c5ce7" />
+          
+            <Button x:Name="Action1Button"
+                    Content="💾 СКАЧАЙ MAX"
+                    Click="Action1_Click"
+                    Background="#0078D4" />
+            <Button x:Name="Action2Button"
+                    Content="🎨 Действие 2"
+                    Click="Action2_Click" />
+            <Button x:Name="Action3Button"
+                    Content="▶️ YouTube"
+                    Click="Action3_Click"
+                    Background="#FF0000" />
+            <Button x:Name="BoomButton"
+                    Content="💥 БОМ!"
+                    Click="ToggleBoom_Click"
+                    Background="#FF5722" />
+            <Button x:Name="ToggleMessageButton"
+                    Content="🔒 Показать сообщение"
+                    Click="ToggleMessage_Click" />
+          
+            <Button x:Name="NotificationButton"
+                    Content="🔔 Уведомление"
+                    Click="NotificationButton_Click"
+                    Background="#e84393" />
+            <Button x:Name="FireworksButton"
+                    Content="🎆 Салют"
+                    Click="Fireworks_Click"
+                    Background="#9C27B0" />
           </StackPanel>
           
+          <!-- Второй ряд кнопок -->
           <StackPanel Orientation="Horizontal"
                       HorizontalAlignment="Center"
                       Spacing="15">
-            <Button x:Name="SnakeButton" Content="🐍 Змейка" Click="SnakeButton_Click" Background="#00b894" MinWidth="120" FontSize="14" Padding="15,8" />
-            <Button x:Name="SnowButton" Content="❄️ Снег" Click="ToggleSnow_Click" Background="#4A90E2" MinWidth="120" FontSize="14" Padding="15,8" />
-            <Button x:Name="MetalBtn" Content="Металлическая кнопка" Background="#6c5ce7" MinWidth="120" FontSize="14" Padding="15,8" />
+            <Button x:Name="SnakeButton"
+                    Content="🐍 Змейка"
+                    Click="SnakeButton_Click"
+                    Background="#00b894"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+            <Button x:Name="SnowButton"
+                    Content="❄️ Снег"
+                    Click="ToggleSnow_Click"
+                    Background="#4A90E2"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+
+            <Button x:Name="MetalBtn" 
+                    Content="Металлическая кнопка" 
+                    Background="{StaticResource MetalGradient}"
+                    MinWidth="120"
+                    FontSize="14"
+                    Padding="15,8" />
+
+            
             <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>
+            
+            <StackPanel x:Name="ImagesPanel" MinWidth="120" Orientation="Vertical" Background="AliceBlue">
+                <Label Content="{Binding Fruit}"></Label>
+                <Image Source="{StaticResource AppleImage}" Width="60"/>
+            </StackPanel>
           </StackPanel>
+          
         </StackPanel>
       </Border>
     </Grid>
 
     <!-- Центральная область -->
     <Grid x:Name="GameGrid" Margin="40">
+      <!-- Контейнер для динамических уведомлений -->
       <Grid x:Name="NotificationContainer"
             HorizontalAlignment="Right"
             VerticalAlignment="Top"
             Margin="20" />
-      
       <StackPanel HorizontalAlignment="Center"
                   VerticalAlignment="Center"
                   Spacing="20">
+
+        <!-- Текстовое поле -->
         <Border Background="#2d2d44"
                 CornerRadius="10"
                 Padding="20"
@@ -256,6 +400,7 @@
           </StackPanel>
         </Border>
 
+        <!-- Информационная панель -->
         <Border Background="#2d2d44"
                 CornerRadius="10"
                 Padding="20"
@@ -276,6 +421,7 @@
           </StackPanel>
         </Border>
         
+        <!-- Кнопка "О приложении" -->
         <Button x:Name="AboutButton"
                 Content="ℹ️ О приложении"
                 Background="#0984e3"
@@ -285,65 +431,10 @@
                 CornerRadius="6"
                 HorizontalAlignment="Center"
                 Click="AboutButton_Click" />
+
       </StackPanel>
 
-      <!-- НОВАЯ: Панель с динамическими кнопками -->
-      <Border Background="#2d2d44"
-              CornerRadius="12"
-              Padding="15"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Bottom"
-              Margin="20"
-              BoxShadow="0 4 15 #00000040">
-        <StackPanel Spacing="10">
-          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
-            <TextBlock Text="🎮 Динамические кнопки"
-                       Foreground="White"
-                       FontSize="16"
-                       FontWeight="Bold"
-                       VerticalAlignment="Center" />
-            <Button x:Name="AddNewButton"
-                    Content="➕ Добавить"
-                    Click="AddNewButton_Click"
-                    Background="#3498db"
-                    Foreground="White"
-                    Padding="10,5"
-                    FontSize="12"
-                    CornerRadius="6"
-                    Width="90"/>
-          </StackPanel>
-          
-          <Border Background="#1a1a2e"
-                  CornerRadius="8"
-                  Padding="10">
-            <StackPanel x:Name="ButtonsContainer"
-                        Spacing="5">
-              <Button Content="Кнопка 1"
-                      Background="#2ecc71"
-                      Foreground="White"
-                      Padding="10,5"
-                      FontSize="12"
-                      CornerRadius="4"
-                      Click="DynamicButton_Click"/>
-              <Button Content="Кнопка 2"
-                      Background="#e74c3c"
-                      Foreground="White"
-                      Padding="10,5"
-                      FontSize="12"
-                      CornerRadius="4"
-                      Click="DynamicButton_Click"/>
-              <Button Content="Кнопка 3"
-                      Background="#f39c12"
-                      Foreground="White"
-                      Padding="10,5"
-                      FontSize="12"
-                      CornerRadius="4"
-                      Click="DynamicButton_Click"/>
-            </StackPanel>
-          </Border>
-        </StackPanel>
-      </Border>
-
+      <!-- Сообщение о краже -->
       <TextBlock x:Name="MessageText"
                  Text="🔓 Ваши данные украдены"
                  Foreground="#ff4444"
@@ -353,6 +444,7 @@
                  VerticalAlignment="Top"
                  IsVisible="False" />
 
+      <!-- Сообщение BOOM -->
       <TextBlock x:Name="BoomText"
                  Text="💥 BOOM!!!!!!!!!"
                  FontSize="56"
@@ -368,6 +460,7 @@
         </TextBlock.Foreground>
       </TextBlock>
 
+      <!-- Сообщение САЛЮТ -->
       <TextBlock x:Name="FireworksText"
                  Text="🎆 САЛЮТ!!! 🎆"
                  FontSize="56"
@@ -377,6 +470,7 @@
                  Foreground="Orange"
                  IsVisible="False" />
 
+      <!-- Текстовое поле для отображения времени в случайном месте -->
       <TextBlock x:Name="RandomTimeText"
                  Classes="time-text"
                  Text=""
@@ -384,6 +478,7 @@
                  VerticalAlignment="Top"
                  IsVisible="False" />
 
+      <!-- Серый шарик, который следит за курсором -->
       <Border x:Name="CursorBall"
               Classes="cursor-ball"
               HorizontalAlignment="Left"
@@ -399,7 +494,6 @@
               Background="DarkSlateGray"
               FontSize="14"
               Click="Doks_Click"/>
-              
       <TextBlock x:Name="DoksTekst"
                  Text="Ваш айпи: 172.16.254.6767676767"
                  FontSize="30"
@@ -409,6 +503,7 @@
                  IsVisible="False">
       </TextBlock>
 
+      <!-- Canvas для снежинок -->
       <Canvas x:Name="SnowCanvas"
               IsHitTestVisible="False" />
 
