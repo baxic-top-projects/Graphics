@@ -139,6 +139,13 @@
         <Button Content="🕐 Показать время"
                 Click="ShowRandomTime_Click"
                 Background="#9b59b6" />
+        <Button x:Name="DeleteRandomButton"
+                Content="🗑️ Удалить случайную кнопку"
+                Click="DeleteRandomButton_Click"
+                Background="#E67E22"
+                MinWidth="140"
+                FontSize="14"
+                Padding="15,8" />
         <Button Content="Документация" Click="OpenDocs_Click" />
       </StackPanel>
     </Border>
