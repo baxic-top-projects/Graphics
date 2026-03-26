@@ -3,10 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Metadata;
 using Avalonia.Threading;
-using System;
 using System.Diagnostics;
+using System.Timers;
 
 namespace Graphics;
 
@@ -17,11 +16,17 @@ public partial class MainWindow : Window
     private decimal _storedValue = 0;
     private string _currentOperator = "";
     private bool _newNumber = true;
-    private bool _hasDecimal = false;
+    private bool _hasDecimal;
     private int _notificationCount = 0;
 
     // Для динамической смены темы
     private bool _isDarkTheme = true;
+    
+    // ПОЛЯ ДЛЯ СНЕЖИНОК (ДОБАВЛЕНЫ)
+    private List<Snowflake> snowflakes = new List<Snowflake>();
+    private System.Timers.Timer snowTimer;
+    private bool isSnowing = false;
+    private Random random = new Random();
 
     public MainWindow()
     {
@@ -29,6 +34,11 @@ public partial class MainWindow : Window
 
         // Подписываемся на событие загрузки окна
         this.Loaded += MainWindow_Loaded;
+        
+        // Инициализация таймера для снежинок (ДОБАВЛЕНО)
+        snowTimer = new System.Timers.Timer();
+        snowTimer.Interval = 50; // Более плавная анимация
+        snowTimer.Elapsed += SnowTimer_Elapsed;
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
@@ -58,7 +68,7 @@ public partial class MainWindow : Window
             this.Resources["AppVersion"] = versionString;
 
         // Обновляем дату сборки
-        var buildDate = System.IO.File.GetLastWriteTime(System.Reflection.Assembly.GetExecutingAssembly().Location);
+        var buildDate = System.IO.File.GetLastWriteTime(AppContext.BaseDirectory);
         if (this.Resources.ContainsKey("AppBuildDate"))
             this.Resources["AppBuildDate"] = buildDate.Year.ToString();
     }
@@ -133,8 +143,8 @@ public partial class MainWindow : Window
         this.Resources["CurrentUpdateUrl"] = $"https://updates.example.com/{randomUpdate}";
 
         // Показываем сообщение об обновлении
-        var newDocsUrl = (string)this.Resources["CurrentDocsUrl"];
-        var newSupportUrl = (string)this.Resources["CurrentSupportUrl"];
+        var newDocsUrl = (string?)this.Resources["CurrentDocsUrl"];
+        var newSupportUrl = (string?)this.Resources["CurrentSupportUrl"];
 
         InputTextBox.Text = $"URL-адреса обновлены!\nДокументация: {newDocsUrl}\nПоддержка: {newSupportUrl}";
 
@@ -161,6 +171,9 @@ public partial class MainWindow : Window
     /// </summary>
     private void ShowNotification(int number, string message, bool isError = false)
     {
+        // Получаем базовый текст из динамического ресурса
+        var baseTitle = (string?)this.Resources["NotificationTitle"] ?? "Уведомление";
+
         // Динамическое создание Border - контейнера уведомления
         var notification = new Border
         {
@@ -183,7 +196,7 @@ public partial class MainWindow : Window
 
         var titleText = new TextBlock
         {
-            Text = $"Уведомление #{number}",
+            Text = $"{baseTitle} #{number}",
             FontSize = 16,
             FontWeight = FontWeight.Bold,
             Foreground = Brushes.White
@@ -245,7 +258,161 @@ public partial class MainWindow : Window
         }, TimeSpan.FromSeconds(3));
     }
 
-    // Остальные методы остаются без изменений...
+    // ==================== МЕТОДЫ ДЛЯ СНЕЖИНОК (ДОБАВЛЕНЫ) ====================
+    
+    // Класс для снежинки
+    private class Snowflake
+    {
+        public TextBlock TextBlock { get; set; } = null!;
+        public double X { get; set; }
+        public double Y { get; set; }
+        public double Speed { get; set; }
+        public double Drift { get; set; }
+    }
+    
+    // Метод для включения/выключения снега
+    private void ToggleSnow_Click(object? sender, RoutedEventArgs e)
+    {
+        isSnowing = !isSnowing;
+
+        var button = sender as Button;
+        if (isSnowing)
+        {
+            button!.Content = "❄️ Снег (вкл)";
+            button!.Background = new SolidColorBrush(Color.Parse("#E67E22"));
+            StartSnow();
+        }
+        else
+        {
+            button!.Content = "❄️ Снег";
+            button!.Background = new SolidColorBrush(Color.Parse("#4A90E2"));
+            StopSnow();
+        }
+    }
+    
+    private void StartSnow()
+    {
+        // Создаем 100 снежинок для красивого эффекта
+        for (int i = 0; i < 100; i++)
+        {
+            CreateSnowflake();
+        }
+        snowTimer.Start();
+    }
+    
+    private void StopSnow()
+    {
+        snowTimer.Stop();
+
+        // Очищаем все снежинки в потоке UI
+        Dispatcher.UIThread.Post(() =>
+        {
+            foreach (var snowflake in snowflakes)
+            {
+                if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
+                    SnowCanvas.Children.Remove(snowflake.TextBlock);
+            }
+            snowflakes.Clear();
+        });
+    }
+    
+    private void CreateSnowflake()
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            var snowflakeText = new TextBlock
+            {
+                Text = GetRandomSnowflakeSymbol(),
+                Foreground = new SolidColorBrush(Color.FromRgb(255, 255, 255)),
+                FontSize = random.Next(16, 32),
+                Opacity = random.NextDouble() * 0.5 + 0.5
+            };
+
+            double canvasWidth = SnowCanvas?.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800;
+            double canvasHeight = SnowCanvas?.Bounds.Height > 0 ? SnowCanvas.Bounds.Height : 600;
+
+            double x = random.NextDouble() * canvasWidth;
+            // Начинаем сверху за пределами экрана
+            double y = random.NextDouble() * -200 - 50;
+
+            Canvas.SetLeft(snowflakeText, x);
+            Canvas.SetTop(snowflakeText, y);
+            SnowCanvas?.Children.Add(snowflakeText);
+
+            var snowflake = new Snowflake
+            {
+                TextBlock = snowflakeText,
+                X = x,
+                Y = y,
+                Speed = random.NextDouble() * 1 + 0.3, // Медленное падение
+                Drift = random.NextDouble() * 0.5 - 0.25 // Плавное покачивание
+            };
+
+            snowflakes.Add(snowflake);
+        });
+    }
+    
+    private string GetRandomSnowflakeSymbol()
+    {
+        string[] symbols = { "❄️", "❅", "❆", "✻", "✼", "❉" };
+        return symbols[random.Next(symbols.Length)];
+    }
+    
+    private void SnowTimer_Elapsed(object? sender, ElapsedEventArgs e)
+    {
+        if (!isSnowing) return;
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            double canvasWidth = SnowCanvas?.Bounds.Width ?? 0;
+            double canvasHeight = SnowCanvas?.Bounds.Height ?? 0;
+
+            if (canvasWidth <= 0 || canvasHeight <= 0) return;
+
+            // Добавляем новые снежинки сверху для непрерывного снега
+            if (snowflakes.Count < 150 && random.NextDouble() < 0.15)
+            {
+                CreateSnowflake();
+            }
+
+            // Обновляем позиции
+            for (int i = snowflakes.Count - 1; i >= 0; i--)
+            {
+                var snowflake = snowflakes[i];
+
+                snowflake.Y += snowflake.Speed;
+                snowflake.X += Math.Sin(snowflake.Y / 50) * 0.3 + snowflake.Drift; // Волнообразное движение
+
+                if (snowflake.Y > canvasHeight + 50 ||
+                    snowflake.X < -50 ||
+                    snowflake.X > canvasWidth + 50)
+                {
+                    if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
+                        SnowCanvas.Children.Remove(snowflake.TextBlock);
+                    snowflakes.RemoveAt(i);
+
+                    if (isSnowing)
+                    {
+                        CreateSnowflake();
+                    }
+                }
+                else
+                {
+                    Canvas.SetLeft(snowflake.TextBlock, snowflake.X);
+                    Canvas.SetTop(snowflake.TextBlock, snowflake.Y);
+
+                    // Мягкое мерцание
+                    if (random.NextDouble() < 0.01)
+                    {
+                        snowflake.TextBlock.Opacity = random.NextDouble() * 0.3 + 0.6;
+                    }
+                }
+            }
+        });
+    }
+
+    // ==================== ОСТАЛЬНЫЕ СУЩЕСТВУЮЩИЕ МЕТОДЫ ====================
+    
     private void CounterButton_Click(object? sender, RoutedEventArgs e)
     {
         _counter++;
@@ -350,9 +517,11 @@ public partial class MainWindow : Window
 
     private void AboutButton_Click(object? sender, RoutedEventArgs e)
     {
-        var version = (string)Resources["AppVersion"]!;
-        var buildDate = (string)Resources["AppBuildDate"]!;
-        var developer = (string)Resources["DeveloperName"]!;
+        
+
+        var version = (string?)this.Resources["AppVersion"];
+        var buildDate = (string?)this.Resources["AppBuildDate"];
+        var developer = (string?)this.Resources["DeveloperName"];
 
         InputTextBox.Text =
             $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
@@ -491,12 +660,90 @@ public partial class MainWindow : Window
     {
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
+    }private void ShowRandomTime_Click(object? sender, RoutedEventArgs e)
+{
+    try
+    {
+        // Получаем текущее время и дату
+        string currentTime = DateTime.Now.ToString("HH:mm:ss");
+        string currentDate = DateTime.Now.ToString("dd.MM.yyyy");
+        string timeMessage = $"🕐 {currentTime}\n📅 {currentDate}";
+        
+        // Устанавливаем текст
+        RandomTimeText.Text = timeMessage;
+        
+        // Получаем размеры GameGrid
+        var grid = this.FindControl<Avalonia.Controls.Grid>("GameGrid");
+        if (grid != null)
+        {
+            // Принудительно обновляем макет для получения корректных размеров
+            grid.UpdateLayout();
+            
+            // Рассчитываем максимальные координаты с отступами
+            double maxX = Math.Max(0, grid.Bounds.Width - 250);
+            double maxY = Math.Max(0, grid.Bounds.Height - 80);
+            
+            // Генерируем случайные координаты
+            var random = new Random();
+            double randomX = random.NextDouble() * maxX;
+            double randomY = random.NextDouble() * maxY;
+            
+            // Устанавливаем позицию
+            RandomTimeText.Margin = new Thickness(randomX, randomY, 0, 0);
+            RandomTimeText.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
+            RandomTimeText.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        }
+        
+        // Показываем текст
+        RandomTimeText.IsVisible = true;
+        
+        // Анимация появления
+        RandomTimeText.Opacity = 0;
+        var fadeInTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(20)
+        };
+        int fadeSteps = 0;
+        fadeInTimer.Tick += (s, args) =>
+        {
+            fadeSteps++;
+            RandomTimeText.Opacity = fadeSteps / 10.0;
+            if (fadeSteps >= 10)
+                fadeInTimer.Stop();
+        };
+        fadeInTimer.Start();
+        
+        // Автоматически скрываем через 3 секунды с анимацией исчезновения
+        DispatcherTimer.RunOnce(() =>
+        {
+            var fadeOutTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(20)
+            };
+            int fadeOutSteps = 10;
+            fadeOutTimer.Tick += (s, args) =>
+            {
+                fadeOutSteps--;
+                RandomTimeText.Opacity = fadeOutSteps / 10.0;
+                if (fadeOutSteps <= 0)
+                {
+                    fadeOutTimer.Stop();
+                    RandomTimeText.IsVisible = false;
+                }
+            };
+            fadeOutTimer.Start();
+        }, TimeSpan.FromSeconds(3));
     }
+    catch (Exception ex)
+    {
+        InputTextBox.Text = $"Ошибка: {ex.Message}";
+    }
+}
 
     private void OpenDocs_Click(object sender, RoutedEventArgs e)
     {
         // Используем динамический URL из ресурсов
-        var url = (string)Resources["CurrentDocsUrl"];
+        var url = (string?)Resources["CurrentDocsUrl"];
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
@@ -511,5 +758,11 @@ public partial class MainWindow : Window
             // Можно добавить обработку ошибок или вывод сообщения
             Console.WriteLine($"Ошибка при открытии ссылки: {ex.Message}");
         }
+    }
+    
+    private void Button_Click(object? sender, RoutedEventArgs e)
+    {
+        Resources["BtnText"] = "Нажато!";
+        Resources["BtnColor"] = new SolidColorBrush(Colors.Red);
     }
 }
