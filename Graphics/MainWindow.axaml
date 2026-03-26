@@ -277,15 +277,18 @@
                       HorizontalAlignment="Center"
                       Spacing="15">
           
-            <Button x:Name="Clicks"
-                    Content="📄 Пользовательское соглашение" />
-            <CheckBox x:Name="DataCheckBox"
-                      IsChecked="False" />
-            <TextBlock Text="Принять"
-                       Foreground="#eaeaea"
-                       VerticalAlignment="Center"
-                       Width="100"/>
-          
+            
+              <Button x:Name="Clicks"
+                      Content="📄 Пользовательское соглашение" 
+                      Click="Click1"/>
+              <CheckBox x:Name="DataCheckBox"
+                        IsChecked="False" 
+                        Click="AddTenButton_Click"/> 
+                    
+              <TextBlock Text="Принять"
+                         Foreground="#eaeaea"
+                         VerticalAlignment="Center"
+                         Width = "100"/>
             <Button x:Name="AddTenButton"
                     Content="➕ +10 к счётчику"
                     Click="AddTenButton_Click"
@@ -346,6 +349,7 @@
                     MinWidth="120"
                     FontSize="14"
                     Padding="15,8" />
+          
 
             <Button x:Name="MetalBtn" 
                     Content="Металлическая кнопка" 
@@ -353,6 +357,7 @@
                     MinWidth="120"
                     FontSize="14"
                     Padding="15,8" />
+
 
             
             <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>

@@ -3,10 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Metadata;
 using Avalonia.Threading;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Timers;
 
@@ -19,7 +16,7 @@ public partial class MainWindow : Window
     private decimal _storedValue = 0;
     private string _currentOperator = "";
     private bool _newNumber = true;
-    private bool _hasDecimal = false;
+    private bool _hasDecimal;
     private int _notificationCount = 0;
 
     // Для динамической смены темы
@@ -521,13 +518,15 @@ public partial class MainWindow : Window
 
     private void AboutButton_Click(object? sender, RoutedEventArgs e)
     {
+        
+
         var version = (string?)this.Resources["AppVersion"];
         var buildDate = (string?)this.Resources["AppBuildDate"];
         var developer = (string?)this.Resources["DeveloperName"];
 
         InputTextBox.Text =
             $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
-    }
+       }
 
     private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
     {
