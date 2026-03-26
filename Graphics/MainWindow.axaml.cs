@@ -10,7 +10,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Timers;
 using Avalonia.VisualTree;
-
+using Avalonia.Data;
+using Avalonia.Data;
 namespace Graphics;
 
 public partial class MainWindow : Window
@@ -26,6 +27,7 @@ public partial class MainWindow : Window
     private List<Snowflake> snowflakes = new List<Snowflake>();
     private System.Timers.Timer snowTimer;
     private Random random = new Random();
+    private AnimalData animalData;
 
     public MainWindow()
     {
@@ -35,49 +37,19 @@ public partial class MainWindow : Window
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
         DataContext = new MainViewModel();
-        DataContext = new FruitData();
-    }
-    private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
-    {
-        // Получаем все кнопки в окне, используя визуальное дерево
-        var allButtons = this.GetVisualDescendants().OfType<Button>().ToList();
-
-        // Исключаем саму кнопку, которую мы нажали
-        var currentButton = sender as Button;
-        var buttonsToDelete = allButtons.Where(b => b != currentButton).ToList();
-
-        if (buttonsToDelete.Count == 0)
+        
+        // Инициализация AnimalData
+        animalData = new AnimalData();
+        
+        // Привязка данных после загрузки окна
+        this.Loaded += (s, e) => 
         {
-            // Если удалять нечего, показываем уведомление
-            ShowNotification(_notificationCount + 1, "Нет доступных кнопок для удаления", false);
-            _notificationCount++;
-            return;
-        }
-
-        // Выбираем случайную кнопку
-        var randomButton = buttonsToDelete[random.Next(buttonsToDelete.Count)];
-
-        // Пытаемся удалить кнопку из родительского контейнера
-        bool removed = false;
-        if (randomButton.Parent is Panel parentPanel)
-        {
-            parentPanel.Children.Remove(randomButton);
-            removed = true;
-        }
-        else
-        {
-            // Если родитель не Panel (например, Border), просто скрываем кнопку
-            randomButton.IsVisible = false;
-            removed = false;
-        }
-
-        // Уведомление об удалении
-        string buttonContent = randomButton.Content?.ToString() ?? "неизвестная кнопка";
-        string message = removed 
-            ? $"Кнопка \"{buttonContent}\" удалена."
-            : $"Кнопка \"{buttonContent}\" скрыта (удаление невозможно).";
-        ShowNotification(_notificationCount + 1, message, false);
-        _notificationCount++;
+            if (AnimalDisplayText != null)
+            {
+                AnimalDisplayText.Text = animalData.CurrentAnimal;
+            }
+            UpdateAnimalsCount();
+        };
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
@@ -91,8 +63,155 @@ public partial class MainWindow : Window
         timer.Start();
     }
 
-    // ==================== МЕТОДЫ ДЛЯ ДИНАМИЧЕСКИХ КНОПОК ====================
-    // Методы удалены, т.к. ButtonsContainer отсутствует в интерфейсе
+    // ==================== МЕТОДЫ ДЛЯ ЖИВОТНЫХ ====================
+    
+    private void UpdateAnimalsCount()
+    {
+        if (AnimalsCountText != null && animalData != null)
+        {
+            AnimalsCountText.Text = $"Всего животных: {animalData.GetAnimalsCount()}";
+        }
+    }
+
+    private void RandomAnimalButton_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string oldAnimal = animalData.CurrentAnimal;
+            animalData.SetRandomAnimal();
+            animalData.ClickCount++;
+            
+            if (AnimalDisplayText != null)
+            {
+                AnimalDisplayText.Text = animalData.CurrentAnimal;
+            }
+            
+            ShowNotification(
+                _notificationCount + 1,
+                $"🐾 Животное изменено!\nБыло: {oldAnimal}\nСтало: {animalData.CurrentAnimal}\nКликов: {animalData.ClickCount}",
+                false
+            );
+            _notificationCount++;
+            
+            UpdateAnimalsCount();
+            
+            // Анимация кнопки
+            if (sender is Button button)
+            {
+                var originalBackground = button.Background;
+                button.Background = new SolidColorBrush(Color.Parse("#e67e22"));
+                DispatcherTimer.RunOnce(() =>
+                {
+                    button.Background = originalBackground;
+                }, TimeSpan.FromMilliseconds(300));
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+            _notificationCount++;
+        }
+    }
+
+    private void RemoveRandomAnimalButton_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            bool removed = animalData.RemoveRandomAnimal();
+            
+            if (removed)
+            {
+                if (AnimalDisplayText != null)
+                {
+                    AnimalDisplayText.Text = animalData.CurrentAnimal;
+                }
+                
+                ShowNotification(
+                    _notificationCount + 1,
+                    $"🗑️ Удалено случайное животное!\nОсталось: {animalData.GetAnimalsCount()}\nТекущее: {animalData.CurrentAnimal}",
+                    false
+                );
+                UpdateAnimalsCount();
+            }
+            else
+            {
+                ShowNotification(
+                    _notificationCount + 1,
+                    "⚠️ Нельзя удалить последнее животное!",
+                    true
+                );
+            }
+            _notificationCount++;
+            
+            // Анимация кнопки
+            if (sender is Button button)
+            {
+                var originalBackground = button.Background;
+                button.Background = new SolidColorBrush(Color.Parse("#c0392b"));
+                DispatcherTimer.RunOnce(() =>
+                {
+                    button.Background = originalBackground;
+                }, TimeSpan.FromMilliseconds(300));
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+            _notificationCount++;
+        }
+    }
+
+    private void NextAnimalButton_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string oldAnimal = animalData.CurrentAnimal;
+            animalData.NextAnimal();
+            
+            if (AnimalDisplayText != null)
+            {
+                AnimalDisplayText.Text = animalData.CurrentAnimal;
+            }
+            
+            ShowNotification(
+                _notificationCount + 1,
+                $"➡️ Следующее животное\nБыло: {oldAnimal}\nСтало: {animalData.CurrentAnimal}",
+                false
+            );
+            _notificationCount++;
+        }
+        catch (Exception ex)
+        {
+            ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+            _notificationCount++;
+        }
+    }
+
+    private void PrevAnimalButton_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string oldAnimal = animalData.CurrentAnimal;
+            animalData.PreviousAnimal();
+            
+            if (AnimalDisplayText != null)
+            {
+                AnimalDisplayText.Text = animalData.CurrentAnimal;
+            }
+            
+            ShowNotification(
+                _notificationCount + 1,
+                $"⬅️ Предыдущее животное\nБыло: {oldAnimal}\nСтало: {animalData.CurrentAnimal}",
+                false
+            );
+            _notificationCount++;
+        }
+        catch (Exception ex)
+        {
+            ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+            _notificationCount++;
+        }
+    }
 
     // ==================== СНЕЖИНКИ ====================
     
@@ -276,42 +395,45 @@ public partial class MainWindow : Window
         notification.Child = stackPanel;
         
         var container = NotificationContainer;
-        container.Children.Add(notification);
+        if (container != null)
+        {
+            container.Children.Add(notification);
         
-        notification.Opacity = 0;
-        var fadeInTimer = new DispatcherTimer
-        {
-            Interval = TimeSpan.FromMilliseconds(20)
-        };
-        int fadeSteps = 0;
-        fadeInTimer.Tick += (s, e) =>
-        {
-            fadeSteps++;
-            notification.Opacity = fadeSteps / 10.0;
-            if (fadeSteps >= 10)
-                fadeInTimer.Stop();
-        };
-        fadeInTimer.Start();
-        
-        DispatcherTimer.RunOnce(() =>
-        {
-            var fadeOutTimer = new DispatcherTimer
+            notification.Opacity = 0;
+            var fadeInTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMilliseconds(20)
             };
-            int fadeOutSteps = 10;
-            fadeOutTimer.Tick += (s, e) =>
+            int fadeSteps = 0;
+            fadeInTimer.Tick += (s, e) =>
             {
-                fadeOutSteps--;
-                notification.Opacity = fadeOutSteps / 10.0;
-                if (fadeOutSteps <= 0)
-                {
-                    fadeOutTimer.Stop();
-                    container.Children.Remove(notification);
-                }
+                fadeSteps++;
+                notification.Opacity = fadeSteps / 10.0;
+                if (fadeSteps >= 10)
+                    fadeInTimer.Stop();
             };
-            fadeOutTimer.Start();
-        }, TimeSpan.FromSeconds(3));
+            fadeInTimer.Start();
+            
+            DispatcherTimer.RunOnce(() =>
+            {
+                var fadeOutTimer = new DispatcherTimer
+                {
+                    Interval = TimeSpan.FromMilliseconds(20)
+                };
+                int fadeOutSteps = 10;
+                fadeOutTimer.Tick += (s, e) =>
+                {
+                    fadeOutSteps--;
+                    notification.Opacity = fadeOutSteps / 10.0;
+                    if (fadeOutSteps <= 0)
+                    {
+                        fadeOutTimer.Stop();
+                        container.Children.Remove(notification);
+                    }
+                };
+                fadeOutTimer.Start();
+            }, TimeSpan.FromSeconds(3));
+        }
     }
 
     // ==================== ОСТАЛЬНЫЕ МЕТОДЫ ====================
@@ -646,4 +768,66 @@ public partial class MainWindow : Window
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
     }
+    private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
+{
+    try
+    {
+        // Получаем все кнопки в окне, используя визуальное дерево
+        var allButtons = this.GetVisualDescendants().OfType<Button>().ToList();
+
+        // Исключаем саму кнопку, которую мы нажали
+        var currentButton = sender as Button;
+        var buttonsToDelete = allButtons.Where(b => b != currentButton).ToList();
+
+        if (buttonsToDelete.Count == 0)
+        {
+            // Если удалять нечего, показываем уведомление
+            ShowNotification(_notificationCount + 1, "Нет доступных кнопок для удаления", false);
+            _notificationCount++;
+            return;
+        }
+
+        // Выбираем случайную кнопку
+        var randomButton = buttonsToDelete[random.Next(buttonsToDelete.Count)];
+        string buttonContent = randomButton.Content?.ToString() ?? "неизвестная кнопка";
+
+        // Пытаемся удалить кнопку из родительского контейнера
+        bool removed = false;
+        if (randomButton.Parent is Panel parentPanel)
+        {
+            parentPanel.Children.Remove(randomButton);
+            removed = true;
+        }
+        else
+        {
+            // Если родитель не Panel, просто скрываем кнопку
+            randomButton.IsVisible = false;
+            removed = false;
+        }
+
+        // Уведомление об удалении
+        string message = removed 
+            ? $"🗑️ Кнопка \"{buttonContent}\" удалена!"
+            : $"👻 Кнопка \"{buttonContent}\" скрыта (удаление невозможно).";
+        
+        ShowNotification(_notificationCount + 1, message, false);
+        _notificationCount++;
+        
+        // Анимация для нажатой кнопки
+        if (sender is Button button)
+        {
+            var originalBackground = button.Background;
+            button.Background = new SolidColorBrush(Color.Parse("#c0392b"));
+            DispatcherTimer.RunOnce(() =>
+            {
+                button.Background = originalBackground;
+            }, TimeSpan.FromMilliseconds(300));
+        }
+    }
+    catch (Exception ex)
+    {
+        ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+        _notificationCount++;
+    }
+}
 }

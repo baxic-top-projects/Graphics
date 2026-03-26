@@ -323,191 +323,234 @@
                     Background="#9C27B0" />
           </StackPanel>
           
-          <!-- Второй ряд кнопок -->
-          <StackPanel Orientation="Horizontal"
-                      HorizontalAlignment="Center"
-                      Spacing="15">
-              <Button x:Name="DeleteRandomButton"
-                      Content="🗑️ Удалить кнопку"
-                      Click="DeleteRandomButton_Click"
-                      Background="#e74c3c"
-                      MinWidth="120"
-                      FontSize="14"
-                      Padding="15,8" />
-              <Button x:Name="SnakeButton"
-                      Content="🐍 Змейка"
-                      Click="SnakeButton_Click"
-                      Background="#00b894"
-                      MinWidth="120"
-                      FontSize="14"
-                      Padding="15,8" />
-            <Button x:Name="SnowButton"
-                    Content="❄️ Снег"
-                    Click="ToggleSnow_Click"
-                    Background="#4A90E2"
-                    MinWidth="120"
-                    FontSize="14"
-                    Padding="15,8" />
-
-            <Button x:Name="MetalBtn" 
-                    Content="Металлическая кнопка" 
-                    Background="{StaticResource MetalGradient}"
-                    MinWidth="120"
-                    FontSize="14"
-                    Padding="15,8" />
-
+         <!-- Второй ряд кнопок -->
+<StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Spacing="15">
+    <Button x:Name="SnakeButton"
+            Content="🐍 Змейка"
+            Click="SnakeButton_Click"
+            Background="#00b894"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+    <Button x:Name="DeleteRandomButton"
+            Content="🗑️ Удалить кнопку"
+            Click="DeleteRandomButton_Click"
+            Background="#e74c3c"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
             
-            <Button Content="{DynamicResource BtnText}" Click="Button_Click"/>
-            
-            <StackPanel x:Name="ImagesPanel" MinWidth="120" Orientation="Vertical" Background="AliceBlue">
-                <Image Source="avares://Graphics/apple.jpg" Width="60"/>
-            </StackPanel>
-          </StackPanel>
-          
+    <Button x:Name="SnowButton"
+            Content="❄️ Снег"
+            Click="ToggleSnow_Click"
+            Background="#4A90E2"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+
+    <Button x:Name="MetalBtn" 
+            Content="Металлическая кнопка" 
+            Background="DarkSlateGray"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+    
+    <Button Content="{DynamicResource BtnText}" 
+            Click="Button_Click"
+            Background="#3d5c5c"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8"/>
+    
+    <Button x:Name="RandomAnimalButton"
+            Content="🐾 Случайное животное"
+            Click="RandomAnimalButton_Click"
+            Background="#9b59b6"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+
+    <Button x:Name="RemoveRandomAnimalButton"
+            Content="🗑️ Удалить животное"
+            Click="RemoveRandomAnimalButton_Click"
+            Background="#e74c3c"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+
+    <Button x:Name="NextAnimalButton"
+            Content="➡️ Следующее"
+            Click="NextAnimalButton_Click"
+            Background="#3498db"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+
+    <Button x:Name="PrevAnimalButton"
+            Content="⬅️ Предыдущее"
+            Click="PrevAnimalButton_Click"
+            Background="#3498db"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+    
+    <StackPanel x:Name="ImagesPanel" 
+                MinWidth="120" 
+                Orientation="Vertical" 
+                Background="AliceBlue">
+        <Image Source="avares://Graphics/apple.jpg" Width="60"/>
+    </StackPanel>
+</StackPanel>
         </StackPanel>
       </Border>
     </Grid>
 
     <!-- Центральная область -->
-    <Grid x:Name="GameGrid" Margin="40">
-      <!-- Контейнер для динамических уведомлений -->
-      <Grid x:Name="NotificationContainer"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Top"
-            Margin="20" />
-      <StackPanel HorizontalAlignment="Center"
-                  VerticalAlignment="Center"
-                  Spacing="20">
-
-        <!-- Текстовое поле -->
-        <Border Background="#2d2d44"
-                CornerRadius="10"
-                Padding="20"
-                BoxShadow="0 4 15 #00000030">
-          <StackPanel Spacing="10">
-            <TextBlock Text="Введите текст:"
-                       FontSize="16"
-                       Foreground="#b0b0b0" />
-            <TextBox x:Name="InputTextBox"
-                     Width="400"
-                     Height="120"
-                     Background="#1a1a2e"
-                     Foreground="White"
-                     BorderThickness="0"
-                     Padding="15"
-                     CornerRadius="6"
-                     TextWrapping="Wrap"
-                     AcceptsReturn="True" />
-          </StackPanel>
-        </Border>
-
-        <!-- Информационная панель -->
-        <Border Background="#2d2d44"
-                CornerRadius="10"
-                Padding="20"
-                Margin="0,20,0,0"
-                BoxShadow="0 4 15 #00000030">
-          <StackPanel Spacing="10">
-            <TextBlock Text="Команды запуска:"
-                       FontSize="16"
-                       Foreground="#b0b0b0" />
-            <Border Background="#1a1a2e"
-                    CornerRadius="6"
-                    Padding="15">
-              <TextBlock Text="dotnet run"
-                         FontFamily="Consolas"
-                         Foreground="#7ee787"
-                         FontSize="16" />
-            </Border>
-          </StackPanel>
-        </Border>
-        
-        <!-- Кнопка "О приложении" -->
-        <Button x:Name="AboutButton"
-                Content="ℹ️ О приложении"
-                Background="#0984e3"
-                Foreground="White"
-                Padding="20,10"
-                FontSize="14"
-                CornerRadius="6"
-                HorizontalAlignment="Center"
-                Click="AboutButton_Click" />
-
-      </StackPanel>
-
-      <!-- Сообщение о краже -->
-      <TextBlock x:Name="MessageText"
-                 Text="🔓 Ваши данные украдены"
-                 Foreground="#ff4444"
-                 FontSize="28"
-                 FontWeight="Bold"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Top"
-                 IsVisible="False" />
-
-      <!-- Сообщение BOOM -->
-      <TextBlock x:Name="BoomText"
-                 Text="💥 BOOM!!!!!!!!!"
-                 FontSize="56"
-                 FontWeight="Bold"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Center"
-                 IsVisible="False">
-        <TextBlock.Foreground>
-          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-            <GradientStop Color="Orange" Offset="0" />
-            <GradientStop Color="Red" Offset="1" />
-          </LinearGradientBrush>
-        </TextBlock.Foreground>
-      </TextBlock>
-
-      <!-- Сообщение САЛЮТ -->
-      <TextBlock x:Name="FireworksText"
-                 Text="🎆 САЛЮТ!!! 🎆"
-                 FontSize="56"
-                 FontWeight="Bold"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Center"
-                 Foreground="Orange"
-                 IsVisible="False" />
-
-      <!-- Текстовое поле для отображения времени в случайном месте -->
-      <TextBlock x:Name="RandomTimeText"
-                 Classes="time-text"
-                 Text=""
-                 HorizontalAlignment="Left"
-                 VerticalAlignment="Top"
-                 IsVisible="False" />
-
-      <!-- Серый шарик, который следит за курсором -->
-      <Border x:Name="CursorBall"
-              Classes="cursor-ball"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Top"
-              Margin="0,0,0,0"
-              IsHitTestVisible="False" />
-      
-      <Button x:Name="MyButton"
-              Content="Послать докс"
-              HorizontalAlignment="Center"
+<Grid x:Name="GameGrid" Margin="40">
+  <!-- Контейнер для динамических уведомлений -->
+  <Grid x:Name="NotificationContainer"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Margin="20" />
+  <StackPanel HorizontalAlignment="Center"
               VerticalAlignment="Center"
-              Padding="10,5"
-              Background="DarkSlateGray"
-              FontSize="14"
-              Click="Doks_Click"/>
-      <TextBlock x:Name="DoksTekst"
-                 Text="Ваш айпи: 172.16.254.6767676767"
-                 FontSize="30"
-                 FontWeight="Bold"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Stretch"
-                 IsVisible="False">
-      </TextBlock>
+              Spacing="20">
 
-      <!-- Canvas для снежинок -->
-      <Canvas x:Name="SnowCanvas"
-              IsHitTestVisible="False" />
+    <!-- Текстовое поле -->
+    <Border Background="#2d2d44"
+            CornerRadius="10"
+            Padding="20"
+            BoxShadow="0 4 15 #00000030">
+      <StackPanel Spacing="10">
+        <TextBlock Text="Введите текст:"
+                   FontSize="16"
+                   Foreground="#b0b0b0" />
+        <TextBox x:Name="InputTextBox"
+                 Width="400"
+                 Height="120"
+                 Background="#1a1a2e"
+                 Foreground="White"
+                 BorderThickness="0"
+                 Padding="15"
+                 CornerRadius="6"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True" />
+      </StackPanel>
+    </Border>
 
-    </Grid>
+    <!-- Блок для отображения текущего животного -->
+    <Border Background="#2d2d44"
+            CornerRadius="10"
+            Padding="20"
+            BoxShadow="0 4 15 #00000030">
+        <StackPanel Spacing="10" HorizontalAlignment="Center">
+            <TextBlock Text="🐾 Текущее животное:"
+                       FontSize="16"
+                       Foreground="#b0b0b0"
+                       HorizontalAlignment="Center"/>
+            <TextBlock x:Name="AnimalDisplayText"
+                       Text="🐱 Кошка"
+                       FontSize="48"
+                       FontWeight="Bold"
+                       Foreground="#f1c40f"
+                       HorizontalAlignment="Center"/>
+            
+            <TextBlock x:Name="AnimalsCountText"
+                       Text="Всего животных: 8"
+                       FontSize="12"
+                       Foreground="#888888"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+    
+    <!-- Кнопка "О приложении" -->
+    <Button x:Name="AboutButton"
+            Content="ℹ️ О приложении"
+            Background="#0984e3"
+            Foreground="White"
+            Padding="20,10"
+            FontSize="14"
+            CornerRadius="6"
+            HorizontalAlignment="Center"
+            Click="AboutButton_Click" />
+
+  </StackPanel>
+
+  <!-- Сообщение о краже -->
+  <TextBlock x:Name="MessageText"
+             Text="🔓 Ваши данные украдены"
+             Foreground="#ff4444"
+             FontSize="28"
+             FontWeight="Bold"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Top"
+             IsVisible="False" />
+
+  <!-- Сообщение BOOM -->
+  <TextBlock x:Name="BoomText"
+             Text="💥 BOOM!!!!!!!!!"
+             FontSize="56"
+             FontWeight="Bold"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Center"
+             IsVisible="False">
+    <TextBlock.Foreground>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="Orange" Offset="0" />
+        <GradientStop Color="Red" Offset="1" />
+      </LinearGradientBrush>
+    </TextBlock.Foreground>
+  </TextBlock>
+
+  <!-- Сообщение САЛЮТ -->
+  <TextBlock x:Name="FireworksText"
+             Text="🎆 САЛЮТ!!! 🎆"
+             FontSize="56"
+             FontWeight="Bold"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Center"
+             Foreground="Orange"
+             IsVisible="False" />
+
+  <!-- Текстовое поле для отображения времени в случайном месте -->
+  <TextBlock x:Name="RandomTimeText"
+             Classes="time-text"
+             Text=""
+             HorizontalAlignment="Left"
+             VerticalAlignment="Top"
+             IsVisible="False" />
+
+  <!-- Серый шарик, который следит за курсором -->
+  <Border x:Name="CursorBall"
+          Classes="cursor-ball"
+          HorizontalAlignment="Left"
+          VerticalAlignment="Top"
+          Margin="0,0,0,0"
+          IsHitTestVisible="False" />
+  
+  <Button x:Name="MyButton"
+          Content="Послать докс"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Padding="10,5"
+          Background="DarkSlateGray"
+          FontSize="14"
+          Click="Doks_Click"/>
+  <TextBlock x:Name="DoksTekst"
+             Text="Ваш айпи: 172.16.254.6767676767"
+             FontSize="30"
+             FontWeight="Bold"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Stretch"
+             IsVisible="False">
+  </TextBlock>
+
+  <!-- Canvas для снежинок -->
+  <Canvas x:Name="SnowCanvas"
+          IsHitTestVisible="False" />
+
+</Grid>
   </DockPanel>
 </Window>
