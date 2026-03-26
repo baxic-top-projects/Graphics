@@ -36,6 +36,7 @@ public partial class MainWindow : Window
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
         DataContext = new MainViewModel();
+        DataContext = new FruitData();
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
