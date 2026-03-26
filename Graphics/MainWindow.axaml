@@ -411,6 +411,7 @@
 
       <Canvas x:Name="SnowCanvas"
               IsHitTestVisible="False" />
+
     </Grid>
   </DockPanel>
 </Window>
