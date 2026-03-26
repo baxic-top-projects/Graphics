@@ -350,13 +350,13 @@ public partial class MainWindow : Window
 
     private void AboutButton_Click(object? sender, RoutedEventArgs e)
     {
-        var version = (string)this.Resources["AppVersion"];
-        var buildDate = (string)this.Resources["AppBuildDate"];
-        var developer = (string)this.Resources["DeveloperName"];
+        var version = (string)Resources["AppVersion"]!;
+        var buildDate = (string)Resources["AppBuildDate"]!;
+        var developer = (string)Resources["DeveloperName"]!;
 
         InputTextBox.Text =
             $"Graphics — приложение на Avalonia UI\nВерсия: {version}\nДата сборки: {buildDate}\nРазработчик: {developer}\nПлатформа: .NET";
-    }
+       }
 
     private void CalculatorNumber_Click(object? sender, RoutedEventArgs e)
     {
