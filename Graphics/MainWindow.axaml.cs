@@ -37,6 +37,48 @@ public partial class MainWindow : Window
         DataContext = new MainViewModel();
         DataContext = new FruitData();
     }
+    private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
+    {
+        // Получаем все кнопки в окне, используя визуальное дерево
+        var allButtons = this.GetVisualDescendants().OfType<Button>().ToList();
+
+        // Исключаем саму кнопку, которую мы нажали
+        var currentButton = sender as Button;
+        var buttonsToDelete = allButtons.Where(b => b != currentButton).ToList();
+
+        if (buttonsToDelete.Count == 0)
+        {
+            // Если удалять нечего, показываем уведомление
+            ShowNotification(_notificationCount + 1, "Нет доступных кнопок для удаления", false);
+            _notificationCount++;
+            return;
+        }
+
+        // Выбираем случайную кнопку
+        var randomButton = buttonsToDelete[random.Next(buttonsToDelete.Count)];
+
+        // Пытаемся удалить кнопку из родительского контейнера
+        bool removed = false;
+        if (randomButton.Parent is Panel parentPanel)
+        {
+            parentPanel.Children.Remove(randomButton);
+            removed = true;
+        }
+        else
+        {
+            // Если родитель не Panel (например, Border), просто скрываем кнопку
+            randomButton.IsVisible = false;
+            removed = false;
+        }
+
+        // Уведомление об удалении
+        string buttonContent = randomButton.Content?.ToString() ?? "неизвестная кнопка";
+        string message = removed 
+            ? $"Кнопка \"{buttonContent}\" удалена."
+            : $"Кнопка \"{buttonContent}\" скрыта (удаление невозможно).";
+        ShowNotification(_notificationCount + 1, message, false);
+        _notificationCount++;
+    }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
     {
