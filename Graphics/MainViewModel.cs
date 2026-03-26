@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 
 namespace Graphics;
 
-public class AppViewModel : INotifyPropertyChanged
+public class MainViewModel : INotifyPropertyChanged
 {
     private int counter = 0;
     private string inputText = "";
@@ -40,7 +40,7 @@ public class AppViewModel : INotifyPropertyChanged
         set { dynamicButtons = value; OnPropertyChanged(nameof(DynamicButtons)); }
     }
 
-    public AppViewModel()
+    public MainViewModel()
     {
         dynamicButtons.Add("Кнопка 1");
         dynamicButtons.Add("Кнопка 2");

@@ -37,19 +37,9 @@ public partial class MainWindow : Window
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
         DataContext = new MainViewModel();
+        DataContext = new FruitData();
+        DataContext = new AnimalData();
         
-        // Инициализация AnimalData
-        animalData = new AnimalData();
-        
-        // Привязка данных после загрузки окна
-        this.Loaded += (s, e) => 
-        {
-            if (AnimalDisplayText != null)
-            {
-                AnimalDisplayText.Text = animalData.CurrentAnimal;
-            }
-            UpdateAnimalsCount();
-        };
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
