@@ -20,4 +20,10 @@
     <AvaloniaResource Include="images.jfif" />
     <AvaloniaResource Include="apple.jpg" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="MainWindowModel.cs">
+      <DependentUpon>App.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>
