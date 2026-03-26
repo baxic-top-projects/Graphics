@@ -6,6 +6,9 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using System.Diagnostics;
 using System.Timers;
+using System.Linq;
+using Avalonia.VisualTree;
+
 
 namespace Graphics;
 
@@ -269,6 +272,40 @@ public partial class MainWindow : Window
         public double Y { get; set; }
         public double Speed { get; set; }
         public double Drift { get; set; }
+    }
+    private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
+    {
+        // Найти все кнопки в окне
+        var allButtons = this.GetVisualDescendants()
+            .OfType<Button>()
+            .ToList();
+
+        // Исключить саму кнопку
+        var currentButton = sender as Button;
+        if (currentButton != null)
+            allButtons.Remove(currentButton);
+
+        if (allButtons.Count == 0)
+        {
+            ShowNotification(++_notificationCount, "Нет кнопок для удаления!", true);
+            return;
+        }
+
+        // Выбрать случайную кнопку
+        var random = new Random();
+        var buttonToDelete = allButtons[random.Next(allButtons.Count)];
+        var buttonContent = buttonToDelete.Content?.ToString() ?? "неизвестная кнопка";
+
+        // Удалить кнопку
+        if (buttonToDelete.Parent is Panel parentPanel)
+        {
+            parentPanel.Children.Remove(buttonToDelete);
+            ShowNotification(++_notificationCount, $"🗑️ Удалена кнопка: {buttonContent}");
+        }
+        else
+        {
+            ShowNotification(++_notificationCount, "Не удалось удалить кнопку", true);
+        }
     }
     
     // Метод для включения/выключения снега
