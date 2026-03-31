@@ -11,6 +11,9 @@ using System.Linq;
 using System.Timers;
 using Avalonia.VisualTree;
 using Avalonia.Data;
+using Avalonia.Styling;
+using Avalonia.Input;
+using Avalonia.Layout; // Добавлено для HorizontalAlignment
 
 namespace Graphics;
 
@@ -25,7 +28,7 @@ public partial class MainWindow : Window
     private int _notificationCount = 0;
     private bool isSnowing = false;
     private List<Snowflake> snowflakes = new List<Snowflake>();
-    private System.Timers.Timer snowTimer;
+    private System.Timers.Timer? snowTimer; // Сделал nullable
     private Random random = new Random();
     private AnimalData animalData;
 
@@ -33,20 +36,28 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         this.Loaded += MainWindow_Loaded;
+        
+        // Инициализация animalData
+        animalData = new AnimalData();
+        
+        // Убираем конфликтующие DataContext
+        // DataContext = new MainViewModel(); // Убрал
+        // DataContext = new FruitData(); // Убрал
+        // DataContext = new InstrumentData(); // Убрал
+        // DataContext = new BeverageData(); // Убрал
+        DataContext = animalData; // Оставляем только animalData
+        
+        // Инициализация таймера снега
         snowTimer = new System.Timers.Timer();
         snowTimer.Interval = 50;
-        snowTimer.Elapsed += SnowTimer_Elapsed;
-        DataContext = new MainViewModel();
-        DataContext = new FruitData();
-        DataContext = new AnimalData();
-        DataContext = new InstrumentData();
-        DataContext = new BeverageData();
-
+        snowTimer.Elapsed += SnowTimer_Elapsed!;
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
     {
         UpdateVersionInfo();
+        UpdateAnimalsCount();
+        
         var timer = new System.Timers.Timer(10000);
         timer.Elapsed += (s, e) =>
         {
@@ -234,117 +245,189 @@ public partial class MainWindow : Window
         }
     }
     
+    // Метод запуска снега
     private void StartSnow()
     {
-        for (int i = 0; i < 100; i++)
+        if (snowTimer != null && !snowTimer.Enabled)
         {
-            CreateSnowflake();
-        }
-        snowTimer.Start();
-    }
-    
-    private void StopSnow()
-    {
-        snowTimer.Stop();
-        Dispatcher.UIThread.Post(() =>
-        {
-            foreach (var snowflake in snowflakes)
-            {
-                if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
-                    SnowCanvas.Children.Remove(snowflake.TextBlock);
-            }
-            snowflakes.Clear();
-        });
-    }
-    
-    private void CreateSnowflake()
-    {
-        Dispatcher.UIThread.Post(() =>
-        {
-            var snowflakeText = new TextBlock
-            {
-                Text = GetRandomSnowflakeSymbol(),
-                Foreground = new SolidColorBrush(Color.FromRgb(255, 255, 255)),
-                FontSize = random.Next(16, 32),
-                Opacity = random.NextDouble() * 0.5 + 0.5
-            };
-
-            double canvasWidth = SnowCanvas?.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800;
-            double x = random.NextDouble() * canvasWidth;
-            double y = random.NextDouble() * -200 - 50;
-
-            Canvas.SetLeft(snowflakeText, x);
-            Canvas.SetTop(snowflakeText, y);
-            SnowCanvas?.Children.Add(snowflakeText);
-
-            var snowflake = new Snowflake
-            {
-                TextBlock = snowflakeText,
-                X = x,
-                Y = y,
-                Speed = random.NextDouble() * 1 + 0.3,
-                Drift = random.NextDouble() * 0.5 - 0.25
-            };
-
-            snowflakes.Add(snowflake);
-        });
-    }
-    
-    private string GetRandomSnowflakeSymbol()
-    {
-        string[] symbols = { "❄️", "❅", "❆", "✻", "✼", "❉" };
-        return symbols[random.Next(symbols.Length)];
-    }
-    
-    private void SnowTimer_Elapsed(object? sender, ElapsedEventArgs e)
-    {
-        if (!isSnowing) return;
-
-        Dispatcher.UIThread.Post(() =>
-        {
-            double canvasWidth = SnowCanvas?.Bounds.Width ?? 0;
-            double canvasHeight = SnowCanvas?.Bounds.Height ?? 0;
-
-            if (canvasWidth <= 0 || canvasHeight <= 0) return;
-
-            if (snowflakes.Count < 150 && random.NextDouble() < 0.15)
+            // Создаем снежинки
+            for (int i = 0; i < 50; i++)
             {
                 CreateSnowflake();
             }
-
-            for (int i = snowflakes.Count - 1; i >= 0; i--)
+            snowTimer.Start();
+        }
+    }
+    
+    // Метод остановки снега
+    private void StopSnow()
+    {
+        if (snowTimer != null)
+        {
+            snowTimer.Stop();
+            Dispatcher.UIThread.InvokeAsync(() =>
             {
-                var snowflake = snowflakes[i];
-                snowflake.Y += snowflake.Speed;
-                snowflake.X += Math.Sin(snowflake.Y / 50) * 0.3 + snowflake.Drift;
-
-                if (snowflake.Y > canvasHeight + 50 ||
-                    snowflake.X < -50 ||
-                    snowflake.X > canvasWidth + 50)
+                SnowCanvas.Children.Clear();
+                snowflakes.Clear();
+            });
+        }
+    }
+    
+    // Метод создания снежинки
+    private void CreateSnowflake()
+    {
+        var snowflake = new Snowflake
+        {
+            X = random.NextDouble() * (SnowCanvas.Bounds.Width > 0 ? SnowCanvas.Bounds.Width : 800),
+            Y = random.NextDouble() * (SnowCanvas.Bounds.Height > 0 ? SnowCanvas.Bounds.Height : 600),
+            Speed = random.Next(2, 6),
+            Drift = random.Next(-1, 2)
+        };
+        
+        var textBlock = new TextBlock
+        {
+            Text = "❄️",
+            FontSize = random.Next(12, 24),
+            Opacity = random.NextDouble() * 0.5 + 0.3
+        };
+        
+        snowflake.TextBlock = textBlock;
+        snowflakes.Add(snowflake);
+        
+        Dispatcher.UIThread.InvokeAsync(() =>
+        {
+            Canvas.SetLeft(textBlock, snowflake.X);
+            Canvas.SetTop(textBlock, snowflake.Y);
+            SnowCanvas.Children.Add(textBlock);
+        });
+    }
+    
+    // Обработчик таймера для снега (ДОБАВЛЕН)
+    private void SnowTimer_Elapsed(object? sender, ElapsedEventArgs e)
+    {
+        Dispatcher.UIThread.InvokeAsync(() =>
+        {
+            if (SnowCanvas.Bounds.Width > 0 && SnowCanvas.Bounds.Height > 0)
+            {
+                foreach (var snowflake in snowflakes)
                 {
-                    if (SnowCanvas?.Children.Contains(snowflake.TextBlock) == true)
-                        SnowCanvas.Children.Remove(snowflake.TextBlock);
-                    snowflakes.RemoveAt(i);
-
-                    if (isSnowing)
+                    snowflake.Y += snowflake.Speed;
+                    snowflake.X += snowflake.Drift;
+                    
+                    // Если снежинка упала за нижнюю границу
+                    if (snowflake.Y > SnowCanvas.Bounds.Height)
                     {
-                        CreateSnowflake();
+                        snowflake.Y = -20;
+                        snowflake.X = random.NextDouble() * SnowCanvas.Bounds.Width;
                     }
-                }
-                else
-                {
+                    
+                    // Если снежинка ушла за левую или правую границу
+                    if (snowflake.X < -20)
+                        snowflake.X = SnowCanvas.Bounds.Width;
+                    if (snowflake.X > SnowCanvas.Bounds.Width + 20)
+                        snowflake.X = -20;
+                    
+                    // Обновляем позицию
                     Canvas.SetLeft(snowflake.TextBlock, snowflake.X);
                     Canvas.SetTop(snowflake.TextBlock, snowflake.Y);
-
-                    if (random.NextDouble() < 0.01)
-                    {
-                        snowflake.TextBlock.Opacity = random.NextDouble() * 0.3 + 0.6;
-                    }
                 }
             }
         });
     }
 
+
+private async void MetalBtn_Click(object sender, RoutedEventArgs e)
+{
+    // Создаем диалоговое окно
+    var dialog = new Window
+    {
+        Title = "Металлическое диалоговое окно",
+        Width = 400,
+        Height = 250,
+        Background = new SolidColorBrush(Color.Parse("#2d2d44")),
+        WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        CanResize = false,
+        SystemDecorations = SystemDecorations.BorderOnly
+    };
+    
+    // Создаем содержимое окна
+    var stackPanel = new StackPanel
+    {
+        Margin = new Thickness(20),
+        Spacing = 15
+    };
+    
+    // Заголовок
+    var titleText = new TextBlock
+    {
+        Text = "🔩 Металлическое уведомление",
+        FontSize = 20,
+        FontWeight = FontWeight.Bold,
+        Foreground = new SolidColorBrush(Color.Parse("#f39c12")),
+        HorizontalAlignment = HorizontalAlignment.Center
+    };
+    
+    // Иконка металла
+    var metalIcon = new TextBlock
+    {
+        Text = "⚙️ 🔩 ⚙️",
+        FontSize = 48,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        Margin = new Thickness(0, 10, 0, 10)
+    };
+    
+    // Текст сообщения
+    var messageText = new TextBlock
+    {
+        Text = "Вы нажали на металлическую кнопку!\n\nЭто диалоговое окно создано в стиле индустриального дизайна.\nНажмите 'OK' для продолжения.",
+        FontSize = 14,
+        Foreground = new SolidColorBrush(Color.Parse("#eaeaea")),
+        TextWrapping = TextWrapping.Wrap,
+        HorizontalAlignment = HorizontalAlignment.Center
+    };
+    
+    // Кнопка OK
+    var okButton = new Button
+    {
+        Content = "✅ OK",
+        Background = new SolidColorBrush(Color.Parse("#3d5c5c")),
+        Foreground = new SolidColorBrush(Color.Parse("#eaeaea")),
+        Padding = new Thickness(20, 10),
+        Margin = new Thickness(0, 10, 0, 0),
+        HorizontalAlignment = HorizontalAlignment.Center,
+        CornerRadius = new CornerRadius(6),
+        Cursor = new Cursor(StandardCursorType.Hand)
+    };
+    
+    // Используем AddHandler для подписки на события
+    okButton.AddHandler(InputElement.PointerEnteredEvent, new EventHandler<PointerEventArgs>((s, ev) =>
+    {
+        okButton.Background = new SolidColorBrush(Color.Parse("#4a6a6a"));
+    }));
+    
+    okButton.AddHandler(InputElement.PointerExitedEvent, new EventHandler<PointerEventArgs>((s, ev) =>
+    {
+        okButton.Background = new SolidColorBrush(Color.Parse("#3d5c5c"));
+    }));
+    
+    // Обработчик нажатия кнопки
+    okButton.Click += (s, ev) =>
+    {
+        dialog.Close();
+    };
+    
+    // Добавляем все элементы в StackPanel
+    stackPanel.Children.Add(titleText);
+    stackPanel.Children.Add(metalIcon);
+    stackPanel.Children.Add(messageText);
+    stackPanel.Children.Add(okButton);
+    
+    // Устанавливаем содержимое окна
+    dialog.Content = stackPanel;
+    
+    // Показываем диалог
+    await dialog.ShowDialog(this);
+}
     // ==================== УВЕДОМЛЕНИЯ ====================
     
     private void ShowNotification(int number, string message, bool isError = false)
@@ -579,8 +662,8 @@ public partial class MainWindow : Window
                 double randomX = random.NextDouble() * maxX;
                 double randomY = random.NextDouble() * maxY;
                 RandomTimeText.Margin = new Thickness(randomX, randomY, 0, 0);
-                RandomTimeText.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
-                RandomTimeText.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+                RandomTimeText.HorizontalAlignment = HorizontalAlignment.Left;
+                RandomTimeText.VerticalAlignment = VerticalAlignment.Top;
             }
             
             RandomTimeText.IsVisible = true;
@@ -760,66 +843,67 @@ public partial class MainWindow : Window
         var snakeWindow = new SnakeWindow();
         snakeWindow.Show();
     }
+    
     private void DeleteRandomButton_Click(object? sender, RoutedEventArgs e)
-{
-    try
     {
-        // Получаем все кнопки в окне, используя визуальное дерево
-        var allButtons = this.GetVisualDescendants().OfType<Button>().ToList();
-
-        // Исключаем саму кнопку, которую мы нажали
-        var currentButton = sender as Button;
-        var buttonsToDelete = allButtons.Where(b => b != currentButton).ToList();
-
-        if (buttonsToDelete.Count == 0)
+        try
         {
-            // Если удалять нечего, показываем уведомление
-            ShowNotification(_notificationCount + 1, "Нет доступных кнопок для удаления", false);
-            _notificationCount++;
-            return;
-        }
+            // Получаем все кнопки в окне, используя визуальное дерево
+            var allButtons = this.GetVisualDescendants().OfType<Button>().ToList();
 
-        // Выбираем случайную кнопку
-        var randomButton = buttonsToDelete[random.Next(buttonsToDelete.Count)];
-        string buttonContent = randomButton.Content?.ToString() ?? "неизвестная кнопка";
+            // Исключаем саму кнопку, которую мы нажали
+            var currentButton = sender as Button;
+            var buttonsToDelete = allButtons.Where(b => b != currentButton).ToList();
 
-        // Пытаемся удалить кнопку из родительского контейнера
-        bool removed = false;
-        if (randomButton.Parent is Panel parentPanel)
-        {
-            parentPanel.Children.Remove(randomButton);
-            removed = true;
-        }
-        else
-        {
-            // Если родитель не Panel, просто скрываем кнопку
-            randomButton.IsVisible = false;
-            removed = false;
-        }
-
-        // Уведомление об удалении
-        string message = removed 
-            ? $"🗑️ Кнопка \"{buttonContent}\" удалена!"
-            : $"👻 Кнопка \"{buttonContent}\" скрыта (удаление невозможно).";
-        
-        ShowNotification(_notificationCount + 1, message, false);
-        _notificationCount++;
-        
-        // Анимация для нажатой кнопки
-        if (sender is Button button)
-        {
-            var originalBackground = button.Background;
-            button.Background = new SolidColorBrush(Color.Parse("#c0392b"));
-            DispatcherTimer.RunOnce(() =>
+            if (buttonsToDelete.Count == 0)
             {
-                button.Background = originalBackground;
-            }, TimeSpan.FromMilliseconds(300));
+                // Если удалять нечего, показываем уведомление
+                ShowNotification(_notificationCount + 1, "Нет доступных кнопок для удаления", false);
+                _notificationCount++;
+                return;
+            }
+
+            // Выбираем случайную кнопку
+            var randomButton = buttonsToDelete[random.Next(buttonsToDelete.Count)];
+            string buttonContent = randomButton.Content?.ToString() ?? "неизвестная кнопка";
+
+            // Пытаемся удалить кнопку из родительского контейнера
+            bool removed = false;
+            if (randomButton.Parent is Panel parentPanel)
+            {
+                parentPanel.Children.Remove(randomButton);
+                removed = true;
+            }
+            else
+            {
+                // Если родитель не Panel, просто скрываем кнопку
+                randomButton.IsVisible = false;
+                removed = false;
+            }
+
+            // Уведомление об удалении
+            string message = removed 
+                ? $"🗑️ Кнопка \"{buttonContent}\" удалена!"
+                : $"👻 Кнопка \"{buttonContent}\" скрыта (удаление невозможно).";
+            
+            ShowNotification(_notificationCount + 1, message, false);
+            _notificationCount++;
+            
+            // Анимация для нажатой кнопки
+            if (sender is Button button)
+            {
+                var originalBackground = button.Background;
+                button.Background = new SolidColorBrush(Color.Parse("#c0392b"));
+                DispatcherTimer.RunOnce(() =>
+                {
+                    button.Background = originalBackground;
+                }, TimeSpan.FromMilliseconds(300));
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
+            _notificationCount++;
         }
     }
-    catch (Exception ex)
-    {
-        ShowNotification(_notificationCount + 1, $"Ошибка: {ex.Message}", true);
-        _notificationCount++;
-    }
-}
 }
