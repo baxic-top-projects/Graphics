@@ -115,6 +115,17 @@ public partial class MainWindow : Window
             _notificationCount++;
         }
     }
+    private async void CatchGameButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var nameInputWindow = new NameInputWindow();
+        await nameInputWindow.ShowDialog(this);
+    
+        if (nameInputWindow.IsConfirmed)
+        {
+            var game = new CatchGameWindow(nameInputWindow.PlayerName);
+            await game.ShowDialog(this);
+        }
+    }
 
     private void RemoveRandomAnimalButton_Click(object? sender, RoutedEventArgs e)
     {
@@ -812,6 +823,11 @@ private async void MetalBtn_Click(object sender, RoutedEventArgs e)
     {
         _currentValue = _storedValue * (_currentValue / 100);
         CalculatorDisplay.Text = _currentValue.ToString();
+    }
+    private async void LeaderboardButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var leaderboardWindow = new LeaderboardWindow();
+        await leaderboardWindow.ShowDialog(this);
     }
 
     private void Calculate()

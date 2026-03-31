@@ -25,5 +25,29 @@
     <Compile Update="MainWindowModel.cs">
       <DependentUpon>App.axaml</DependentUpon>
     </Compile>
+    <Compile Update="CatchGameWindow.xaml.cs">
+      <DependentUpon>CatchGameWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="NameInputWindow.xaml.cs">
+      <DependentUpon>NameInputWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="LeaderboardWindow.xaml.cs">
+      <DependentUpon>LeaderboardWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Include="CatchGameWindow.xaml">
+      <SubType>Designer</SubType>
+    </AvaloniaXaml>
+    <AvaloniaXaml Include="LeaderboardWindow.xaml">
+      <SubType>Designer</SubType>
+    </AvaloniaXaml>
+    <AvaloniaXaml Include="NameInputWindow.xaml">
+      <SubType>Designer</SubType>
+    </AvaloniaXaml>
   </ItemGroup>
 </Project>
