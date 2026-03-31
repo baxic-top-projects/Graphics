@@ -346,6 +346,13 @@
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
+    <Button x:Name="CatchGameButton"
+            Content="⭐ Лови звёзды"
+            Click="CatchGameButton_Click"
+            Background="#FFA500"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
             
     <Button x:Name="SnowButton"
             Content="❄️ Снег"

@@ -103,6 +103,11 @@ public partial class MainWindow : Window
             _notificationCount++;
         }
     }
+    private void CatchGameButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var game = new CatchGameWindow();
+        game.ShowDialog(this);
+    }
 
     private void RemoveRandomAnimalButton_Click(object? sender, RoutedEventArgs e)
     {
