@@ -36,10 +36,11 @@ public partial class MainWindow : Window
         snowTimer = new System.Timers.Timer();
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
-        animalData = new AnimalData();
         DataContext = new MainViewModel();
         DataContext = new FruitData();
-        DataContext = animalData;
+        DataContext = new AnimalData();
+        DataContext = new InstrumentData();
+        DataContext = new BeverageData();
 
     }
 

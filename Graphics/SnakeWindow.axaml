@@ -90,16 +90,19 @@
     <Grid x:Name="GameGrid"
           Background="#0f0f1a"
           Margin="20">
-      <Border Background="#16213e"
-              CornerRadius="10"
-              BorderBrush="#3d3d5c"
-              BorderThickness="2"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Center">
-        <Canvas x:Name="GameCanvas"
-                Width="600"
-                Height="500" />
-      </Border>
+      <Viewbox x:Name="GameViewbox"
+               Stretch="Uniform"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center">
+        <Border Background="#16213e"
+                CornerRadius="10"
+                BorderBrush="#3d3d5c"
+                BorderThickness="2">
+          <Canvas x:Name="GameCanvas"
+                  Width="600"
+                  Height="500" />
+        </Border>
+      </Viewbox>
       
       <!-- Сообщение о начале игры -->
       <Border x:Name="StartMessage"
@@ -108,21 +111,23 @@
               HorizontalAlignment="Center"
               VerticalAlignment="Center"
               Padding="40,30">
-        <StackPanel HorizontalAlignment="Center" Spacing="15">
-          <TextBlock Text="🐍 Змейка"
-                     FontSize="36"
-                     FontWeight="Bold"
-                     Foreground="#eaeaea"
-                     HorizontalAlignment="Center" />
-          <TextBlock Text="Нажмите ПРОБЕЛ для старта"
-                     FontSize="18"
-                     Foreground="#00b894"
-                     HorizontalAlignment="Center" />
-          <TextBlock Text="Управление: стрелки или WASD"
-                     FontSize="14"
-                     Foreground="#b0b0b0"
-                     HorizontalAlignment="Center" />
-        </StackPanel>
+        <Viewbox Stretch="Uniform">
+          <StackPanel HorizontalAlignment="Center" Spacing="15">
+            <TextBlock Text="🐍 Змейка"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       Foreground="#eaeaea"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Нажмите ПРОБЕЛ для старта"
+                       FontSize="18"
+                       Foreground="#00b894"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Управление: стрелки или WASD"
+                       FontSize="14"
+                       Foreground="#b0b0b0"
+                       HorizontalAlignment="Center" />
+          </StackPanel>
+        </Viewbox>
       </Border>
 
       <!-- Сообщение о конце игры -->
@@ -133,24 +138,26 @@
               VerticalAlignment="Center"
               Padding="40,30"
               IsVisible="False">
-        <StackPanel HorizontalAlignment="Center" Spacing="15">
-          <TextBlock Text="💀 Игра окончена!"
-                     FontSize="36"
-                     FontWeight="Bold"
-                     Foreground="#ff4444"
-                     HorizontalAlignment="Center" />
-          <TextBlock x:Name="FinalScoreText"
-                     Text="Счёт: 0"
-                     FontSize="20"
-                     Foreground="#eaeaea"
-                     HorizontalAlignment="Center" />
-          <Button x:Name="RestartButton"
-                  Content="🔄 Играть снова"
-                  Click="RestartButton_Click"
-                  Background="#00b894"
-                  Padding="30,15"
-                  FontSize="16" />
-        </StackPanel>
+        <Viewbox Stretch="Uniform">
+          <StackPanel HorizontalAlignment="Center" Spacing="15">
+            <TextBlock Text="💀 Игра окончена!"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       Foreground="#ff4444"
+                       HorizontalAlignment="Center" />
+            <TextBlock x:Name="FinalScoreText"
+                       Text="Счёт: 0"
+                       FontSize="20"
+                       Foreground="#eaeaea"
+                       HorizontalAlignment="Center" />
+            <Button x:Name="RestartButton"
+                    Content="🔄 Играть снова"
+                    Click="RestartButton_Click"
+                    Background="#00b894"
+                    Padding="30,15"
+                    FontSize="16" />
+          </StackPanel>
+        </Viewbox>
       </Border>
     </Grid>
 
