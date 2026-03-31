@@ -274,15 +274,15 @@
               
               
               <!-- Пользовательское соглашение не трогать!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-            <Button x:Name="Clicks"
-                    Content="📄 Пользовательское соглашение" 
-                    Click="Click1"/>
-            <CheckBox x:Name="DataCheckBox"
-                      IsChecked="False" />
-            <TextBlock Text="Принять"
-                       Foreground="#eaeaea"
-                       VerticalAlignment="Center"
-                       Width="100"/>
+              <Button x:Name="Clicks"
+                      Content="📄 Пользовательское соглашение" 
+                      Click="Click1"/>
+              <CheckBox x:Name="DataCheckBox"
+                        IsChecked="False" />
+              <TextBlock Text="Принять"
+                         Foreground="#eaeaea"
+                         VerticalAlignment="Center"
+                         Width="100"/>
               <!-- Пользовательское соглашение не трогать!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
               
               
