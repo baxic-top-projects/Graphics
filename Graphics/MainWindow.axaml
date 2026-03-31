@@ -372,7 +372,7 @@
             MinWidth="140"
             FontSize="14"
             Padding="15,8" />
-            
+
     <Button x:Name="SnowButton"
             Content="❄️ Снег"
             Click="ToggleSnow_Click"
@@ -381,21 +381,21 @@
             FontSize="14"
             Padding="15,8" />
 
-    <Button x:Name="MetalBtn" 
-            Content="Металлическая кнопка" 
+    <Button x:Name="MetalBtn"
+            Content="Металлическая кнопка"
             Background="DarkSlateGray"
             MinWidth="120"
             FontSize="14"
             Padding="15,8"
             Click="MetalBtn_Click"/>
-    
-    <Button Content="{DynamicResource BtnText}" 
+
+    <Button Content="{DynamicResource BtnText}"
             Click="Button_Click"
             Background="#3d5c5c"
             MinWidth="120"
             FontSize="14"
             Padding="15,8"/>
-    
+
     <Button x:Name="RandomAnimalButton"
             Content="🐾 Случайное животное"
             Click="RandomAnimalButton_Click"
@@ -412,6 +412,18 @@
             FontSize="14"
             Padding="15,8" />
 
+    <StackPanel x:Name="ImagesPanel"
+                MinWidth="120"
+                Orientation="Vertical"
+                Background="AliceBlue">
+        <Image Source="avares://Graphics/apple.jpg" Width="60"/>
+    </StackPanel>
+</StackPanel>
+
+<!-- Третий ряд кнопок -->
+<StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Spacing="15">
     <Button x:Name="NextAnimalButton"
             Content="➡️ Следующее"
             Click="NextAnimalButton_Click"
@@ -427,7 +439,7 @@
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
-    
+
     <!-- НОВАЯ КНОПКА ДЛЯ ДИАЛОГОВОГО ОКНА -->
     <Button x:Name="DialogButton"
             Content="💬 Диалоговое окно"
@@ -436,13 +448,6 @@
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
-    
-    <StackPanel x:Name="ImagesPanel" 
-                MinWidth="120" 
-                Orientation="Vertical" 
-                Background="AliceBlue">
-        <Image Source="avares://Graphics/apple.jpg" Width="60"/>
-    </StackPanel>
 </StackPanel>
         </StackPanel>
       </Border>
