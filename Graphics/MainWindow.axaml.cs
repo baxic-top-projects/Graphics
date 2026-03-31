@@ -11,7 +11,7 @@ using System.Linq;
 using System.Timers;
 using Avalonia.VisualTree;
 using Avalonia.Data;
-using Avalonia.Data;
+
 namespace Graphics;
 
 public partial class MainWindow : Window
@@ -36,10 +36,11 @@ public partial class MainWindow : Window
         snowTimer = new System.Timers.Timer();
         snowTimer.Interval = 50;
         snowTimer.Elapsed += SnowTimer_Elapsed;
+        animalData = new AnimalData();
         DataContext = new MainViewModel();
         DataContext = new FruitData();
-        DataContext = new AnimalData();
-        
+        DataContext = animalData;
+
     }
 
     private void MainWindow_Loaded(object? sender, RoutedEventArgs e)
