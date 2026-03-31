@@ -353,21 +353,22 @@ private async void MetalBtn_Click(object sender, RoutedEventArgs e)
     var dialog = new Window
     {
         Title = "Металлическое диалоговое окно",
-        Width = 400,
-        Height = 250,
+        Width = 450,
+        Height = 350,
         Background = new SolidColorBrush(Color.Parse("#2d2d44")),
         WindowStartupLocation = WindowStartupLocation.CenterOwner,
         CanResize = false,
-        SystemDecorations = SystemDecorations.BorderOnly
+        SystemDecorations = SystemDecorations.Full
     };
-    
-    // Создаем содержимое окна
+
+    // Создаем StackPanel для содержимого
     var stackPanel = new StackPanel
     {
-        Margin = new Thickness(20),
-        Spacing = 15
+        Margin = new Thickness(25),
+        Spacing = 15,
+        HorizontalAlignment = HorizontalAlignment.Center
     };
-    
+
     // Заголовок
     var titleText = new TextBlock
     {
@@ -377,7 +378,7 @@ private async void MetalBtn_Click(object sender, RoutedEventArgs e)
         Foreground = new SolidColorBrush(Color.Parse("#f39c12")),
         HorizontalAlignment = HorizontalAlignment.Center
     };
-    
+
     // Иконка металла
     var metalIcon = new TextBlock
     {
@@ -386,7 +387,7 @@ private async void MetalBtn_Click(object sender, RoutedEventArgs e)
         HorizontalAlignment = HorizontalAlignment.Center,
         Margin = new Thickness(0, 10, 0, 10)
     };
-    
+
     // Текст сообщения
     var messageText = new TextBlock
     {
@@ -394,48 +395,48 @@ private async void MetalBtn_Click(object sender, RoutedEventArgs e)
         FontSize = 14,
         Foreground = new SolidColorBrush(Color.Parse("#eaeaea")),
         TextWrapping = TextWrapping.Wrap,
-        HorizontalAlignment = HorizontalAlignment.Center
+        HorizontalAlignment = HorizontalAlignment.Center,
+        Margin = new Thickness(0, 0, 0, 15)
     };
-    
+
     // Кнопка OK
     var okButton = new Button
     {
         Content = "✅ OK",
-        Background = new SolidColorBrush(Color.Parse("#3d5c5c")),
-        Foreground = new SolidColorBrush(Color.Parse("#eaeaea")),
-        Padding = new Thickness(20, 10),
-        Margin = new Thickness(0, 10, 0, 0),
+        Background = new SolidColorBrush(Color.Parse("#27ae60")),
+        Foreground = new SolidColorBrush(Color.Parse("#ffffff")),
+        Padding = new Thickness(40, 12),
         HorizontalAlignment = HorizontalAlignment.Center,
-        CornerRadius = new CornerRadius(6),
-        Cursor = new Cursor(StandardCursorType.Hand)
+        CornerRadius = new CornerRadius(8),
+        Cursor = new Cursor(StandardCursorType.Hand),
+        FontSize = 16,
+        FontWeight = FontWeight.Bold
     };
-    
-    // Используем AddHandler для подписки на события
+
     okButton.AddHandler(InputElement.PointerEnteredEvent, new EventHandler<PointerEventArgs>((s, ev) =>
     {
-        okButton.Background = new SolidColorBrush(Color.Parse("#4a6a6a"));
+        okButton.Background = new SolidColorBrush(Color.Parse("#2ecc71"));
     }));
-    
+
     okButton.AddHandler(InputElement.PointerExitedEvent, new EventHandler<PointerEventArgs>((s, ev) =>
     {
-        okButton.Background = new SolidColorBrush(Color.Parse("#3d5c5c"));
+        okButton.Background = new SolidColorBrush(Color.Parse("#27ae60"));
     }));
-    
-    // Обработчик нажатия кнопки
+
     okButton.Click += (s, ev) =>
     {
         dialog.Close();
     };
-    
+
     // Добавляем все элементы в StackPanel
     stackPanel.Children.Add(titleText);
     stackPanel.Children.Add(metalIcon);
     stackPanel.Children.Add(messageText);
     stackPanel.Children.Add(okButton);
-    
+
     // Устанавливаем содержимое окна
     dialog.Content = stackPanel;
-    
+
     // Показываем диалог
     await dialog.ShowDialog(this);
 }
