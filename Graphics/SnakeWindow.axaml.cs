@@ -13,7 +13,7 @@ public partial class SnakeWindow : Window
     private const int CellSize = 20;
     private const int GridWidth = 30;
     private const int GridHeight = 25;
-    
+
     private readonly List<Point> _snake = new();
     private Point _food;
     private Direction _direction = Direction.Right;
@@ -23,24 +23,24 @@ public partial class SnakeWindow : Window
     private int _score;
     private int _highScore;
     private readonly Avalonia.Threading.DispatcherTimer _timer;
-    
+
     private enum Direction { Up, Down, Left, Right }
 
     public SnakeWindow()
     {
         InitializeComponent();
-        
+
         // Загрузка рекорда
         _highScore = 0;
         HighScoreText.Text = _highScore.ToString();
-        
+
         // Таймер игры
         _timer = new Avalonia.Threading.DispatcherTimer
         {
             Interval = TimeSpan.FromMilliseconds(100)
         };
         _timer.Tick += (s, e) => GameLoop();
-        
+
         // Обработка клавиш
         KeyDown += SnakeWindow_KeyDown;
     }
@@ -87,11 +87,11 @@ public partial class SnakeWindow : Window
     }
 
     private void StartButton_Click(object? sender, RoutedEventArgs e) => StartGame();
-    
+
     private void PauseButton_Click(object? sender, RoutedEventArgs e) => TogglePause();
-    
+
     private void StopButton_Click(object? sender, RoutedEventArgs e) => StopGame();
-    
+
     private void RestartButton_Click(object? sender, RoutedEventArgs e)
     {
         GameOverMessage.IsVisible = false;
@@ -104,26 +104,26 @@ public partial class SnakeWindow : Window
         _snake.Add(new Point(5, 12));
         _snake.Add(new Point(4, 12));
         _snake.Add(new Point(3, 12));
-        
+
         _direction = Direction.Right;
         _nextDirection = Direction.Right;
         _score = 0;
         _isRunning = true;
         _isPaused = false;
-        
+
         ScoreText.Text = "0";
         StartMessage.IsVisible = false;
-        
+
         SpawnFood();
         Draw();
-        
+
         _timer.Start();
     }
 
     private void TogglePause()
     {
         if (!_isRunning) return;
-        
+
         _isPaused = !_isPaused;
         PauseButton.Content = _isPaused ? "▶️ Продолжить" : "⏸️ Пауза";
     }
@@ -133,11 +133,11 @@ public partial class SnakeWindow : Window
         _isRunning = false;
         _isPaused = false;
         _timer.Stop();
-        
+
         StartMessage.IsVisible = true;
         GameOverMessage.IsVisible = false;
         PauseButton.Content = "⏸️ Пауза";
-        
+
         // Очистка поля
         if (GameCanvas is Canvas canvas)
         {
@@ -148,9 +148,9 @@ public partial class SnakeWindow : Window
     private void GameLoop()
     {
         if (_isPaused) return;
-        
+
         _direction = _nextDirection;
-        
+
         var head = _snake[0];
         var newHead = _direction switch
         {
@@ -177,13 +177,13 @@ public partial class SnakeWindow : Window
         {
             _score += 10;
             ScoreText.Text = _score.ToString();
-            
+
             if (_score > _highScore)
             {
                 _highScore = _score;
                 HighScoreText.Text = _highScore.ToString();
             }
-            
+
             SpawnFood();
         }
         else
@@ -206,7 +206,7 @@ public partial class SnakeWindow : Window
     private void Draw()
     {
         if (GameCanvas is not Canvas canvas) return;
-        
+
         canvas.Children.Clear();
 
         // Рисуем сетку
@@ -222,7 +222,7 @@ public partial class SnakeWindow : Window
             Canvas.SetTop(line, 0);
             canvas.Children.Add(line);
         }
-        
+
         for (int y = 0; y <= GridHeight; y++)
         {
             var line = new Border
@@ -253,7 +253,7 @@ public partial class SnakeWindow : Window
         {
             var segment = _snake[i];
             var isHead = i == 0;
-            
+
             var body = new Border
             {
                 Width = CellSize - 2,
@@ -267,9 +267,9 @@ public partial class SnakeWindow : Window
             {
                 body.Background = new SolidColorBrush(Color.Parse("#00b894"));
 
-                // Глаза - добавляем прямо на canvas с правильными координатами
-                var eyeSize = 4;
-                var eyeOffset = 5;
+                // Глаза - пропорционально размеру ячейки
+                var eyeSize = CellSize / 5;
+                var eyeOffset = CellSize / 4;
 
                 var leftEye = new Border
                 {
@@ -279,7 +279,7 @@ public partial class SnakeWindow : Window
                     CornerRadius = new CornerRadius(eyeSize / 2)
                 };
                 Canvas.SetLeft(leftEye, segment.X * CellSize + eyeOffset);
-                Canvas.SetTop(leftEye, segment.Y * CellSize + 4);
+                Canvas.SetTop(leftEye, segment.Y * CellSize + eyeOffset);
                 canvas.Children.Add(leftEye);
 
                 var rightEye = new Border
@@ -289,8 +289,8 @@ public partial class SnakeWindow : Window
                     Background = Brushes.White,
                     CornerRadius = new CornerRadius(eyeSize / 2)
                 };
-                Canvas.SetLeft(rightEye, segment.X * CellSize + eyeOffset + 8);
-                Canvas.SetTop(rightEye, segment.Y * CellSize + 4);
+                Canvas.SetLeft(rightEye, segment.X * CellSize + eyeOffset + CellSize / 2);
+                Canvas.SetTop(rightEye, segment.Y * CellSize + eyeOffset);
                 canvas.Children.Add(rightEye);
             }
             else
@@ -313,7 +313,7 @@ public partial class SnakeWindow : Window
     {
         _isRunning = false;
         _timer.Stop();
-        
+
         FinalScoreText.Text = $"Счёт: {_score}";
         GameOverMessage.IsVisible = true;
     }
