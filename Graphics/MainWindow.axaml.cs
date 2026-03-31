@@ -833,4 +833,91 @@ public partial class MainWindow : Window
         _notificationCount++;
     }
 }
+    // Диалоговое окно
+private async void ShowDialog_Click(object? sender, RoutedEventArgs e)
+{
+    try
+    {
+        // Создаем диалоговое окно с сообщением
+        var dialog = new DialogWindow(
+            "Вы уверены, что хотите продолжить?\n\nЭто действие может повлиять на работу приложения.", 
+            "Подтверждение действия"
+        );
+        
+        // Показываем диалог и ждем результат
+        var result = await dialog.ShowDialogAsync(this);
+        
+        // Обрабатываем результат
+        if (result == "OK")
+        {
+            // Пользователь нажал OK
+            ShowNotification(
+                _notificationCount + 1,
+                "✅ Действие подтверждено!\nВы выбрали продолжить.",
+                false
+            );
+            _notificationCount++;
+            
+            // Здесь можно добавить логику для подтвержденного действия
+            // Например, увеличить счетчик
+            _counter++;
+            if (CounterButton != null)
+            {
+                CounterButton.Content = $"Счетчик: {_counter}";
+            }
+            
+            // Или изменить цвет фона на короткое время
+            if (GameGrid != null)
+            {
+                var originalBackground = GameGrid.Background;
+                GameGrid.Background = new SolidColorBrush(Color.Parse("#00b89440"));
+                DispatcherTimer.RunOnce(() =>
+                {
+                    GameGrid.Background = originalBackground;
+                }, TimeSpan.FromMilliseconds(500));
+            }
+        }
+        else if (result == "Cancel")
+        {
+            // Пользователь нажал Отмена
+            ShowNotification(
+                _notificationCount + 1,
+                "❌ Действие отменено.\nВы выбрали не продолжать.",
+                true
+            );
+            _notificationCount++;
+            
+            // Анимация для кнопки отмены
+            if (sender is Button button)
+            {
+                var originalBackground = button.Background;
+                button.Background = new SolidColorBrush(Color.Parse("#e74c3c"));
+                DispatcherTimer.RunOnce(() =>
+                {
+                    button.Background = originalBackground;
+                }, TimeSpan.FromMilliseconds(300));
+            }
+        }
+        else
+        {
+            // Если результат не определен (например, закрыли окно)
+            ShowNotification(
+                _notificationCount + 1,
+                "⚠️ Диалоговое окно было закрыто без выбора.",
+                true
+            );
+            _notificationCount++;
+        }
+    }
+    catch (Exception ex)
+    {
+        // Обработка ошибок
+        ShowNotification(
+            _notificationCount + 1,
+            $"❌ Ошибка при открытии диалога:\n{ex.Message}",
+            true
+        );
+        _notificationCount++;
+    }
+}
 }

@@ -136,7 +136,7 @@
             Background="#2d2d44"
             Padding="30,20">
       <Grid>
-        <StackPanel HorizontalAlignment="Center">
+          <StackPanel HorizontalAlignment="Center">
           <TextBlock Text="Добро пожаловать в Graphics"
                      FontSize="32"
                      FontWeight="Bold"
@@ -147,6 +147,7 @@
                      Foreground="#b0b0b0"
                      HorizontalAlignment="Center"
                      Margin="0,5,0,0" />
+          
         </StackPanel>
         
         <!-- Калькулятор в правом верхнем углу -->
@@ -404,6 +405,14 @@
             Content="⬅️ Предыдущее"
             Click="PrevAnimalButton_Click"
             Background="#3498db"
+            MinWidth="120"
+            FontSize="14"
+            Padding="15,8" />
+    
+    <Button x:Name="DialogButton"
+            Content="💬 Диалоговое окно"
+            Click="ShowDialog_Click"
+            Background="#FF6B6B"
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
