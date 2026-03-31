@@ -48,6 +48,16 @@
     <Style Selector="CheckBox:checked">
       <Setter Property="Foreground" Value="Green" />
     </Style>
+      <Style Selector="Button.metal-dialog-button">
+          <Setter Property="Background" Value="#3d5c5c" />
+          <Setter Property="Foreground" Value="#eaeaea" />
+          <Setter Property="Padding" Value="20,10" />
+          <Setter Property="CornerRadius" Value="6" />
+          <Setter Property="Cursor" Value="Hand" />
+      </Style>
+      <Style Selector="Button.metal-dialog-button:pointerover">
+          <Setter Property="Background" Value="#4a6a6a" />
+      </Style>
     <!-- Стили для калькулятора -->
     <Style Selector="Border.calculator">
       <Setter Property="Background" Value="#2d2d44" />
@@ -328,6 +338,7 @@
                     Click="Fireworks_Click"
                     Background="#9C27B0" />
           </StackPanel>
+
           
          <!-- Второй ряд кнопок -->
 <StackPanel Orientation="Horizontal"
@@ -354,6 +365,13 @@
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
+    <Button x:Name="LeaderboardButton"
+            Content="🏆 Таблица лидеров"
+            Click="LeaderboardButton_Click"
+            Background="#9b59b6"
+            MinWidth="140"
+            FontSize="14"
+            Padding="15,8" />
             
     <Button x:Name="SnowButton"
             Content="❄️ Снег"
@@ -368,7 +386,8 @@
             Background="DarkSlateGray"
             MinWidth="120"
             FontSize="14"
-            Padding="15,8" />
+            Padding="15,8"
+            Click="MetalBtn_Click"/>
     
     <Button Content="{DynamicResource BtnText}" 
             Click="Button_Click"

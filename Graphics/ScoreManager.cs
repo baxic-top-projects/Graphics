@@ -62,7 +62,7 @@ public class ScoreManager
         return false; // Рекорд не побит
     }
 
-    public List<KeyValuePair<string, int>> GetTopScores(int topCount = 5)
+    public List<KeyValuePair<string, int>> GetTopScores(int topCount = 10)
     {
         return highScores
             .OrderByDescending(x => x.Value)

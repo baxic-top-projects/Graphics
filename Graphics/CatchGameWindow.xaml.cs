@@ -127,6 +127,11 @@ public partial class CatchGameWindow : Window
             SpawnStar();
         }
     }
+    private async void ShowLeaderboard_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var leaderboardWindow = new LeaderboardWindow();
+        await leaderboardWindow.ShowDialog(this);
+    }
 
     private void SpawnStar()
     {
