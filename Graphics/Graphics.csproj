@@ -33,10 +33,17 @@
       <DependentUpon>NameInputWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="LeaderboardWindow.xaml.cs">
+      <DependentUpon>LeaderboardWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
     <AvaloniaXaml Include="CatchGameWindow.xaml">
+      <SubType>Designer</SubType>
+    </AvaloniaXaml>
+    <AvaloniaXaml Include="LeaderboardWindow.xaml">
       <SubType>Designer</SubType>
     </AvaloniaXaml>
     <AvaloniaXaml Include="NameInputWindow.xaml">

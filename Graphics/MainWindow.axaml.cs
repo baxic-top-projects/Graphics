@@ -741,6 +741,11 @@ public partial class MainWindow : Window
         _currentValue = _storedValue * (_currentValue / 100);
         CalculatorDisplay.Text = _currentValue.ToString();
     }
+    private async void LeaderboardButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var leaderboardWindow = new LeaderboardWindow();
+        await leaderboardWindow.ShowDialog(this);
+    }
 
     private void Calculate()
     {

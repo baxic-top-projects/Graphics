@@ -353,6 +353,13 @@
             MinWidth="120"
             FontSize="14"
             Padding="15,8" />
+    <Button x:Name="LeaderboardButton"
+            Content="🏆 Таблица лидеров"
+            Click="LeaderboardButton_Click"
+            Background="#9b59b6"
+            MinWidth="140"
+            FontSize="14"
+            Padding="15,8" />
             
     <Button x:Name="SnowButton"
             Content="❄️ Снег"
