@@ -428,6 +428,7 @@
             FontSize="14"
             Padding="15,8" />
     
+    <!-- НОВАЯ КНОПКА ДЛЯ ДИАЛОГОВОГО ОКНА -->
     <Button x:Name="DialogButton"
             Content="💬 Диалоговое окно"
             Click="ShowDialog_Click"
