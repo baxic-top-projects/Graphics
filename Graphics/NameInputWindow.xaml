@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Graphics.NameInputWindow"
+        Title="Введите имя"
+        Width="400"
+        Height="250"
+        Background="#1a1a2e"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    
+    <Grid Margin="20">
+        <StackPanel Spacing="15" VerticalAlignment="Center">
+            <TextBlock Text="Введите ваше имя"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#f39c12"
+                       HorizontalAlignment="Center"/>
+            
+            <TextBox x:Name="NameTextBox"
+                     Width="250"
+                     Height="40"
+                     Background="#2d2d44"
+                     Foreground="White"
+                     BorderThickness="1"
+                     BorderBrush="#4a4a6a"
+                     CornerRadius="6"
+                     Padding="10"
+                     FontSize="16"
+                     HorizontalAlignment="Center"
+                     Text="Игрок"/>
+            
+            <TextBlock x:Name="ErrorText"
+                       Text=""
+                       Foreground="Red"
+                       FontSize="12"
+                       HorizontalAlignment="Center"
+                       IsVisible="False"/>
+            
+            <Button Content="Начать игру"
+                    Click="StartGame_Click"
+                    Background="#00b894"
+                    Foreground="White"
+                    Padding="20,10"
+                    FontSize="14"
+                    CornerRadius="6"
+                    HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

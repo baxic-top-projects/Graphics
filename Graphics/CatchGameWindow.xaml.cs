@@ -13,7 +13,7 @@ public partial class CatchGameWindow : Window
 {
     private const int PaddleWidth = 80;
     private const int PaddleHeight = 15;
-    private const int PaddleY = 450; // фиксированная позиция платформы
+    private const int PaddleY = 450;
 
     private const int StarSize = 25;
 
@@ -27,11 +27,27 @@ public partial class CatchGameWindow : Window
 
     private DispatcherTimer gameTimer;
     private Random random = new Random();
+    
+    // Данные игрока
+    private string playerName = string.Empty;
+    private int highScore = 0;
+    private ScoreManager scoreManager;
 
-    public CatchGameWindow()
+    public CatchGameWindow(string playerName)
     {
         InitializeComponent();
+        if (GameCanvas == null)
+            throw new Exception("GameCanvas not found!");
+            
+        gameWidth = (int)GameCanvas.Width;
+        gameHeight = (int)GameCanvas.Height;
+        
+        this.playerName = playerName;
+        scoreManager = new ScoreManager();
+        highScore = scoreManager.GetHighScore(playerName);
+        
         InitializeGame();
+        UpdateHighScoreDisplay();
     }
 
     private void InitializeGame()
@@ -39,16 +55,6 @@ public partial class CatchGameWindow : Window
         GameCanvas.Children.Clear();
         fallingStars.Clear();
 
-        // Убедимся, что размеры Canvas корректны
-        gameWidth = (int)GameCanvas.Width;
-        gameHeight = (int)GameCanvas.Height;
-        if (gameWidth == 0 || gameHeight == 0)
-        {
-            gameWidth = 460;
-            gameHeight = 500;
-        }
-
-        // Создаём платформу (зелёная, хорошо видна)
         paddle = new Rectangle
         {
             Width = PaddleWidth,
@@ -66,32 +72,27 @@ public partial class CatchGameWindow : Window
         gameRunning = true;
         GameOverText.IsVisible = false;
 
-        // Сразу создаём несколько звёзд, чтобы было видно
+        // Создаём пару звёзд для начала
         SpawnStar();
         SpawnStar();
 
-        // Запускаем таймер
         gameTimer = new DispatcherTimer();
         gameTimer.Interval = TimeSpan.FromMilliseconds(50);
         gameTimer.Tick += (s, e) => GameTick();
         gameTimer.Start();
-
-        Title = "Игра запущена";
     }
 
     private void GameTick()
     {
         if (!gameRunning) return;
 
-        // 1. Движение звёзд и проверка столкновений
         for (int i = fallingStars.Count - 1; i >= 0; i--)
         {
             var star = fallingStars[i];
             double top = Canvas.GetTop(star);
-            top += 8;                     // ↑ скорость падения увеличена (было 4)
+            top += 12;
             Canvas.SetTop(star, top);
 
-            // Проверка, достигла ли звезда уровня платформы
             if (top + StarSize >= PaddleY && top <= PaddleY + PaddleHeight)
             {
                 double starLeft = Canvas.GetLeft(star);
@@ -99,16 +100,21 @@ public partial class CatchGameWindow : Window
 
                 if (starLeft + StarSize > paddleLeft && starLeft < paddleLeft + PaddleWidth)
                 {
-                    // Поймали звезду
                     GameCanvas.Children.Remove(star);
                     fallingStars.RemoveAt(i);
                     score++;
                     UpdateScoreDisplay();
-                    continue; // переходим к следующей звезде
+                    
+                    // Проверяем рекорд при каждом увеличении счёта
+                    if (score > highScore)
+                    {
+                        highScore = score;
+                        UpdateHighScoreDisplay();
+                    }
+                    continue;
                 }
             }
 
-            // Если звезда упала ниже платформы — проигрыш
             if (top > gameHeight)
             {
                 GameOver();
@@ -116,13 +122,15 @@ public partial class CatchGameWindow : Window
             }
         }
 
-        // 2. Спавн новых звёзд (чаще и больше)
-        //    - до 8 звёзд одновременно (было 5)
-        //    - шанс появления выше: random.Next(0, 10) < 3 (раньше было 15 и 2)
-        if (fallingStars.Count < 1 && random.Next(0, 10) < 3)
+        if (fallingStars.Count < 1 && random.Next(0, 20) < 2)
         {
             SpawnStar();
         }
+    }
+    private async void ShowLeaderboard_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var leaderboardWindow = new LeaderboardWindow();
+        await leaderboardWindow.ShowDialog(this);
     }
 
     private void SpawnStar()
@@ -132,7 +140,7 @@ public partial class CatchGameWindow : Window
             Width = StarSize,
             Height = StarSize,
             Fill = new SolidColorBrush(Colors.Gold),
-            Stroke = new SolidColorBrush(Colors.OrangeRed),
+            Stroke = new SolidColorBrush(Colors.Orange),
             StrokeThickness = 2
         };
         double x = random.Next(0, gameWidth - StarSize);
@@ -146,37 +154,56 @@ public partial class CatchGameWindow : Window
     {
         ScoreText.Text = $"Счёт: {score}";
     }
+    
+    private void UpdateHighScoreDisplay()
+    {
+        // Добавляем отображение рекорда рядом со счётом
+        if (ScoreText != null)
+        {
+            ScoreText.Text = $"Счёт: {score} | Рекорд: {highScore}";
+        }
+    }
 
     private void GameOver()
     {
         gameRunning = false;
         gameTimer.Stop();
+        
+        // Сохраняем рекорд
+        bool isNewRecord = scoreManager.UpdateHighScore(playerName, score);
+        
+        string message = $"Игра окончена!\nВаш счёт: {score}\n";
+        if (isNewRecord)
+        {
+            message += $"🎉 НОВЫЙ РЕКОРД! 🎉\n";
+        }
+        message += $"Ваш лучший результат: {highScore} очков";
+        
+        GameOverText.Text = message;
         GameOverText.IsVisible = true;
-        Title = "GAME OVER";
     }
 
     private void RestartGame()
     {
         gameTimer?.Stop();
         InitializeGame();
+        UpdateHighScoreDisplay();
     }
 
     private void Window_KeyDown(object? sender, KeyEventArgs e)
     {
         if (!gameRunning) return;
-    
-        double step = 30; // скорость движения платформы
+        
+        double step = 30;
         double newLeft = Canvas.GetLeft(paddle);
-    
-        // Поддерживаем и стрелки, и клавиши A/D
+        
         if (e.Key == Key.Left || e.Key == Key.A)
             newLeft -= step;
         else if (e.Key == Key.Right || e.Key == Key.D)
             newLeft += step;
         else
             return;
-    
-        // Ограничиваем движение границами Canvas
+        
         newLeft = Math.Max(0, Math.Min(gameWidth - PaddleWidth, newLeft));
         Canvas.SetLeft(paddle, newLeft);
     }
